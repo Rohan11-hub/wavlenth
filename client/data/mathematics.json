@@ -1,0 +1,58 @@
+{
+  "id": "mathematics",
+  "name": "Mathematics",
+  "icon": "\ud83d\udcd0",
+  "color": "#00674F",
+  "description": "Master numbers, algebra, geometry, and statistics for IGCSE Mathematics.",
+  "topics": [
+    {
+      "id": "number",
+      "name": "Number",
+      "description": "Integers, fractions, decimals, percentages, and standard form.",
+      "progress": 0,
+      "notesCount": 12,
+      "flashcardsCount": 24,
+      "questionsCount": 45
+    },
+    {
+      "id": "algebra",
+      "name": "Algebra",
+      "description": "Equations, inequalities, factorising, and quadratic equations.",
+      "progress": 0,
+      "notesCount": 15,
+      "flashcardsCount": 30,
+      "questionsCount": 52
+    },
+    {
+      "id": "geometry",
+      "name": "Geometry",
+      "description": "Angles, shapes, constructions, and transformations.",
+      "progress": 0,
+      "notesCount": 10,
+      "flashcardsCount": 20,
+      "questionsCount": 38
+    },
+    {
+      "id": "trigonometry",
+      "name": "Trigonometry",
+      "description": "Sine, cosine, tangent, and solving triangles.",
+      "progress": 0,
+      "notesCount": 8,
+      "flashcardsCount": 16,
+      "questionsCount": 30
+    },
+    {
+      "id": "statistics",
+      "name": "Statistics",
+      "description": "Data collection, representation, averages, and probability.",
+      "progress": 0,
+      "notesCount": 9,
+      "flashcardsCount": 18,
+      "questionsCount": 35
+    }
+  ],
+  "totalProgress": 0,
+  "totalNotes": 54,
+  "totalFlashcards": 108,
+  "totalQuestions": 200
+}

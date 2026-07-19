@@ -1,0 +1,336 @@
+/* ============================================
+   WAVELENGTH — GOALS PAGE STYLES
+   Accent: Terracotta (#C76D3A)
+   Design theme: Energetic and Motivating.
+============================================ */
+
+.goals-content {
+  --goals-accent: #C76D3A;
+  --rarity-common: #22C55E;
+  --rarity-rare: #3B82F6;
+  --rarity-epic: #A855F7;
+  --rarity-legendary: #FACC15;
+}
+
+.goals-summary-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.summary-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px;
+}
+
+/* Progress Arc / Circle */
+.ring-container {
+  position: relative;
+  width: 160px;
+  height: 160px;
+  margin: 16px 0;
+}
+
+.progress-ring {
+  transform: rotate(-90deg);
+  width: 100%;
+  height: 100%;
+}
+
+.ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 12px;
+}
+
+.ring-fill {
+  fill: none;
+  stroke: var(--goals-accent);
+  stroke-width: 12px;
+  stroke-linecap: round;
+  stroke-dasharray: 439.8; /* 2 * pi * r = 2 * 3.14159 * 70 */
+  stroke-dashoffset: 439.8;
+  transition: stroke-dashoffset 0.8s ease-in-out;
+}
+
+.ring-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.ring-percentage {
+  font-family: var(--font-display);
+  font-size: 2.25rem;
+  color: var(--text);
+  line-height: 1;
+}
+
+.ring-text {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+
+.summary-stats {
+  display: flex;
+  gap: 32px;
+  margin-top: 12px;
+}
+
+.stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.stat-num {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  color: var(--text);
+}
+
+.stat-lbl {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Streak card styling */
+.streak-card {
+  justify-content: center;
+}
+
+.streak-badge-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0;
+}
+
+.streak-fire {
+  font-size: 3rem;
+  animation: fire-flicker 1.5s infinite alternate;
+}
+
+@keyframes fire-flicker {
+  0% { transform: scale(1); filter: brightness(1); }
+  100% { transform: scale(1.1); filter: brightness(1.2); }
+}
+
+.streak-days {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  color: var(--goals-accent);
+}
+
+.streak-details {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 320px;
+  margin-bottom: 16px;
+}
+
+.milestone-progress-bar {
+  width: 80%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.milestone-fill {
+  height: 100%;
+  background: var(--goals-accent);
+  border-radius: 999px;
+}
+
+.milestone-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* Goals Layout Columns */
+.goals-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 24px;
+}
+
+.add-goal-form {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.goal-input {
+  flex: 1;
+}
+
+.goal-select {
+  width: 140px;
+}
+
+.goal-add-btn {
+  background: var(--goals-accent);
+  color: #1A1A1A;
+  font-family: var(--font-body);
+  font-weight: 700;
+  padding: 12px 20px;
+  border-radius: 12px;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.goal-add-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(199, 109, 58, 0.35);
+}
+
+/* Goals List */
+.goals-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.goal-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--goals-accent);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform var(--transition);
+}
+
+.goal-card:hover {
+  transform: translateX(4px);
+}
+
+.goal-card.completed {
+  border-left-color: var(--rarity-common);
+  opacity: 0.7;
+}
+
+.goal-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.goal-chk {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--goals-accent);
+  cursor: pointer;
+}
+
+.goal-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.goal-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.goal-card.completed .goal-title {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.goal-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.goal-del-btn {
+  color: #EF4444;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+/* Achievements badges list */
+.achievements-panel {
+  padding: 24px;
+}
+
+.achievements-desc {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+
+.badges-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.badge-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card-hover);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 16px;
+}
+
+.badge-icon {
+  font-size: 1.75rem;
+}
+
+.badge-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.badge-name {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.badge-rarity {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+
+.rarity-common .badge-rarity { color: var(--rarity-common); }
+.rarity-rare .badge-rarity { color: var(--rarity-rare); }
+.rarity-epic .badge-rarity { color: var(--rarity-epic); }
+.rarity-legendary .badge-rarity { color: var(--rarity-legendary); }
+
+@media (max-width: 900px) {
+  .goals-summary-section {
+    grid-template-columns: 1fr;
+  }
+  .goals-grid {
+    grid-template-columns: 1fr;
+  }
+}

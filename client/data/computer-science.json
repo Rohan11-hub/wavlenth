@@ -1,0 +1,58 @@
+{
+  "id": "computer-science",
+  "name": "Computer Science",
+  "icon": "\ud83d\udcbb",
+  "color": "#00674F",
+  "description": "Programming, data representation, algorithms, and computer systems.",
+  "topics": [
+    {
+      "id": "programming",
+      "name": "Programming",
+      "description": "Python, pseudocode, logic, and problem-solving.",
+      "progress": 0,
+      "notesCount": 14,
+      "flashcardsCount": 28,
+      "questionsCount": 45
+    },
+    {
+      "id": "data-representation",
+      "name": "Data Representation",
+      "description": "Binary, hex, ASCII, and data compression.",
+      "progress": 0,
+      "notesCount": 10,
+      "flashcardsCount": 20,
+      "questionsCount": 32
+    },
+    {
+      "id": "algorithms",
+      "name": "Algorithms",
+      "description": "Sorting, searching, flowcharts, and efficiency.",
+      "progress": 0,
+      "notesCount": 11,
+      "flashcardsCount": 22,
+      "questionsCount": 35
+    },
+    {
+      "id": "computer-systems",
+      "name": "Computer Systems",
+      "description": "CPU, memory, storage, and operating systems.",
+      "progress": 0,
+      "notesCount": 12,
+      "flashcardsCount": 24,
+      "questionsCount": 38
+    },
+    {
+      "id": "networks",
+      "name": "Networks & Security",
+      "description": "LAN, WAN, protocols, and cybersecurity.",
+      "progress": 0,
+      "notesCount": 9,
+      "flashcardsCount": 18,
+      "questionsCount": 28
+    }
+  ],
+  "totalProgress": 0,
+  "totalNotes": 56,
+  "totalFlashcards": 112,
+  "totalQuestions": 178
+}

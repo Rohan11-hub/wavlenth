@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Goals — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/goals.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <!-- ============================
+         SIDEBAR
+    ================================ -->
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">Wavelength</a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+          <span class="sidebar-dot"></span> Dashboard
+        </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
+        <a href="music.html" class="sidebar-link" data-accent="music">
+          <span class="sidebar-dot"></span> Music
+        </a>
+        <a href="subjects.html" class="sidebar-link" data-accent="subjects">
+          <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+          <span class="sidebar-dot"></span> Focus
+        </a>
+        <a href="planner.html" class="sidebar-link" data-accent="planner">
+          <span class="sidebar-dot"></span> Planner
+        </a>
+        <a href="goals.html" class="sidebar-link active" data-accent="goals">
+          <span class="sidebar-dot"></span> Goals
+        </a>
+        <a href="analytics.html" class="sidebar-link" data-accent="analytics">
+          <span class="sidebar-dot"></span> Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link" data-accent="settings">
+          <span class="sidebar-dot"></span> Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================
+         MAIN CONTENT
+    ================================ -->
+    <div class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 class="goals-title">Goals</h1>
+          <p class="goals-subtitle">Set, track, and crush your academic milestones.</p>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-label">DARK</span>
+        </button>
+      </header>
+
+      <main class="app-content goals-content">
+
+        <!-- GOALS SUMMARY SECTION -->
+        <section class="goals-summary-section">
+          
+          <!-- PROGRESS ARC / RING CARD -->
+          <div class="panel summary-card">
+            <h3 class="panel-heading">Overall Goal Completion</h3>
+            <div class="ring-container">
+              <svg class="progress-ring" viewBox="0 0 160 160">
+                <circle class="ring-bg" cx="80" cy="80" r="70"></circle>
+                <circle class="ring-fill" id="overallGoalsRing" cx="80" cy="80" r="70"></circle>
+              </svg>
+              <div class="ring-label">
+                <span class="ring-percentage" id="overallGoalsPercent">0%</span>
+                <span class="ring-text">Crushed</span>
+              </div>
+            </div>
+            <div class="summary-stats">
+              <div class="stat-box">
+                <span class="stat-num" id="activeGoalsCount">0</span>
+                <span class="stat-lbl">Active</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-num" id="completedGoalsCount">0</span>
+                <span class="stat-lbl">Completed</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- STREAK CARD -->
+          <div class="panel summary-card streak-card">
+            <h3 class="panel-heading">Streak Milestone</h3>
+            <div class="streak-badge-wrap">
+              <span class="streak-fire">🔥</span>
+              <span class="streak-days">6 Days</span>
+            </div>
+            <p class="streak-details">You are 1 day away from hitting your weekly study milestone. Keep the momentum!</p>
+            <div class="milestone-progress-bar">
+              <div class="milestone-fill" style="width: 85%;"></div>
+            </div>
+            <span class="milestone-label">85% to next level</span>
+          </div>
+
+        </section>
+
+        <!-- GOALS DETAIL GRID -->
+        <div class="goals-grid">
+
+          <!-- ACTIVE GOALS SECTION -->
+          <section class="panel active-goals-panel">
+            <h2 class="section-heading">Target Milestones</h2>
+            <form id="addGoalForm" class="add-goal-form">
+              <input type="text" id="goalTitleInput" class="goal-input" placeholder="Set a new academic goal..." required autocomplete="off">
+              <select id="goalCategorySelect" class="goal-select">
+                <option value="Physics">Physics</option>
+                <option value="Mathematics">Mathematics</option>
+                <option value="Chemistry">Chemistry</option>
+                <option value="Biology">Biology</option>
+                <option value="Economics">Economics</option>
+                <option value="English">English</option>
+                <option value="General">General</option>
+              </select>
+              <button type="submit" class="goal-add-btn">Add Goal</button>
+            </form>
+            
+            <div class="goals-list" id="activeGoalsList">
+              <!-- Populated dynamically by goals.js -->
+            </div>
+          </section>
+
+          <!-- ACHIEVEMENT RARITIES PANEL -->
+          <section class="panel achievements-panel">
+            <h2 class="section-heading">Unlocked Badges</h2>
+            <p class="achievements-desc">Earn badges by completing goals and keeping study streaks.</p>
+            
+            <div class="badges-list">
+              <div class="badge-item rarity-legendary">
+                <span class="badge-icon">👑</span>
+                <div class="badge-info">
+                  <span class="badge-name">Cambridge Scholar</span>
+                  <span class="badge-rarity">Legendary</span>
+                </div>
+              </div>
+              <div class="badge-item rarity-epic">
+                <span class="badge-icon">🧠</span>
+                <div class="badge-info">
+                  <span class="badge-name">AI Whisperer</span>
+                  <span class="badge-rarity">Epic</span>
+                </div>
+              </div>
+              <div class="badge-item rarity-rare">
+                <span class="badge-icon">⚡</span>
+                <div class="badge-info">
+                  <span class="badge-name">Physics Master</span>
+                  <span class="badge-rarity">Rare</span>
+                </div>
+              </div>
+              <div class="badge-item rarity-common">
+                <span class="badge-icon">⏱</span>
+                <div class="badge-info">
+                  <span class="badge-name">Lock In Initialized</span>
+                  <span class="badge-rarity">Common</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/goals.js"></script>
+</body>
+</html>

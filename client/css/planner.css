@@ -1,0 +1,301 @@
+/* ============================================
+   WAVELENGTH — PLANNER PAGE STYLES
+   Accent: Dusty Rose (#C08081)
+   Design theme: Organized and Calming, Journal Vibe.
+============================================ */
+
+.planner-content {
+  --planner-accent: #C08081;
+}
+
+.planner-title {
+  color: var(--text);
+}
+
+.planner-header-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 16px 24px;
+  border-radius: 16px;
+}
+
+.current-month {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.nav-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.planner-btn {
+  background: var(--card-hover);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.planner-btn:hover {
+  border-color: var(--planner-accent);
+  color: var(--planner-accent);
+}
+
+/* Two-column Layout */
+.planner-layout {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 24px;
+}
+
+/* Calendar Column Styles */
+.calendar-wrapper {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+}
+
+.calendar-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.calendar-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+}
+
+.calendar-day {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+}
+
+.calendar-day:hover {
+  background: var(--card-hover);
+  border-color: rgba(192, 128, 129, 0.4);
+}
+
+.calendar-day.empty {
+  visibility: hidden;
+}
+
+.calendar-day.today {
+  border-color: var(--planner-accent);
+}
+
+.calendar-day.selected {
+  background: rgba(192, 128, 129, 0.15);
+  border-color: var(--planner-accent);
+}
+
+.day-number {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.day-indicator-dots {
+  display: flex;
+  gap: 3px;
+}
+
+.day-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--planner-accent);
+}
+
+/* Journal Notebook Column */
+.notebook-column {
+  perspective: 1000px;
+}
+
+.notebook-card {
+  position: relative;
+  background: #3A3535; /* Dark leather border */
+  border: 4px solid #2B2626;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  padding: 8px;
+  display: flex;
+}
+
+/* Rings in the middle/left edge to make it look like a binder */
+.notebook-binder {
+  width: 15px;
+  background: linear-gradient(90deg, #1E1A1A 0%, #3A3535 100%);
+  border-radius: 6px 0 0 6px;
+  position: relative;
+  border-right: 1px solid #1A1A1A;
+}
+
+.notebook-page {
+  flex: 1;
+  background: #FDFBF7; /* Cream paper */
+  color: #1C1917; /* Dark charcoal text */
+  border-radius: 0 12px 12px 0;
+  padding: 24px;
+  font-family: var(--font-body);
+  position: relative;
+  /* Ruled lines pattern */
+  background-image: linear-gradient(#E8E5DF 1px, transparent 1px);
+  background-size: 100% 28px;
+  line-height: 28px;
+}
+
+.notebook-date-header {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: #5C524F;
+  border-bottom: 2px solid var(--planner-accent);
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+}
+
+.notebook-section {
+  margin-bottom: 24px;
+  background: transparent;
+}
+
+.notebook-section-title {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #8C7E7A;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.notebook-textarea {
+  width: 100%;
+  height: 80px;
+  background: transparent;
+  border: none;
+  border-bottom: 1px dashed rgba(192, 128, 129, 0.4);
+  color: #1C1917;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 20px;
+  resize: none;
+  padding: 4px;
+}
+
+.notebook-textarea:focus {
+  outline: none;
+  border-bottom-color: var(--planner-accent);
+}
+
+.notebook-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+
+.notebook-task-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  padding: 4px 0;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.notebook-task-checkbox {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--planner-accent);
+  cursor: pointer;
+}
+
+.notebook-task-item span {
+  flex: 1;
+}
+
+.notebook-task-item.done span {
+  text-decoration: line-through;
+  color: #A19A96;
+}
+
+.notebook-task-delete {
+  color: #D32F2F;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Notebook Form button */
+.add-planner-task-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  background: transparent;
+}
+
+.planner-task-input {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.03);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  color: #1C1917;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.planner-task-input:focus {
+  outline: none;
+  border-color: var(--planner-accent);
+}
+
+.planner-add-btn {
+  background: var(--planner-accent);
+  color: #FFFFFF;
+  font-family: var(--font-body);
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+
+.planner-add-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(192, 128, 129, 0.3);
+}
+
+@media (max-width: 900px) {
+  .planner-layout {
+    grid-template-columns: 1fr;
+  }
+}

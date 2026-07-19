@@ -1,0 +1,58 @@
+{
+  "id": "biology",
+  "name": "Biology",
+  "icon": "\ud83e\uddec",
+  "color": "#00674F",
+  "description": "Cells, genetics, ecology, human physiology, and plant biology.",
+  "topics": [
+    {
+      "id": "cells",
+      "name": "Cells",
+      "description": "Cell structure, transport, and division.",
+      "progress": 0,
+      "notesCount": 12,
+      "flashcardsCount": 24,
+      "questionsCount": 40
+    },
+    {
+      "id": "genetics",
+      "name": "Genetics",
+      "description": "DNA, inheritance, variation, and genetic engineering.",
+      "progress": 0,
+      "notesCount": 10,
+      "flashcardsCount": 20,
+      "questionsCount": 35
+    },
+    {
+      "id": "ecology",
+      "name": "Ecology",
+      "description": "Ecosystems, food chains, and human impact on the environment.",
+      "progress": 0,
+      "notesCount": 9,
+      "flashcardsCount": 18,
+      "questionsCount": 30
+    },
+    {
+      "id": "human-physiology",
+      "name": "Human Physiology",
+      "description": "Digestion, respiration, circulation, and excretion.",
+      "progress": 0,
+      "notesCount": 14,
+      "flashcardsCount": 28,
+      "questionsCount": 48
+    },
+    {
+      "id": "plant-biology",
+      "name": "Plant Biology",
+      "description": "Photosynthesis, transport, and reproduction in plants.",
+      "progress": 0,
+      "notesCount": 8,
+      "flashcardsCount": 16,
+      "questionsCount": 28
+    }
+  ],
+  "totalProgress": 0,
+  "totalNotes": 53,
+  "totalFlashcards": 106,
+  "totalQuestions": 181
+}

@@ -1,0 +1,58 @@
+{
+  "id": "physics",
+  "name": "Physics",
+  "icon": "\u26a1",
+  "color": "#00674F",
+  "description": "Explore forces, energy, waves, electricity, and the universe.",
+  "topics": [
+    {
+      "id": "forces",
+      "name": "Forces & Motion",
+      "description": "Newton's laws, friction, gravity, and motion graphs.",
+      "progress": 0,
+      "notesCount": 14,
+      "flashcardsCount": 28,
+      "questionsCount": 48
+    },
+    {
+      "id": "energy",
+      "name": "Energy",
+      "description": "Kinetic, potential, conservation of energy, and power.",
+      "progress": 0,
+      "notesCount": 10,
+      "flashcardsCount": 20,
+      "questionsCount": 35
+    },
+    {
+      "id": "waves",
+      "name": "Waves",
+      "description": "Sound, light, reflection, refraction, and the electromagnetic spectrum.",
+      "progress": 0,
+      "notesCount": 12,
+      "flashcardsCount": 24,
+      "questionsCount": 40
+    },
+    {
+      "id": "electricity",
+      "name": "Electricity",
+      "description": "Circuits, resistance, voltage, current, and Ohm's law.",
+      "progress": 0,
+      "notesCount": 11,
+      "flashcardsCount": 22,
+      "questionsCount": 38
+    },
+    {
+      "id": "magnetism",
+      "name": "Magnetism",
+      "description": "Magnetic fields, electromagnetism, and motors.",
+      "progress": 0,
+      "notesCount": 8,
+      "flashcardsCount": 16,
+      "questionsCount": 28
+    }
+  ],
+  "totalProgress": 0,
+  "totalNotes": 55,
+  "totalFlashcards": 110,
+  "totalQuestions": 189
+}

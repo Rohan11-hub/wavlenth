@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subject — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/subject.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <!-- ============================
+         SIDEBAR
+    ============================ -->
+        <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">Wavelength</a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+          <span class="sidebar-dot"></span> Dashboard
+        </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
+        <a href="music.html" class="sidebar-link" data-accent="music">
+          <span class="sidebar-dot"></span> Music
+        </a>
+        <a href="subjects.html" class="sidebar-link active" data-accent="subjects">
+          <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+          <span class="sidebar-dot"></span> Focus
+        </a>
+        <a href="planner.html" class="sidebar-link" data-accent="planner">
+          <span class="sidebar-dot"></span> Planner
+        </a>
+        <a href="goals.html" class="sidebar-link" data-accent="goals">
+          <span class="sidebar-dot"></span> Goals
+        </a>
+        <a href="analytics.html" class="sidebar-link" data-accent="analytics">
+          <span class="sidebar-dot"></span> Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link" data-accent="settings">
+          <span class="sidebar-dot"></span> Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================
+         MAIN CONTENT
+    ============================ -->
+    <div class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 class="subjects-title" id="pageTitle">Subject</h1>
+          <p class="subjects-subtitle" id="pageSubtitle">Loading...</p>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-label">DARK</span>
+        </button>
+      </header>
+
+      <main class="app-content" id="appContent">
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loadingState">
+          <div class="loading-spinner"></div>
+          <p>Loading subject...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="errorState" style="display: none;">
+          <div class="error-icon">⚠</div>
+          <h2>Subject Not Found</h2>
+          <p>The subject you are looking for does not exist.</p>
+          <a href="subjects.html" class="btn-primary">Back to Subjects</a>
+        </div>
+
+        <!-- Subject Content -->
+        <div class="subject-content" id="subjectContent" style="display: none;">
+
+          <!-- Stats Row -->
+          <section class="stats-row" id="statsRow">
+            <div class="stat-card">
+              <span class="stat-icon">📊</span>
+              <span class="stat-value" id="statProgress">0%</span>
+              <span class="stat-label">Progress</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">📝</span>
+              <span class="stat-value" id="statNotes">0</span>
+              <span class="stat-label">Notes</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">🎴</span>
+              <span class="stat-value" id="statFlashcards">0</span>
+              <span class="stat-label">Flashcards</span>
+            </div>
+            <div class="stat-card">
+              <span class="stat-icon">✏</span>
+              <span class="stat-value" id="statQuestions">0</span>
+              <span class="stat-label">Questions</span>
+            </div>
+          </section>
+
+          <!-- Progress Bar -->
+          <section class="progress-section">
+            <div class="progress-header">
+              <h3>Overall Progress</h3>
+              <span class="progress-percent" id="progressPercent">0%</span>
+            </div>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
+            </div>
+          </section>
+
+          <!-- Topics Grid -->
+          <section class="topics-section">
+            <div class="section-header">
+              <h2 class="section-heading">Topics</h2>
+              <span class="topic-count" id="topicCount">0 topics</span>
+            </div>
+            <div class="subject-grid" id="topicsGrid">
+              <!-- Topics injected by JS -->
+            </div>
+          </section>
+
+          <!-- Quick Actions -->
+          <section class="section-block">
+            <h2 class="section-heading">Quick Actions</h2>
+            <div class="subject-grid" id="actionsGrid">
+              <button class="action-card" id="btnFlashcards">
+                <span class="action-icon">🎴</span>
+                <span class="action-label">Flashcards</span>
+                <span class="action-desc">Review all flashcards</span>
+              </button>
+              <button class="action-card" id="btnPractice">
+                <span class="action-icon">✏</span>
+                <span class="action-label">Practice</span>
+                <span class="action-desc">Test your knowledge</span>
+              </button>
+              <button class="action-card" id="btnAIHelp">
+                <span class="action-icon">🤖</span>
+                <span class="action-label">AI Help</span>
+                <span class="action-desc">Get explanations</span>
+              </button>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/subject.js"></script>
+</body>
+</html>

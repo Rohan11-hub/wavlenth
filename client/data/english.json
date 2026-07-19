@@ -1,0 +1,49 @@
+{
+  "id": "english",
+  "name": "English",
+  "icon": "\ud83d\udcda",
+  "color": "#00674F",
+  "description": "Literature analysis, language techniques, and writing skills.",
+  "topics": [
+    {
+      "id": "literature",
+      "name": "Literature",
+      "description": "Poetry, prose, drama, and critical analysis.",
+      "progress": 0,
+      "notesCount": 15,
+      "flashcardsCount": 30,
+      "questionsCount": 50
+    },
+    {
+      "id": "language",
+      "name": "Language",
+      "description": "Grammar, vocabulary, and comprehension techniques.",
+      "progress": 0,
+      "notesCount": 12,
+      "flashcardsCount": 24,
+      "questionsCount": 40
+    },
+    {
+      "id": "writing",
+      "name": "Writing",
+      "description": "Essay structure, creative writing, and persuasive techniques.",
+      "progress": 0,
+      "notesCount": 10,
+      "flashcardsCount": 20,
+      "questionsCount": 35
+    },
+    {
+      "id": "speaking",
+      "name": "Speaking & Listening",
+      "description": "Presentation skills, debate, and active listening.",
+      "progress": 0,
+      "notesCount": 8,
+      "flashcardsCount": 16,
+      "questionsCount": 25
+    }
+  ],
+  "totalProgress": 0,
+  "totalNotes": 45,
+  "totalFlashcards": 90,
+  "totalQuestions": 150
+}
