@@ -3,14 +3,14 @@
    Music-specific only. Shared app-shell lives
    in app-shell.css. Tokens live in global.css.
 
-   Uses a local --music-accent (#EF4444) rather
+   Uses a local --music-accent (#ef4444) rather
    than the sitewide --accent-music token, so this
    page's red doesn't shift colors already in use
    on the sidebar/dashboard/subjects pages.
 ============================================ */
 
 .app-content {
-  --music-accent: #DC2626;
+  --music-accent: #ef4444;
 }
 
 .music-title {

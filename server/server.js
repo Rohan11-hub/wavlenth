@@ -1,0 +1,105 @@
+// server.js
+// Wavelength backend entry point.
+
+require('dotenv').config();
+
+const express = require('express');
+const helmet = require('helmet');
+const cors = require('cors');
+const morgan = require('morgan');
+const rateLimit = require('express-rate-limit');
+const mongoSanitize = require('express-mongo-sanitize');
+
+const connectDB = require('./config/database');
+const errorHandler = require('./middleware/errorHandler');
+
+// ── Route imports ────────────────────────────────────────────
+const authRoutes = require('./routes/auth');
+const userRoutes = require('./routes/users');
+const subjectRoutes = require('./routes/subjects');
+const musicRoutes = require('./routes/music');
+const plannerRoutes = require('./routes/planner');
+const goalRoutes = require('./routes/goals');
+const analyticsRoutes = require('./routes/analytics');
+const focusRoutes = require('./routes/focus');
+const aiRoutes = require('./routes/ai');
+const dashboardRoutes = require('./routes/dashboard');
+
+// ── Connect to database ──────────────────────────────────────
+connectDB();
+
+// ── Create app ───────────────────────────────────────────────
+const app = express();
+
+// ── Security middleware ──────────────────────────────────────
+app.use(helmet());
+
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL || '*',
+    credentials: true,
+  })
+);
+
+// Global rate limiter: 100 requests per 15 minutes per IP
+app.use(
+  '/api',
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100,
+    message: { success: false, message: 'Too many requests. Please try again later.' },
+    standardHeaders: true,
+    legacyHeaders: false,
+  })
+);
+
+// ── Request parsing ──────────────────────────────────────────
+app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: true }));
+
+// ── Sanitize against NoSQL injection ────────────────────────
+app.use(mongoSanitize());
+
+// ── Logging (dev only) ───────────────────────────────────────
+if (process.env.NODE_ENV !== 'production') {
+  app.use(morgan('dev'));
+}
+
+// ── Health check ─────────────────────────────────────────────
+app.get('/api/health', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Wavelength API is running 🎵',
+    timestamp: new Date().toISOString(),
+  });
+});
+
+// ── API routes ───────────────────────────────────────────────
+app.use('/api/auth', authRoutes);
+app.use('/api/users', userRoutes);
+app.use('/api/subjects', subjectRoutes);
+app.use('/api/music', musicRoutes);
+app.use('/api/planner', plannerRoutes);
+app.use('/api/goals', goalRoutes);
+app.use('/api/analytics', analyticsRoutes);
+app.use('/api/focus', focusRoutes);
+app.use('/api/ai', aiRoutes);
+app.use('/api/dashboard', dashboardRoutes);
+
+// ── 404 handler ──────────────────────────────────────────────
+app.use((req, res) => {
+  res.status(404).json({ success: false, message: `Route ${req.originalUrl} not found.` });
+});
+
+// ── Global error handler (must be last) ─────────────────────
+app.use(errorHandler);
+
+// ── Start server ─────────────────────────────────────────────
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => {
+  console.log(`\n🎵 Wavelength API running on port ${PORT}`);
+  console.log(`   Health: http://localhost:${PORT}/api/health`);
+  console.log(`   Mode:   ${process.env.NODE_ENV || 'development'}\n`);
+});
+
+module.exports = app;
