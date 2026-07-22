@@ -20,7 +20,7 @@ const sendTokenResponse = (user, statusCode, res) => {
 // ── POST /api/auth/register ──────────────────────────────────
 exports.register = async (req, res, next) => {
   try {
-    const { username, email, password } = req.body;
+    const { name, username, email, password } = req.body;
 
     if (!username || !email || !password) {
       return res.status(400).json({ success: false, message: 'Username, email and password are required.' });
@@ -31,7 +31,12 @@ exports.register = async (req, res, next) => {
     }
 
     // passwordHash field triggers the bcrypt pre-save hook
-    const user = await User.create({ username, email, passwordHash: password });
+    const user = await User.create({
+      name: name || username,
+      username,
+      email,
+      passwordHash: password,
+    });
 
     sendTokenResponse(user, 201, res);
   } catch (err) {
