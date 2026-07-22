@@ -51,10 +51,30 @@ const userSchema = new mongoose.Schema(
       enum: ['dark', 'light', 'system'],
       default: 'dark',
     },
+    accent: {
+      type: String,
+      default: '#00674F',
+    },
 
     // ── Settings ────────────────────────────────────────────
     settings: {
-      notifications: { type: Boolean, default: true },
+      notifications: {
+        studyReminders: { type: Boolean, default: true },
+        goalReminders: { type: Boolean, default: true },
+        plannerReminders: { type: Boolean, default: true },
+        focusNotifications: { type: Boolean, default: true },
+        weeklyAnalytics: { type: Boolean, default: true },
+        productAnnouncements: { type: Boolean, default: false },
+      },
+      privacy: {
+        privateProfile: { type: Boolean, default: false },
+        anonymousAnalytics: { type: Boolean, default: true },
+        aiAccess: { type: Boolean, default: true },
+      },
+      securityPreferences: {
+        lastLogin: { type: Date, default: Date.now },
+        currentDevice: { type: String, default: 'Web Browser' },
+      },
       musicAutoplay: { type: Boolean, default: false },
       pomodoroLength: { type: Number, default: 25 },
       shortBreak: { type: Number, default: 5 },

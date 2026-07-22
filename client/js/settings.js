@@ -1,23 +1,537 @@
 /* ============================================
-WAVELENGTH — SETTINGS.JS
-Settings page logic: profile display, theme
-toggle sync, placeholder buttons, and
-integrated Progress section with statistics,
-subject cards, achievements, activity timeline,
-insights, and motivational quotes.
-Auth and logout binding handled by auth.js.
+   WAVELENGTH — SETTINGS.JS
+   Connected to Express / MongoDB backend API.
+   Handles Account, Appearance, Notifications,
+   Privacy, Security, Data export/import, and
+   Progress sections with auto-saving.
 ============================================ */
 
-// ============================
-// ROUTE PROTECTION
-// ============================
+// ── ROUTE PROTECTION ─────────────────────────────────────────
 redirectIfLoggedOut();
 
-/* ============================================================
-PLACEHOLDER DATA — PROGRESS
-Replace these with backend/localStorage calls later.
-============================================================ */
+const API_BASE_URL = 'http://localhost:5000/api';
 
+// ── STATE ───────────────────────────────────────────────────
+let currentUser = null;
+let saveTimer = null;
+
+// ── SAVE STATUS INDICATOR ────────────────────────────────────
+function showSaveStatus(state, text = '') {
+  const badge = document.getElementById('saveStatus');
+  if (!badge) return;
+
+  badge.className = `save-status ${state}`;
+
+  if (state === 'saving') {
+    badge.textContent = 'Saving...';
+  } else if (state === 'saved') {
+    badge.textContent = text || 'Saved ✓';
+    setTimeout(() => {
+      if (badge.classList.contains('saved')) {
+        badge.style.opacity = '0';
+      }
+    }, 2000);
+  } else if (state === 'error') {
+    badge.textContent = text || 'Error saving';
+  }
+}
+
+// ── FETCH INITIAL SETTINGS ───────────────────────────────────
+async function fetchUserSettings() {
+  const token = getAuthToken();
+  if (!token) return;
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/settings`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      if (response.status === 401) {
+        logout();
+      }
+      return;
+    }
+
+    currentUser = data.user;
+    populateSettingsUI(data.user);
+  } catch (err) {
+    console.error('Failed to fetch settings from backend:', err);
+  }
+}
+
+// ── POPULATE UI FROM BACKEND DATA ───────────────────────────
+function populateSettingsUI(user) {
+  if (!user) return;
+
+  // Account & Profile
+  const nameEl = document.getElementById('profileName');
+  const usernameEl = document.getElementById('profileUsername');
+  const joinedEl = document.getElementById('profileJoined');
+  const emailEl = document.getElementById('accountEmail');
+  const accountUserEl = document.getElementById('accountUsername');
+
+  const joinedDateFormatted = user.joinedDate
+    ? new Date(user.joinedDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+    : 'July 2026';
+
+  if (nameEl) nameEl.textContent = user.name || user.username || 'Student';
+  if (usernameEl) usernameEl.textContent = `@${user.username}`;
+  if (joinedEl) joinedEl.textContent = `Joined ${joinedDateFormatted}`;
+  if (emailEl) emailEl.textContent = user.email;
+  if (accountUserEl) accountUserEl.textContent = user.username;
+
+  // Security Info
+  const secLastLogin = document.getElementById('securityLastLogin');
+  const secDevice = document.getElementById('securityCurrentDevice');
+  const secCreated = document.getElementById('securityAccountCreated');
+
+  if (secLastLogin) secLastLogin.textContent = 'Today';
+  if (secDevice) secDevice.textContent = 'Web Browser';
+  if (secCreated) secCreated.textContent = joinedDateFormatted;
+
+  // Theme & Accent
+  const themeSelect = document.getElementById('themeSelect');
+  const themeSubLabel = document.getElementById('themeSubLabel');
+  const currentTheme = user.theme || 'dark';
+
+  if (themeSelect) themeSelect.value = currentTheme;
+  if (themeSubLabel) themeSubLabel.textContent = `${currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1)} mode`;
+  if (typeof applyTheme === 'function') {
+    applyTheme(currentTheme);
+  }
+
+  const userAccent = user.accent || '#00674F';
+  applyAccentColor(userAccent, false);
+
+  // Notifications
+  const notifs = user.settings?.notifications || {};
+  setSwitch('settingStudyReminders', notifs.studyReminders ?? true);
+  setSwitch('settingGoalReminders', notifs.goalReminders ?? true);
+  setSwitch('settingPlannerReminders', notifs.plannerReminders ?? true);
+  setSwitch('settingFocusNotifications', notifs.focusNotifications ?? true);
+  setSwitch('settingWeeklyAnalytics', notifs.weeklyAnalytics ?? true);
+  setSwitch('settingProductAnnouncements', notifs.productAnnouncements ?? false);
+
+  // Privacy
+  const privacy = user.settings?.privacy || {};
+  setSwitch('settingPrivateProfile', privacy.privateProfile ?? false);
+  setSwitch('settingAnonymousAnalytics', privacy.anonymousAnalytics ?? true);
+  setSwitch('settingAiAccess', privacy.aiAccess ?? true);
+}
+
+function setSwitch(id, value) {
+  const el = document.getElementById(id);
+  if (el) el.checked = Boolean(value);
+}
+
+function getSwitch(id) {
+  const el = document.getElementById(id);
+  return el ? el.checked : false;
+}
+
+// ── ACCENT COLOR PICKER ──────────────────────────────────────
+function applyAccentColor(hex, triggerAutoSave = true) {
+  document.documentElement.style.setProperty('--accent-primary', hex);
+
+  // Update active chip UI
+  document.querySelectorAll('.accent-chip').forEach(chip => {
+    if (chip.getAttribute('data-color').toLowerCase() === hex.toLowerCase()) {
+      chip.classList.add('active');
+    } else {
+      chip.classList.remove('active');
+    }
+  });
+
+  if (triggerAutoSave) {
+    saveSettingsToBackend();
+  }
+}
+
+function initAccentPicker() {
+  document.querySelectorAll('.accent-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const color = chip.getAttribute('data-color');
+      applyAccentColor(color, true);
+    });
+  });
+}
+
+// ── AUTO-SAVE SETTINGS TO BACKEND ─────────────────────────────
+async function saveSettingsToBackend() {
+  const token = getAuthToken();
+  if (!token) return;
+
+  clearTimeout(saveTimer);
+  showSaveStatus('saving');
+
+  const themeSelect = document.getElementById('themeSelect');
+  const activeChip = document.querySelector('.accent-chip.active');
+  const accent = activeChip ? activeChip.getAttribute('data-color') : '#00674F';
+
+  const payload = {
+    theme: themeSelect ? themeSelect.value : 'dark',
+    accent,
+    settings: {
+      notifications: {
+        studyReminders: getSwitch('settingStudyReminders'),
+        goalReminders: getSwitch('settingGoalReminders'),
+        plannerReminders: getSwitch('settingPlannerReminders'),
+        focusNotifications: getSwitch('settingFocusNotifications'),
+        weeklyAnalytics: getSwitch('settingWeeklyAnalytics'),
+        productAnnouncements: getSwitch('settingProductAnnouncements'),
+      },
+      privacy: {
+        privateProfile: getSwitch('settingPrivateProfile'),
+        anonymousAnalytics: getSwitch('settingAnonymousAnalytics'),
+        aiAccess: getSwitch('settingAiAccess'),
+      },
+    },
+  };
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/settings`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify(payload),
+    });
+
+    const data = await response.json();
+
+    if (response.ok && data.success) {
+      currentUser = data.user;
+      showSaveStatus('saved');
+    } else {
+      showSaveStatus('error', data.message || 'Save failed');
+    }
+  } catch (err) {
+    console.error('Save settings error:', err);
+    showSaveStatus('error', 'Network error');
+  }
+}
+
+function bindAutoSaveTriggers() {
+  // Theme Select
+  const themeSelect = document.getElementById('themeSelect');
+  if (themeSelect) {
+    themeSelect.addEventListener('change', () => {
+      const val = themeSelect.value;
+      const subLabel = document.getElementById('themeSubLabel');
+      if (subLabel) subLabel.textContent = `${val.charAt(0).toUpperCase() + val.slice(1)} mode`;
+      if (typeof applyTheme === 'function') applyTheme(val);
+      saveSettingsToBackend();
+    });
+  }
+
+  // Notification & Privacy switches
+  const switches = [
+    'settingStudyReminders',
+    'settingGoalReminders',
+    'settingPlannerReminders',
+    'settingFocusNotifications',
+    'settingWeeklyAnalytics',
+    'settingProductAnnouncements',
+    'settingPrivateProfile',
+    'settingAnonymousAnalytics',
+    'settingAiAccess',
+  ];
+
+  switches.forEach(id => {
+    const input = document.getElementById(id);
+    if (input) {
+      input.addEventListener('change', () => {
+        saveSettingsToBackend();
+      });
+    }
+  });
+}
+
+// ── MODALS LOGIC ─────────────────────────────────────────────
+function openModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) modal.classList.add('active');
+}
+
+function closeModal(modalId) {
+  const modal = document.getElementById(modalId);
+  if (modal) modal.classList.remove('active');
+}
+
+function initModals() {
+  document.querySelectorAll('.modal-close').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const overlay = btn.closest('.modal-overlay');
+      if (overlay) overlay.classList.remove('active');
+    });
+  });
+
+  document.querySelectorAll('.modal-overlay').forEach(overlay => {
+    overlay.addEventListener('click', e => {
+      if (e.target === overlay) overlay.classList.remove('active');
+    });
+  });
+
+  // Edit Profile
+  const editProfileBtn = document.getElementById('editProfileBtn');
+  const editProfileForm = document.getElementById('editProfileForm');
+  const editProfileError = document.getElementById('editProfileError');
+
+  if (editProfileBtn) {
+    editProfileBtn.addEventListener('click', () => {
+      if (currentUser) {
+        document.getElementById('inputEditName').value = currentUser.name || '';
+        document.getElementById('inputEditUsername').value = currentUser.username || '';
+        document.getElementById('inputEditEmail').value = currentUser.email || '';
+      }
+      if (editProfileError) editProfileError.textContent = '';
+      openModal('editProfileModal');
+    });
+  }
+
+  if (editProfileForm) {
+    editProfileForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (editProfileError) editProfileError.textContent = '';
+
+      const name = document.getElementById('inputEditName').value;
+      const username = document.getElementById('inputEditUsername').value;
+      const email = document.getElementById('inputEditEmail').value;
+      const token = getAuthToken();
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/settings/account`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ name, username, email }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          if (editProfileError) editProfileError.textContent = data.message || 'Failed to update profile.';
+          return;
+        }
+
+        closeModal('editProfileModal');
+        await fetchUserSettings();
+        showSaveStatus('saved', 'Profile updated ✓');
+      } catch (err) {
+        if (editProfileError) editProfileError.textContent = 'Server connection error.';
+      }
+    });
+  }
+
+  // Change Password
+  const changePasswordBtn = document.getElementById('changePasswordBtn');
+  const changePasswordForm = document.getElementById('changePasswordForm');
+  const changePasswordError = document.getElementById('changePasswordError');
+
+  if (changePasswordBtn) {
+    changePasswordBtn.addEventListener('click', () => {
+      document.getElementById('inputCurrentPassword').value = '';
+      document.getElementById('inputNewPassword').value = '';
+      document.getElementById('inputConfirmNewPassword').value = '';
+      if (changePasswordError) changePasswordError.textContent = '';
+      openModal('changePasswordModal');
+    });
+  }
+
+  if (changePasswordForm) {
+    changePasswordForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (changePasswordError) changePasswordError.textContent = '';
+
+      const currentPassword = document.getElementById('inputCurrentPassword').value;
+      const newPassword = document.getElementById('inputNewPassword').value;
+      const confirmPassword = document.getElementById('inputConfirmNewPassword').value;
+
+      if (newPassword !== confirmPassword) {
+        if (changePasswordError) changePasswordError.textContent = 'New passwords do not match.';
+        return;
+      }
+
+      const token = getAuthToken();
+
+      try {
+        const response = await fetch(`${API_BASE_URL}/settings/password`, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({ currentPassword, newPassword, confirmPassword }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          if (changePasswordError) changePasswordError.textContent = data.message || 'Failed to change password.';
+          return;
+        }
+
+        closeModal('changePasswordModal');
+        showSaveStatus('saved', 'Password changed ✓');
+      } catch (err) {
+        if (changePasswordError) changePasswordError.textContent = 'Server connection error.';
+      }
+    });
+  }
+
+  // Reset Data Modal
+  const resetDataBtn = document.getElementById('resetDataBtn');
+  const confirmResetDataBtn = document.getElementById('confirmResetDataBtn');
+  const resetDataError = document.getElementById('resetDataError');
+
+  if (resetDataBtn) {
+    resetDataBtn.addEventListener('click', () => {
+      if (resetDataError) resetDataError.textContent = '';
+      openModal('resetDataModal');
+    });
+  }
+
+  if (confirmResetDataBtn) {
+    confirmResetDataBtn.addEventListener('click', async () => {
+      const token = getAuthToken();
+      try {
+        const response = await fetch(`${API_BASE_URL}/settings/reset`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          if (resetDataError) resetDataError.textContent = data.message || 'Reset failed.';
+          return;
+        }
+
+        closeModal('resetDataModal');
+        showSaveStatus('saved', 'Data reset ✓');
+        initProgressSection();
+      } catch (err) {
+        if (resetDataError) resetDataError.textContent = 'Server connection error.';
+      }
+    });
+  }
+
+  // Delete Account Modal
+  const deleteAccountBtn = document.getElementById('deleteAccountBtn');
+  const confirmDeleteAccountBtn = document.getElementById('confirmDeleteAccountBtn');
+  const deleteAccountError = document.getElementById('deleteAccountError');
+
+  if (deleteAccountBtn) {
+    deleteAccountBtn.addEventListener('click', () => {
+      if (deleteAccountError) deleteAccountError.textContent = '';
+      openModal('deleteAccountModal');
+    });
+  }
+
+  if (confirmDeleteAccountBtn) {
+    confirmDeleteAccountBtn.addEventListener('click', async () => {
+      const token = getAuthToken();
+      try {
+        const response = await fetch(`${API_BASE_URL}/settings/account`, {
+          method: 'DELETE',
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          if (deleteAccountError) deleteAccountError.textContent = data.message || 'Delete account failed.';
+          return;
+        }
+
+        logout();
+      } catch (err) {
+        if (deleteAccountError) deleteAccountError.textContent = 'Server connection error.';
+      }
+    });
+  }
+}
+
+// ── DATA EXPORT & IMPORT ─────────────────────────────────────
+function initDataExportImport() {
+  const exportBtn = document.getElementById('exportDataBtn');
+  const importBtn = document.getElementById('importDataBtn');
+  const importFileInput = document.getElementById('importFileInput');
+
+  if (exportBtn) {
+    exportBtn.addEventListener('click', async () => {
+      const token = getAuthToken();
+      try {
+        const response = await fetch(`${API_BASE_URL}/settings/export`, {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        const data = await response.json();
+
+        if (response.ok && data.success) {
+          const jsonStr = JSON.stringify(data.data, null, 2);
+          const blob = new Blob([jsonStr], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `wavelength-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.click();
+          URL.revokeObjectURL(url);
+          showSaveStatus('saved', 'Exported JSON ✓');
+        }
+      } catch (err) {
+        console.error('Export error:', err);
+        showSaveStatus('error', 'Export failed');
+      }
+    });
+  }
+
+  if (importBtn && importFileInput) {
+    importBtn.addEventListener('click', () => importFileInput.click());
+
+    importFileInput.addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = async event => {
+        try {
+          const importedObj = JSON.parse(event.target.result);
+          const token = getAuthToken();
+
+          const response = await fetch(`${API_BASE_URL}/settings/import`, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Authorization: `Bearer ${token}`,
+            },
+            body: JSON.stringify(importedObj),
+          });
+
+          const data = await response.json();
+
+          if (response.ok && data.success) {
+            showSaveStatus('saved', 'Imported ✓');
+            fetchUserSettings();
+          } else {
+            showSaveStatus('error', data.message || 'Import failed');
+          }
+        } catch (err) {
+          showSaveStatus('error', 'Invalid JSON file');
+        }
+      };
+      reader.readAsText(file);
+    });
+  }
+}
+
+// ── PROGRESS SECTION DATA & RENDERING ─────────────────────────
 const PROGRESS_DATA = {
   stats: {
     subjectsStarted: 6,
@@ -76,102 +590,6 @@ const PROGRESS_DATA = {
     { text: 'The only way to do great work is to love what you do.', attr: 'Steve Jobs' },
   ],
 };
-
-/* ============================================================
-DATA LOADERS (easy to swap for backend calls)
-============================================================ */
-
-async function loadProgressSubjects() {
-  try {
-    const response = await fetch('data/subjects.json');
-    if (!response.ok) throw new Error('Failed to load subjects.json');
-    const data = await response.json();
-    return data.map((subject, index) => ({
-      ...subject,
-      ...PROGRESS_DATA.subjects[index],
-    }));
-  } catch {
-    return [...PROGRESS_DATA.subjects];
-  }
-}
-
-function loadProgressStats() {
-  return { ...PROGRESS_DATA.stats };
-}
-
-function loadProgressActivities() {
-  return [...PROGRESS_DATA.activities];
-}
-
-function loadProgressAchievements() {
-  return [...PROGRESS_DATA.achievements];
-}
-
-function loadProgressInsights() {
-  return { ...PROGRESS_DATA.insights };
-}
-
-/* ============================================================
-PROFILE
-============================================================ */
-
-function loadProfile() {
-  const profile = getUserProfile();
-  const nameEl = document.getElementById('profileName');
-  const usernameEl = document.getElementById('profileUsername');
-  const emailEl = document.getElementById('accountEmail');
-  const accountUsernameEl = document.getElementById('accountUsername');
-
-  const name = profile?.name || 'Rohan Gupta';
-  const username = profile?.username || 'rohan';
-  const email = profile?.email || 'rohan@example.com';
-
-  if (nameEl) nameEl.textContent = name;
-  if (usernameEl) usernameEl.textContent = `@${username}`;
-  if (emailEl) emailEl.textContent = email;
-  if (accountUsernameEl) accountUsernameEl.textContent = username;
-}
-
-/* ============================================================
-THEME TOGGLE
-============================================================ */
-
-function initThemeSwitch() {
-  const switchInput = document.getElementById('themeSwitch');
-  const subLabel = document.getElementById('themeSubLabel');
-  if (!switchInput) return;
-
-  const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-  switchInput.checked = isLight;
-  if (subLabel) subLabel.textContent = isLight ? 'Light mode' : 'Dark mode';
-
-  switchInput.addEventListener('change', () => {
-    toggleTheme();
-    const nowLight = document.documentElement.getAttribute('data-theme') === 'light';
-    if (subLabel) subLabel.textContent = nowLight ? 'Light mode' : 'Dark mode';
-  });
-}
-
-/* ============================================================
-PLACEHOLDER BUTTONS
-============================================================ */
-
-function initPlaceholderButtons() {
-  const editProfileBtn = document.getElementById('editProfileBtn');
-  const changePasswordBtn = document.getElementById('changePasswordBtn');
-
-  editProfileBtn?.addEventListener('click', () => {
-    alert("Profile editing isn't connected yet — coming once the backend is live.");
-  });
-
-  changePasswordBtn?.addEventListener('click', () => {
-    alert("Password changes aren't connected yet — coming once the backend is live.");
-  });
-}
-
-/* ============================================================
-PROGRESS — OVERVIEW CARDS
-============================================================ */
 
 const PROGRESS_STAT_CONFIG = [
   { key: 'subjectsStarted', icon: '📚', label: 'Subjects Started', desc: 'active subjects' },
@@ -245,10 +663,6 @@ function animateNumber(element, target, duration) {
   requestAnimationFrame(update);
 }
 
-/* ============================================================
-PROGRESS — OVERALL PROGRESS BAR
-============================================================ */
-
 function renderOverallProgress(subjects) {
   const totalTopics = subjects.reduce((sum, s) => sum + (s.totalTopics || 0), 0);
   const completedTopics = subjects.reduce((sum, s) => sum + (s.completedTopics || 0), 0);
@@ -276,10 +690,6 @@ function renderOverallProgress(subjects) {
   if (completedEl) completedEl.textContent = `${completedTopics} topics completed`;
   if (remainingEl) remainingEl.textContent = `${totalTopics - completedTopics} topics remaining`;
 }
-
-/* ============================================================
-PROGRESS — SUBJECT CARDS
-============================================================ */
 
 function renderProgressSubjects(subjects) {
   const grid = document.getElementById('progressSubjectsGrid');
@@ -312,10 +722,6 @@ function renderProgressSubjects(subjects) {
   }, 600);
 }
 
-/* ============================================================
-PROGRESS — ACHIEVEMENTS
-============================================================ */
-
 function renderProgressAchievements(achievements) {
   const grid = document.getElementById('progressAchievementsGrid');
   if (!grid) return;
@@ -328,10 +734,6 @@ function renderProgressAchievements(achievements) {
     </div>
   `).join('');
 }
-
-/* ============================================================
-PROGRESS — RECENT ACTIVITY
-============================================================ */
 
 function renderProgressActivities(activities) {
   const list = document.getElementById('progressActivityList');
@@ -348,10 +750,6 @@ function renderProgressActivities(activities) {
   `).join('');
 }
 
-/* ============================================================
-PROGRESS — STUDY INSIGHTS
-============================================================ */
-
 function renderProgressInsights(insights) {
   const grid = document.getElementById('progressInsightsGrid');
   if (!grid) return;
@@ -367,10 +765,6 @@ function renderProgressInsights(insights) {
   `).join('');
 }
 
-/* ============================================================
-PROGRESS — MOTIVATIONAL QUOTE
-============================================================ */
-
 function renderProgressQuote() {
   const quoteEl = document.getElementById('progressMotivationQuote');
   const attrEl = document.getElementById('progressMotivationAttr');
@@ -382,16 +776,12 @@ function renderProgressQuote() {
   if (attrEl) attrEl.textContent = `— ${quote.attr}`;
 }
 
-/* ============================================================
-PROGRESS — INIT
-============================================================ */
-
 async function initProgressSection() {
-  const subjects = await loadProgressSubjects();
-  const stats = loadProgressStats();
-  const activities = loadProgressActivities();
-  const achievements = loadProgressAchievements();
-  const insights = loadProgressInsights();
+  const subjects = PROGRESS_DATA.subjects;
+  const stats = PROGRESS_DATA.stats;
+  const activities = PROGRESS_DATA.activities;
+  const achievements = PROGRESS_DATA.achievements;
+  const insights = PROGRESS_DATA.insights;
 
   renderProgressOverview(stats);
   renderOverallProgress(subjects);
@@ -402,13 +792,12 @@ async function initProgressSection() {
   renderProgressQuote();
 }
 
-/* ============================================================
-MAIN INIT
-============================================================ */
-
-document.addEventListener('DOMContentLoaded', () => {
-  loadProfile();
-  initThemeSwitch();
-  initPlaceholderButtons();
+// ── MAIN INIT ────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', async () => {
+  initAccentPicker();
+  bindAutoSaveTriggers();
+  initModals();
+  initDataExportImport();
   initProgressSection();
+  await fetchUserSettings();
 });

@@ -16,6 +16,7 @@ const errorHandler = require('./middleware/errorHandler');
 // ── Route imports ────────────────────────────────────────────
 const authRoutes = require('./routes/auth');
 const userRoutes = require('./routes/users');
+const settingsRoutes = require('./routes/settings');
 const subjectRoutes = require('./routes/subjects');
 const musicRoutes = require('./routes/music');
 const plannerRoutes = require('./routes/planner');
@@ -88,6 +89,7 @@ app.get('/api/health', (req, res) => {
 // ── API routes ───────────────────────────────────────────────
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
+app.use('/api/settings', settingsRoutes);
 app.use('/api/subjects', subjectRoutes);
 app.use('/api/music', musicRoutes);
 app.use('/api/planner', plannerRoutes);

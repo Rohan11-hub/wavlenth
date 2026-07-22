@@ -58,45 +58,45 @@ MAIN CONTENT
 <header class="topbar">
 <div>
 <h1 class="settings-title">Settings</h1>
-<p class="settings-subtitle">Manage your account and track your progress.</p>
+<p class="settings-subtitle">Manage your account, preferences, and study progress.</p>
 </div>
+<div class="topbar-actions">
+<span id="saveStatus" class="save-status"></span>
 <button class="theme-toggle" aria-label="Toggle theme">
 <span class="theme-label">DARK</span>
 </button>
+</div>
 </header>
 
 <main class="app-content settings-content">
 
-<!-- PROFILE -->
+<!-- PROFILE & ACCOUNT -->
 <section class="section-block" id="section-profile">
-<h2 class="section-heading">Profile</h2>
+<h2 class="section-heading">Account Information</h2>
+
 <div class="panel profile-card">
-<div class="profile-avatar" aria-hidden="true"></div>
+<div class="profile-avatar" id="profileAvatar" aria-hidden="true"></div>
 <div class="profile-info">
-<p class="profile-name" id="profileName">Rohan Gupta</p>
-<p class="profile-username" id="profileUsername">@rohan</p>
-<p class="profile-joined" id="profileJoined">Joined July 2026</p>
+<p class="profile-name" id="profileName">Loading...</p>
+<p class="profile-username" id="profileUsername">@loading</p>
+<p class="profile-joined" id="profileJoined">Joined Date: --</p>
 </div>
 <button class="btn-outline" id="editProfileBtn">Edit Profile</button>
 </div>
-</section>
 
-<!-- ACCOUNT -->
-<section class="section-block" id="section-account">
-<h2 class="section-heading">Account</h2>
-<div class="account-grid">
+<div class="account-grid" style="margin-top: 16px;">
 <div class="account-card">
 <span class="account-icon">📧</span>
 <div>
 <p class="account-label">Email</p>
-<p class="account-value" id="accountEmail">rohan@example.com</p>
+<p class="account-value" id="accountEmail">loading...</p>
 </div>
 </div>
 <div class="account-card">
 <span class="account-icon">👤</span>
 <div>
 <p class="account-label">Username</p>
-<p class="account-value" id="accountUsername">rohan</p>
+<p class="account-value" id="accountUsername">loading...</p>
 </div>
 </div>
 <div class="account-card account-card-password">
@@ -110,7 +110,269 @@ MAIN CONTENT
 </div>
 </section>
 
-<!-- PROGRESS -->
+<!-- APPEARANCE -->
+<section class="section-block" id="section-appearance">
+<h2 class="section-heading">Appearance</h2>
+<div class="preferences-grid">
+
+<!-- Theme Option -->
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">🌙</span>
+<div>
+<p class="preference-label">Theme Mode</p>
+<p class="preference-sub" id="themeSubLabel">Dark mode</p>
+</div>
+</div>
+<div class="theme-select-wrapper">
+<select id="themeSelect" class="settings-select">
+<option value="dark">Dark</option>
+<option value="light">Light</option>
+<option value="system">System</option>
+</select>
+</div>
+</div>
+
+<!-- Accent Color Option -->
+<div class="preference-card accent-preference-card">
+<div class="preference-info">
+<span class="preference-icon">🎨</span>
+<div>
+<p class="preference-label">Accent Colour</p>
+<p class="preference-sub">Personalize your application primary color</p>
+</div>
+</div>
+<div class="accent-picker-grid" id="accentPickerGrid">
+<button class="accent-chip" data-color="#EF4444" data-name="Crimson" style="background: #EF4444;" title="Crimson (Music)"></button>
+<button class="accent-chip" data-color="#00674F" data-name="Deep Teal" style="background: #00674F;" title="Deep Teal (Subjects)"></button>
+<button class="accent-chip" data-color="#C76D3A" data-name="Burnt Orange" style="background: #C76D3A;" title="Burnt Orange (Goals)"></button>
+<button class="accent-chip" data-color="#06B6D4" data-name="Cyan" style="background: #06B6D4;" title="Cyan (Analytics)"></button>
+<button class="accent-chip" data-color="#C08081" data-name="Dusty Rose" style="background: #C08081;" title="Dusty Rose (Planner)"></button>
+<button class="accent-chip" data-color="#800020" data-name="Burgundy" style="background: #800020;" title="Burgundy (Focus)"></button>
+</div>
+</div>
+
+</div>
+</section>
+
+<!-- NOTIFICATIONS -->
+<section class="section-block" id="section-notifications">
+<h2 class="section-heading">Notifications</h2>
+<div class="preferences-grid">
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">📖</span>
+<div>
+<p class="preference-label">Study Reminders</p>
+<p class="preference-sub">Daily notifications for study schedules</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingStudyReminders">
+<span class="switch-track"></span>
+</label>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">🎯</span>
+<div>
+<p class="preference-label">Goal Reminders</p>
+<p class="preference-sub">Updates on your target study milestones</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingGoalReminders">
+<span class="switch-track"></span>
+</label>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">📅</span>
+<div>
+<p class="preference-label">Planner Reminders</p>
+<p class="preference-sub">Alerts for upcoming scheduled tasks</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingPlannerReminders">
+<span class="switch-track"></span>
+</label>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">⏱</span>
+<div>
+<p class="preference-label">Focus Timer Notifications</p>
+<p class="preference-sub">Sound & browser notifications on timer finish</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingFocusNotifications">
+<span class="switch-track"></span>
+</label>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">📊</span>
+<div>
+<p class="preference-label">Weekly Analytics Summary</p>
+<p class="preference-sub">Weekly report of study performance & streak</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingWeeklyAnalytics">
+<span class="switch-track"></span>
+</label>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">📢</span>
+<div>
+<p class="preference-label">Product Announcements</p>
+<p class="preference-sub">Updates about new Wavelength features</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingProductAnnouncements">
+<span class="switch-track"></span>
+</label>
+</div>
+
+</div>
+</section>
+
+<!-- PRIVACY -->
+<section class="section-block" id="section-privacy">
+<h2 class="section-heading">Privacy</h2>
+<div class="preferences-grid">
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">🔒</span>
+<div>
+<p class="preference-label">Private Profile</p>
+<p class="preference-sub">Hide your study streak & statistics from public leaderboards</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingPrivateProfile">
+<span class="switch-track"></span>
+</label>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">📊</span>
+<div>
+<p class="preference-label">Allow Anonymous Analytics</p>
+<p class="preference-sub">Help us improve Wavelength with usage insights</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingAnonymousAnalytics">
+<span class="switch-track"></span>
+</label>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">🤖</span>
+<div>
+<p class="preference-label">Allow AI to Access Study Data</p>
+<p class="preference-sub">Enable AI tutor to personalize recommendations from your progress</p>
+</div>
+</div>
+<label class="switch">
+<input type="checkbox" id="settingAiAccess">
+<span class="switch-track"></span>
+</label>
+</div>
+
+</div>
+</section>
+
+<!-- SECURITY -->
+<section class="section-block" id="section-security">
+<h2 class="section-heading">Security</h2>
+<div class="account-grid">
+<div class="account-card">
+<span class="account-icon">🕒</span>
+<div>
+<p class="account-label">Last Login</p>
+<p class="account-value" id="securityLastLogin">Today</p>
+</div>
+</div>
+<div class="account-card">
+<span class="account-icon">💻</span>
+<div>
+<p class="account-label">Current Device</p>
+<p class="account-value" id="securityCurrentDevice">Web Browser</p>
+</div>
+</div>
+<div class="account-card">
+<span class="account-icon">📅</span>
+<div>
+<p class="account-label">Account Created</p>
+<p class="account-value" id="securityAccountCreated">--</p>
+</div>
+</div>
+</div>
+
+<div class="security-actions" style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
+<button class="btn-outline" data-logout>Log Out</button>
+<button class="btn-outline" id="logoutAllDevicesBtn">Log Out All Devices</button>
+</div>
+</section>
+
+<!-- DATA MANAGEMENT -->
+<section class="section-block" id="section-data">
+<h2 class="section-heading">Data Management</h2>
+<div class="preferences-grid">
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">📥</span>
+<div>
+<p class="preference-label">Export Data</p>
+<p class="preference-sub">Download JSON backup of your goals, planner, subjects & analytics</p>
+</div>
+</div>
+<button class="btn-outline btn-small" id="exportDataBtn">Export JSON</button>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">📤</span>
+<div>
+<p class="preference-label">Import Data</p>
+<p class="preference-sub">Restore your settings & progress from a backup JSON file</p>
+</div>
+</div>
+<input type="file" id="importFileInput" accept=".json" style="display: none;">
+<button class="btn-outline btn-small" id="importDataBtn">Import JSON</button>
+</div>
+
+<div class="preference-card">
+<div class="preference-info">
+<span class="preference-icon">⚠️</span>
+<div>
+<p class="preference-label">Reset Application Data</p>
+<p class="preference-sub">Reset your progress, completed topics & streak history</p>
+</div>
+</div>
+<button class="btn-outline btn-small" id="resetDataBtn" style="color: #f87171; border-color: rgba(248, 113, 113, 0.4);">Reset Data</button>
+</div>
+
+</div>
+</section>
+
+<!-- PROGRESS SECTION -->
 <section class="section-block" id="section-progress">
 <h2 class="section-heading">Progress</h2>
 
@@ -168,61 +430,101 @@ MAIN CONTENT
 </div>
 </section>
 
-<!-- PREFERENCES -->
-<section class="section-block" id="section-preferences">
-<h2 class="section-heading">Preferences</h2>
-<div class="preferences-grid">
-<div class="preference-card">
-<div class="preference-info">
-<span class="preference-icon">🌙</span>
-<div>
-<p class="preference-label">Theme</p>
-<p class="preference-sub" id="themeSubLabel">Dark mode</p>
-</div>
-</div>
-<label class="switch">
-<input type="checkbox" id="themeSwitch">
-<span class="switch-track"></span>
-</label>
-</div>
-<div class="preference-card disabled">
-<div class="preference-info">
-<span class="preference-icon">🔔</span>
-<div>
-<p class="preference-label">Notifications</p>
-<p class="preference-sub">Coming soon</p>
-</div>
-</div>
-<label class="switch">
-<input type="checkbox" disabled>
-<span class="switch-track"></span>
-</label>
-</div>
-<div class="preference-card disabled">
-<div class="preference-info">
-<span class="preference-icon">🌍</span>
-<div>
-<p class="preference-label">Language</p>
-<p class="preference-sub">English (Coming soon)</p>
-</div>
-</div>
-</div>
-</div>
-</section>
-
-<!-- LOGOUT -->
+<!-- DANGER ZONE -->
 <section class="danger-zone" id="section-logout">
-<h2 class="danger-heading">Logout</h2>
+<h2 class="danger-heading">Danger Zone</h2>
 <div class="danger-row">
 <div>
-<p class="danger-label">Log out of Wavelength</p>
-<p class="danger-sub">You'll need to sign in again to access your dashboard.</p>
+<p class="danger-label">Delete Account</p>
+<p class="danger-sub">Permanently delete your account and all associated study data.</p>
 </div>
-<button class="btn-danger" data-logout>Logout</button>
+<button class="btn-danger" id="deleteAccountBtn">Delete Account</button>
 </div>
 </section>
 
 </main>
+</div>
+</div>
+
+<!-- ============================
+MODALS
+============================ -->
+
+<!-- EDIT PROFILE MODAL -->
+<div class="modal-overlay" id="editProfileModal">
+<div class="modal-card">
+<h3 class="modal-title">Edit Profile</h3>
+<form id="editProfileForm">
+<div class="modal-field">
+<label class="modal-label" for="inputEditName">Full Name</label>
+<input type="text" id="inputEditName" class="modal-input" required>
+</div>
+<div class="modal-field">
+<label class="modal-label" for="inputEditUsername">Username</label>
+<input type="text" id="inputEditUsername" class="modal-input" required>
+</div>
+<div class="modal-field">
+<label class="modal-label" for="inputEditEmail">Email Address</label>
+<input type="email" id="inputEditEmail" class="modal-input" required>
+</div>
+<div class="modal-error" id="editProfileError"></div>
+<div class="modal-actions">
+<button type="button" class="btn-outline btn-small modal-close">Cancel</button>
+<button type="submit" class="btn-primary-modal">Save Changes</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- CHANGE PASSWORD MODAL -->
+<div class="modal-overlay" id="changePasswordModal">
+<div class="modal-card">
+<h3 class="modal-title">Change Password</h3>
+<form id="changePasswordForm">
+<div class="modal-field">
+<label class="modal-label" for="inputCurrentPassword">Current Password</label>
+<input type="password" id="inputCurrentPassword" class="modal-input" required>
+</div>
+<div class="modal-field">
+<label class="modal-label" for="inputNewPassword">New Password (min 8 chars)</label>
+<input type="password" id="inputNewPassword" class="modal-input" required minlength="8">
+</div>
+<div class="modal-field">
+<label class="modal-label" for="inputConfirmNewPassword">Confirm New Password</label>
+<input type="password" id="inputConfirmNewPassword" class="modal-input" required minlength="8">
+</div>
+<div class="modal-error" id="changePasswordError"></div>
+<div class="modal-actions">
+<button type="button" class="btn-outline btn-small modal-close">Cancel</button>
+<button type="submit" class="btn-primary-modal">Update Password</button>
+</div>
+</form>
+</div>
+</div>
+
+<!-- RESET DATA MODAL -->
+<div class="modal-overlay" id="resetDataModal">
+<div class="modal-card">
+<h3 class="modal-title">Reset Application Data</h3>
+<p class="modal-text">Are you sure you want to reset your study data? This will clear your completed topics, flashcards, and streak history. Your account will remain active.</p>
+<div class="modal-error" id="resetDataError"></div>
+<div class="modal-actions">
+<button type="button" class="btn-outline btn-small modal-close">Cancel</button>
+<button type="button" class="btn-danger btn-small" id="confirmResetDataBtn">Reset Data</button>
+</div>
+</div>
+</div>
+
+<!-- DELETE ACCOUNT MODAL -->
+<div class="modal-overlay" id="deleteAccountModal">
+<div class="modal-card">
+<h3 class="modal-title" style="color: #ef4444;">Delete Account</h3>
+<p class="modal-text">This action is permanent and cannot be undone. All your progress, preferences, and account data will be permanently removed.</p>
+<div class="modal-error" id="deleteAccountError"></div>
+<div class="modal-actions">
+<button type="button" class="btn-outline btn-small modal-close">Cancel</button>
+<button type="button" class="btn-danger btn-small" id="confirmDeleteAccountBtn">Permanently Delete</button>
+</div>
 </div>
 </div>
 
