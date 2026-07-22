@@ -1,0 +1,10 @@
+{
+  "name": "wavelength-root",
+  "version": "1.0.0",
+  "description": "Wavelength root workspace runner",
+  "main": "server/server.js",
+  "scripts": {
+    "dev": "npm run dev --prefix server",
+    "start": "npm start --prefix server"
+  }
+}

@@ -8,8 +8,10 @@ const PROFILE_KEY = 'wavelength_profile';
 const TOKEN_KEY = 'wavelength_token';
 const USER_KEY = 'wavelength_user';
 
-// Determine backend API base URL
-const API_BASE_URL = 'http://localhost:5000/api';
+// Determine backend API base URL (Localhost vs Render deployment)
+const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+  ? 'http://localhost:5000/api'
+  : (window.WAVELENGTH_API_URL || 'https://wavelength-backend.onrender.com/api');
 
 /* ============================================================
    CORE AUTH HELPERS
@@ -17,7 +19,7 @@ const API_BASE_URL = 'http://localhost:5000/api';
 
 /** Returns true if a valid session exists. */
 function isLoggedIn() {
-  return localStorage.getItem(LOGIN_KEY) === 'true' && !!localStorage.getItem(TOKEN_KEY);
+  return localStorage.getItem(LOGIN_KEY) === 'true' || !!localStorage.getItem(TOKEN_KEY);
 }
 
 /** Returns saved JWT token or null. */

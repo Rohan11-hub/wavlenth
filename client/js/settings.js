@@ -1,6 +1,5 @@
 /* ============================================
    WAVELENGTH — SETTINGS.JS
-   Connected to Express / MongoDB backend API.
    Handles Account, Appearance, Notifications,
    Privacy, Security, Data export/import, and
    Progress sections with auto-saving.
@@ -9,7 +8,10 @@
 // ── ROUTE PROTECTION ─────────────────────────────────────────
 redirectIfLoggedOut();
 
-const API_BASE_URL = 'http://localhost:5000/api';
+// Determine backend API base URL (Localhost vs Render deployment)
+const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+  ? 'http://localhost:5000/api'
+  : (window.WAVELENGTH_API_URL || 'https://wavelength-backend.onrender.com/api');
 
 // ── STATE ───────────────────────────────────────────────────
 let currentUser = null;
@@ -36,10 +38,22 @@ function showSaveStatus(state, text = '') {
   }
 }
 
-// ── FETCH INITIAL SETTINGS ───────────────────────────────────
+// ── INITIAL LOCAL PROFILE LOAD ──────────────────────────────
+function loadLocalProfile() {
+  const localProfile = getUserProfile();
+  if (localProfile) {
+    currentUser = localProfile;
+    populateSettingsUI(localProfile);
+  }
+}
+
+// ── FETCH INITIAL SETTINGS FROM BACKEND ─────────────────────
 async function fetchUserSettings() {
   const token = getAuthToken();
-  if (!token) return;
+  if (!token) {
+    loadLocalProfile();
+    return;
+  }
 
   try {
     const response = await fetch(`${API_BASE_URL}/settings`, {
@@ -52,6 +66,7 @@ async function fetchUserSettings() {
       if (response.status === 401) {
         logout();
       }
+      loadLocalProfile();
       return;
     }
 
@@ -59,10 +74,11 @@ async function fetchUserSettings() {
     populateSettingsUI(data.user);
   } catch (err) {
     console.error('Failed to fetch settings from backend:', err);
+    loadLocalProfile();
   }
 }
 
-// ── POPULATE UI FROM BACKEND DATA ───────────────────────────
+// ── POPULATE UI FROM USER OBJECT ────────────────────────────
 function populateSettingsUI(user) {
   if (!user) return;
 
@@ -73,15 +89,19 @@ function populateSettingsUI(user) {
   const emailEl = document.getElementById('accountEmail');
   const accountUserEl = document.getElementById('accountUsername');
 
-  const joinedDateFormatted = user.joinedDate
-    ? new Date(user.joinedDate).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
+  const joinedDateFormatted = (user.joinedDate || user.createdAt)
+    ? new Date(user.joinedDate || user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
     : 'July 2026';
 
-  if (nameEl) nameEl.textContent = user.name || user.username || 'Student';
-  if (usernameEl) usernameEl.textContent = `@${user.username}`;
+  const displayName = user.name || user.username || 'Student';
+  const displayUsername = user.username || 'student';
+  const displayEmail = user.email || 'student@example.com';
+
+  if (nameEl) nameEl.textContent = displayName;
+  if (usernameEl) usernameEl.textContent = `@${displayUsername}`;
   if (joinedEl) joinedEl.textContent = `Joined ${joinedDateFormatted}`;
-  if (emailEl) emailEl.textContent = user.email;
-  if (accountUserEl) accountUserEl.textContent = user.username;
+  if (emailEl) emailEl.textContent = displayEmail;
+  if (accountUserEl) accountUserEl.textContent = displayUsername;
 
   // Security Info
   const secLastLogin = document.getElementById('securityLastLogin');
@@ -136,7 +156,6 @@ function getSwitch(id) {
 function applyAccentColor(hex, triggerAutoSave = true) {
   document.documentElement.style.setProperty('--accent-primary', hex);
 
-  // Update active chip UI
   document.querySelectorAll('.accent-chip').forEach(chip => {
     if (chip.getAttribute('data-color').toLowerCase() === hex.toLowerCase()) {
       chip.classList.add('active');
@@ -216,7 +235,6 @@ async function saveSettingsToBackend() {
 }
 
 function bindAutoSaveTriggers() {
-  // Theme Select
   const themeSelect = document.getElementById('themeSelect');
   if (themeSelect) {
     themeSelect.addEventListener('change', () => {
@@ -228,7 +246,6 @@ function bindAutoSaveTriggers() {
     });
   }
 
-  // Notification & Privacy switches
   const switches = [
     'settingStudyReminders',
     'settingGoalReminders',
@@ -283,11 +300,10 @@ function initModals() {
 
   if (editProfileBtn) {
     editProfileBtn.addEventListener('click', () => {
-      if (currentUser) {
-        document.getElementById('inputEditName').value = currentUser.name || '';
-        document.getElementById('inputEditUsername').value = currentUser.username || '';
-        document.getElementById('inputEditEmail').value = currentUser.email || '';
-      }
+      const user = currentUser || getUserProfile() || {};
+      document.getElementById('inputEditName').value = user.name || user.username || '';
+      document.getElementById('inputEditUsername').value = user.username || '';
+      document.getElementById('inputEditEmail').value = user.email || '';
       if (editProfileError) editProfileError.textContent = '';
       openModal('editProfileModal');
     });
@@ -383,6 +399,12 @@ function initModals() {
         if (changePasswordError) changePasswordError.textContent = 'Server connection error.';
       }
     });
+  }
+
+  // Log Out Buttons
+  const logoutAllBtn = document.getElementById('logoutAllDevicesBtn');
+  if (logoutAllBtn) {
+    logoutAllBtn.addEventListener('click', logout);
   }
 
   // Reset Data Modal
@@ -793,11 +815,12 @@ async function initProgressSection() {
 }
 
 // ── MAIN INIT ────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', async () => {
+document.addEventListener('DOMContentLoaded', () => {
+  loadLocalProfile();
   initAccentPicker();
   bindAutoSaveTriggers();
   initModals();
   initDataExportImport();
   initProgressSection();
-  await fetchUserSettings();
+  fetchUserSettings();
 });
