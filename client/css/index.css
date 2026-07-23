@@ -156,7 +156,7 @@
 .band-note {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  color: var(--accent-subjects);
+  color: var(--accent-primary);
 }
 
 .hero-line {
@@ -300,6 +300,14 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--space-xl);
+}
+
+.creator-note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  text-align: center;
+  margin-top: var(--space-xl);
 }
 
 .why-point h3 {
