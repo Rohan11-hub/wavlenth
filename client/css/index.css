@@ -156,7 +156,7 @@
 .band-note {
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
-  color: var(--accent-primary);
+  color: var(--accent-subjects);
 }
 
 .hero-line {
@@ -239,7 +239,7 @@
 
 .feature-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: var(--space-lg);
 }
 

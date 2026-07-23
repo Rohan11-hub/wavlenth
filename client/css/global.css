@@ -18,15 +18,17 @@
   --border: rgba(255, 255, 255, 0.08);
 
   /* Section accents */
-  --accent-dashboard: #EAB308;
+  /* Section accents — single source of truth for every
+     page's accent color. Pages should reference these
+     tokens directly rather than redefining a local variant. */
+  --accent-dashboard: #D4AF37;
+  --accent-music: #EF4444;
+  --accent-ai: #5B7CFA;
   --accent-subjects: #00674F;
-  --accent-ai: #2563EB;
-  --accent-music: #ef4444;
-  --accent-focus: #872b84;
+  --accent-focus: #C026D3;
   --accent-planner: #C08081;
   --accent-goals: #C76D3A;
   --accent-analytics: #0891B2;
-  --accent-settings: #64748B;
 
   /* Primary accent (landing page uses gold — ties to Dashboard) */
   --accent-primary: var(--accent-dashboard);
