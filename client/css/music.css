@@ -349,6 +349,17 @@
   color: var(--muted);
 }
 
+.no-results {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  text-align: center;
+  padding: var(--space-xl);
+  max-width: 480px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
 /* ---------- Now Playing panel (Spotify embed) ---------- */
 .now-playing-panel {
   position: fixed;

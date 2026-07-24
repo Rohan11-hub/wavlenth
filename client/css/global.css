@@ -28,7 +28,7 @@
   --accent-focus: #C026D3;
   --accent-planner: #C08081;
   --accent-goals: #C76D3A;
-  --accent-analytics: #06B6D4;
+  --accent-analytics: #0891B2;
 
   /* Primary accent (landing page uses gold — ties to Dashboard) */
   --accent-primary: var(--accent-dashboard);
