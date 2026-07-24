@@ -3,15 +3,14 @@
    Music-specific only. Shared app-shell lives
    in app-shell.css. Tokens live in global.css.
 
-   Uses a local --music-accent (#ef4444) rather
+   Uses a local --accent-music (#ef4444) rather
    than the sitewide --accent-music token, so this
    page's red doesn't shift colors already in use
    on the sidebar/dashboard/subjects pages.
 ============================================ */
 
-.app-content {
-  --music-accent: #ef4444;
-}
+
+
 
 .music-title {
   font-family: var(--font-display);
@@ -29,7 +28,7 @@
 }
 
 .section-heading {
-  color: var(--music-accent);
+  color: var(--accent-music);
 }
 
 .section-sub {
@@ -59,7 +58,7 @@
 
 .music-search:focus {
   outline: none;
-  border-color: var(--music-accent);
+  border-color: var(--accent-music);
   box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
 }
 
@@ -88,9 +87,9 @@
 }
 
 .mood-pill.active {
-  border-color: var(--music-accent);
+  border-color: var(--accent-music);
   background: var(--card-hover);
-  color: var(--music-accent);
+  color: var(--accent-music);
 }
 
 /* ---------- Study categories ---------- */
@@ -118,7 +117,7 @@
 }
 
 .category-card.active {
-  border-color: var(--music-accent);
+  border-color: var(--accent-music);
   background: var(--card-hover);
 }
 
@@ -168,8 +167,8 @@
 }
 
 .genre-pill.active {
-  border-color: var(--music-accent);
-  color: var(--music-accent);
+  border-color: var(--accent-music);
+  color: var(--accent-music);
 }
 
 /* ---------- Active filters bar ---------- */
@@ -202,8 +201,8 @@
 .active-filter-chip {
   font-family: var(--font-mono);
   font-size: 11px;
-  color: var(--music-accent);
-  border: 1px solid var(--music-accent);
+  color: var(--accent-music);
+  border: 1px solid var(--accent-music);
   border-radius: 999px;
   padding: 4px 10px;
 }
@@ -249,7 +248,7 @@
   width: 100%;
   aspect-ratio: 1;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--cover-a, var(--music-accent)), var(--cover-b, var(--accent-focus)));
+  background: linear-gradient(135deg, var(--cover-a, var(--accent-music)), var(--cover-b, var(--accent-focus)));
 }
 
 .playlist-favorite {
@@ -273,7 +272,7 @@
 }
 
 .playlist-favorite.favorited {
-  color: var(--music-accent);
+  color: var(--accent-music);
 }
 
 .playlist-name {
@@ -305,8 +304,8 @@
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--music-accent);
-  border: 1px solid var(--music-accent);
+  color: var(--accent-music);
+  border: 1px solid var(--accent-music);
   border-radius: 8px;
   padding: 8px 16px;
   margin-top: var(--space-xs);
@@ -314,7 +313,7 @@
 }
 
 .playlist-card:hover .playlist-open-btn {
-  background: var(--music-accent);
+  background: var(--accent-music);
   color: #FFFFFF;
 }
 
@@ -374,6 +373,7 @@
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
+
   .mood-grid,
   .category-grid {
     grid-template-columns: repeat(3, 1fr);
@@ -385,6 +385,7 @@
 }
 
 @media (max-width: 700px) {
+
   .mood-grid,
   .category-grid {
     grid-template-columns: repeat(2, 1fr);
