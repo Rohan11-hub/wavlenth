@@ -6,7 +6,7 @@
 ============================================ */
 
 // ── ROUTE PROTECTION ─────────────────────────────────────────
-redirectIfLoggedOut();
+// Must run after DOMContentLoaded so auth.js is parsed first.
 
 // Determine backend API base URL (Localhost vs Render deployment)
 const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
@@ -23,6 +23,7 @@ function showSaveStatus(state, text = '') {
   if (!badge) return;
 
   badge.className = `save-status ${state}`;
+  badge.style.opacity = '1';
 
   if (state === 'saving') {
     badge.textContent = 'Saving...';
@@ -32,49 +33,9 @@ function showSaveStatus(state, text = '') {
       if (badge.classList.contains('saved')) {
         badge.style.opacity = '0';
       }
-    }, 2000);
+    }, 2500);
   } else if (state === 'error') {
     badge.textContent = text || 'Error saving';
-  }
-}
-
-// ── INITIAL LOCAL PROFILE LOAD ──────────────────────────────
-function loadLocalProfile() {
-  const localProfile = getUserProfile();
-  if (localProfile) {
-    currentUser = localProfile;
-    populateSettingsUI(localProfile);
-  }
-}
-
-// ── FETCH INITIAL SETTINGS FROM BACKEND ─────────────────────
-async function fetchUserSettings() {
-  const token = getAuthToken();
-  if (!token) {
-    loadLocalProfile();
-    return;
-  }
-
-  try {
-    const response = await fetch(`${API_BASE_URL}/settings`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      if (response.status === 401) {
-        logout();
-      }
-      loadLocalProfile();
-      return;
-    }
-
-    currentUser = data.user;
-    populateSettingsUI(data.user);
-  } catch (err) {
-    console.error('Failed to fetch settings from backend:', err);
-    loadLocalProfile();
   }
 }
 
@@ -88,6 +49,7 @@ function populateSettingsUI(user) {
   const joinedEl = document.getElementById('profileJoined');
   const emailEl = document.getElementById('accountEmail');
   const accountUserEl = document.getElementById('accountUsername');
+  const avatarEl = document.getElementById('profileAvatar');
 
   const joinedDateFormatted = (user.joinedDate || user.createdAt)
     ? new Date(user.joinedDate || user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
@@ -95,13 +57,19 @@ function populateSettingsUI(user) {
 
   const displayName = user.name || user.username || 'Student';
   const displayUsername = user.username || 'student';
-  const displayEmail = user.email || 'student@example.com';
+  const displayEmail = user.email || '—';
 
   if (nameEl) nameEl.textContent = displayName;
   if (usernameEl) usernameEl.textContent = `@${displayUsername}`;
   if (joinedEl) joinedEl.textContent = `Joined ${joinedDateFormatted}`;
   if (emailEl) emailEl.textContent = displayEmail;
   if (accountUserEl) accountUserEl.textContent = displayUsername;
+
+  // Avatar initials
+  if (avatarEl) {
+    const initials = displayName.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
+    avatarEl.textContent = initials;
+  }
 
   // Security Info
   const secLastLogin = document.getElementById('securityLastLogin');
@@ -126,7 +94,7 @@ function populateSettingsUI(user) {
   const userAccent = user.accent || '#00674F';
   applyAccentColor(userAccent, false);
 
-  // Notifications
+  // Notifications — read from nested settings.notifications
   const notifs = user.settings?.notifications || {};
   setSwitch('settingStudyReminders', notifs.studyReminders ?? true);
   setSwitch('settingGoalReminders', notifs.goalReminders ?? true);
@@ -140,6 +108,52 @@ function populateSettingsUI(user) {
   setSwitch('settingPrivateProfile', privacy.privateProfile ?? false);
   setSwitch('settingAnonymousAnalytics', privacy.anonymousAnalytics ?? true);
   setSwitch('settingAiAccess', privacy.aiAccess ?? true);
+}
+
+// ── INITIAL LOCAL PROFILE LOAD ──────────────────────────────
+function loadLocalProfile() {
+  const localProfile = getUserProfile();
+  if (localProfile) {
+    currentUser = localProfile;
+    populateSettingsUI(localProfile);
+  }
+}
+
+// ── FETCH INITIAL SETTINGS FROM BACKEND ─────────────────────
+async function fetchUserSettings() {
+  const token = getAuthToken();
+  if (!token) {
+    // No JWT — try local fallback
+    loadLocalProfile();
+    return;
+  }
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/settings`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      if (response.status === 401) {
+        logout();
+        return;
+      }
+      // Non-auth error: use local profile as fallback
+      loadLocalProfile();
+      return;
+    }
+
+    currentUser = data.user;
+    // Update localStorage with fresh data from server
+    localStorage.setItem('wavelength_profile', JSON.stringify(data.user));
+    localStorage.setItem('wavelength_user', JSON.stringify(data.user));
+    populateSettingsUI(data.user);
+  } catch (err) {
+    console.warn('Could not reach backend; using local profile.', err.message);
+    loadLocalProfile();
+  }
 }
 
 function setSwitch(id, value) {
@@ -280,6 +294,7 @@ function closeModal(modalId) {
 }
 
 function initModals() {
+  // Close on X button
   document.querySelectorAll('.modal-close').forEach(btn => {
     btn.addEventListener('click', () => {
       const overlay = btn.closest('.modal-overlay');
@@ -287,13 +302,14 @@ function initModals() {
     });
   });
 
+  // Close on backdrop click
   document.querySelectorAll('.modal-overlay').forEach(overlay => {
     overlay.addEventListener('click', e => {
       if (e.target === overlay) overlay.classList.remove('active');
     });
   });
 
-  // Edit Profile
+  // ── Edit Profile ───────────────────────────────────────────
   const editProfileBtn = document.getElementById('editProfileBtn');
   const editProfileForm = document.getElementById('editProfileForm');
   const editProfileError = document.getElementById('editProfileError');
@@ -301,9 +317,12 @@ function initModals() {
   if (editProfileBtn) {
     editProfileBtn.addEventListener('click', () => {
       const user = currentUser || getUserProfile() || {};
-      document.getElementById('inputEditName').value = user.name || user.username || '';
-      document.getElementById('inputEditUsername').value = user.username || '';
-      document.getElementById('inputEditEmail').value = user.email || '';
+      const nameInput = document.getElementById('inputEditName');
+      const userInput = document.getElementById('inputEditUsername');
+      const emailInput = document.getElementById('inputEditEmail');
+      if (nameInput) nameInput.value = user.name || user.username || '';
+      if (userInput) userInput.value = user.username || '';
+      if (emailInput) emailInput.value = user.email || '';
       if (editProfileError) editProfileError.textContent = '';
       openModal('editProfileModal');
     });
@@ -314,10 +333,15 @@ function initModals() {
       e.preventDefault();
       if (editProfileError) editProfileError.textContent = '';
 
-      const name = document.getElementById('inputEditName').value;
-      const username = document.getElementById('inputEditUsername').value;
-      const email = document.getElementById('inputEditEmail').value;
+      const name = document.getElementById('inputEditName').value.trim();
+      const username = document.getElementById('inputEditUsername').value.trim();
+      const email = document.getElementById('inputEditEmail').value.trim();
       const token = getAuthToken();
+
+      if (!token) {
+        if (editProfileError) editProfileError.textContent = 'Not logged in. Please sign in again.';
+        return;
+      }
 
       try {
         const response = await fetch(`${API_BASE_URL}/settings/account`, {
@@ -345,16 +369,19 @@ function initModals() {
     });
   }
 
-  // Change Password
+  // ── Change Password ─────────────────────────────────────────
   const changePasswordBtn = document.getElementById('changePasswordBtn');
   const changePasswordForm = document.getElementById('changePasswordForm');
   const changePasswordError = document.getElementById('changePasswordError');
 
   if (changePasswordBtn) {
     changePasswordBtn.addEventListener('click', () => {
-      document.getElementById('inputCurrentPassword').value = '';
-      document.getElementById('inputNewPassword').value = '';
-      document.getElementById('inputConfirmNewPassword').value = '';
+      const cpInput = document.getElementById('inputCurrentPassword');
+      const npInput = document.getElementById('inputNewPassword');
+      const cnpInput = document.getElementById('inputConfirmNewPassword');
+      if (cpInput) cpInput.value = '';
+      if (npInput) npInput.value = '';
+      if (cnpInput) cnpInput.value = '';
       if (changePasswordError) changePasswordError.textContent = '';
       openModal('changePasswordModal');
     });
@@ -375,6 +402,10 @@ function initModals() {
       }
 
       const token = getAuthToken();
+      if (!token) {
+        if (changePasswordError) changePasswordError.textContent = 'Not logged in. Please sign in again.';
+        return;
+      }
 
       try {
         const response = await fetch(`${API_BASE_URL}/settings/password`, {
@@ -401,13 +432,13 @@ function initModals() {
     });
   }
 
-  // Log Out Buttons
+  // ── Log Out Buttons ─────────────────────────────────────────
   const logoutAllBtn = document.getElementById('logoutAllDevicesBtn');
   if (logoutAllBtn) {
     logoutAllBtn.addEventListener('click', logout);
   }
 
-  // Reset Data Modal
+  // ── Reset Data Modal ────────────────────────────────────────
   const resetDataBtn = document.getElementById('resetDataBtn');
   const confirmResetDataBtn = document.getElementById('confirmResetDataBtn');
   const resetDataError = document.getElementById('resetDataError');
@@ -422,6 +453,10 @@ function initModals() {
   if (confirmResetDataBtn) {
     confirmResetDataBtn.addEventListener('click', async () => {
       const token = getAuthToken();
+      if (!token) {
+        if (resetDataError) resetDataError.textContent = 'Not logged in.';
+        return;
+      }
       try {
         const response = await fetch(`${API_BASE_URL}/settings/reset`, {
           method: 'POST',
@@ -443,7 +478,7 @@ function initModals() {
     });
   }
 
-  // Delete Account Modal
+  // ── Delete Account Modal ────────────────────────────────────
   const deleteAccountBtn = document.getElementById('deleteAccountBtn');
   const confirmDeleteAccountBtn = document.getElementById('confirmDeleteAccountBtn');
   const deleteAccountError = document.getElementById('deleteAccountError');
@@ -458,6 +493,10 @@ function initModals() {
   if (confirmDeleteAccountBtn) {
     confirmDeleteAccountBtn.addEventListener('click', async () => {
       const token = getAuthToken();
+      if (!token) {
+        if (deleteAccountError) deleteAccountError.textContent = 'Not logged in.';
+        return;
+      }
       try {
         const response = await fetch(`${API_BASE_URL}/settings/account`, {
           method: 'DELETE',
@@ -488,6 +527,10 @@ function initDataExportImport() {
   if (exportBtn) {
     exportBtn.addEventListener('click', async () => {
       const token = getAuthToken();
+      if (!token) {
+        showSaveStatus('error', 'Please log in to export');
+        return;
+      }
       try {
         const response = await fetch(`${API_BASE_URL}/settings/export`, {
           method: 'POST',
@@ -506,6 +549,8 @@ function initDataExportImport() {
           a.click();
           URL.revokeObjectURL(url);
           showSaveStatus('saved', 'Exported JSON ✓');
+        } else {
+          showSaveStatus('error', 'Export failed');
         }
       } catch (err) {
         console.error('Export error:', err);
@@ -526,6 +571,10 @@ function initDataExportImport() {
         try {
           const importedObj = JSON.parse(event.target.result);
           const token = getAuthToken();
+          if (!token) {
+            showSaveStatus('error', 'Please log in to import');
+            return;
+          }
 
           const response = await fetch(`${API_BASE_URL}/settings/import`, {
             method: 'POST',
@@ -798,7 +847,7 @@ function renderProgressQuote() {
   if (attrEl) attrEl.textContent = `— ${quote.attr}`;
 }
 
-async function initProgressSection() {
+function initProgressSection() {
   const subjects = PROGRESS_DATA.subjects;
   const stats = PROGRESS_DATA.stats;
   const activities = PROGRESS_DATA.activities;
@@ -816,11 +865,21 @@ async function initProgressSection() {
 
 // ── MAIN INIT ────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
+  // Route protection — runs after DOM/scripts are ready
+  if (typeof redirectIfLoggedOut === 'function') {
+    redirectIfLoggedOut();
+  }
+
+  // 1. Immediately populate from localStorage (no flicker / "Loading...")
   loadLocalProfile();
+
+  // 2. Wire up all interactive elements
   initAccentPicker();
   bindAutoSaveTriggers();
   initModals();
   initDataExportImport();
   initProgressSection();
+
+  // 3. Fetch fresh data from backend (will update UI when it arrives)
   fetchUserSettings();
 });
