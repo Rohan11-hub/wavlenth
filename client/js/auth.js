@@ -13,6 +13,14 @@ const API_BASE_URL = (window.location.hostname === 'localhost' || window.locatio
   ? 'http://localhost:5000/api'
   : (window.WAVELENGTH_API_URL || 'https://wavelength-backend.onrender.com/api');
 
+// Expose resolved API base URL for debugging in the browser console
+try {
+  window.__WAVELENGTH_API_BASE_URL = API_BASE_URL;
+  console.log('[DEBUG] Wavelength API base URL ->', API_BASE_URL);
+} catch (e) {
+  // ignore in non-browser contexts
+}
+
 /* ============================================================
    CORE AUTH HELPERS
    ============================================================ */

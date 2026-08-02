@@ -40,13 +40,24 @@ app.use(
     origin: (origin, callback) => {
       // Allow requests with no origin (like mobile apps, Postman, curl, or file://)
       if (!origin) return callback(null, true);
+
+      // Build allowed origins from env: support comma-separated list for flexibility
+      const allowedOrigins = (process.env.CLIENT_URLS || process.env.CLIENT_URL || '')
+        .split(',')
+        .map(s => s.trim())
+        .filter(Boolean);
+
+      // Always allow non-production (local development)
+      if (process.env.NODE_ENV !== 'production') return callback(null, true);
+
+      // Allow explicit origins configured in env, or localhost patterns
       if (
-        process.env.NODE_ENV !== 'production' ||
-        origin === process.env.CLIENT_URL ||
+        allowedOrigins.includes(origin) ||
         /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
       ) {
         return callback(null, true);
       }
+
       return callback(new Error('Not allowed by CORS'));
     },
     credentials: true,
