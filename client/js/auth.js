@@ -47,13 +47,13 @@ function login(profile = {}, token = '') {
   window.location.href = 'dashboard.html';
 }
 
-/** Logs the user out and returns them to index.html. */
+/** Logs the user out and returns them to the login page. */
 function logout() {
   localStorage.removeItem(LOGIN_KEY);
   localStorage.removeItem(PROFILE_KEY);
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
-  window.location.href = 'index.html';
+  window.location.href = 'login.html';
 }
 
 /** Returns the saved profile object, or null if none exists. */

@@ -605,48 +605,23 @@ function initDataExportImport() {
 // ── PROGRESS SECTION DATA & RENDERING ─────────────────────────
 const PROGRESS_DATA = {
   stats: {
-    subjectsStarted: 6,
-    topicsCompleted: 23,
-    practicePapersCompleted: 14,
-    flashcardsCompleted: 187,
-    totalStudyTime: '42.5h',
-    currentStreak: 6,
+    subjectsStarted: 0,
+    topicsCompleted: 0,
+    practicePapersCompleted: 0,
+    flashcardsCompleted: 0,
+    totalStudyTime: '0h',
+    currentStreak: 0,
   },
-  subjects: [
-    { id: 'mathematics', name: 'Mathematics', icon: '📐', color: '#84A98C', progress: 65, completedTopics: 13, totalTopics: 20 },
-    { id: 'physics', name: 'Physics', icon: '⚡', color: '#D4AF37', progress: 42, completedTopics: 8, totalTopics: 19 },
-    { id: 'chemistry', name: 'Chemistry', icon: '🧪', color: '#5B7CFA', progress: 30, completedTopics: 6, totalTopics: 20 },
-    { id: 'biology', name: 'Biology', icon: '🧬', color: '#84A98C', progress: 55, completedTopics: 11, totalTopics: 20 },
-    { id: 'business-studies', name: 'Business Studies', icon: '💼', color: '#D4AF37', progress: 25, completedTopics: 5, totalTopics: 20 },
-    { id: 'economics', name: 'Economics', icon: '📈', color: '#5B7CFA', progress: 38, completedTopics: 7, totalTopics: 18 },
-    { id: 'computer-science', name: 'Computer Science', icon: '💻', color: '#EF4444', progress: 70, completedTopics: 14, totalTopics: 20 },
-    { id: 'english', name: 'English', icon: '📚', color: '#C026D3', progress: 50, completedTopics: 10, totalTopics: 20 },
-  ],
-  activities: [
-    { icon: '✅', text: 'Completed Forces & Motion in Physics', time: '2 hours ago' },
-    { icon: '🍅', text: 'Finished a 25-minute Focus Session', time: '4 hours ago' },
-    { icon: '📝', text: 'Practised Economics — Market Structures', time: 'Yesterday' },
-    { icon: '🤖', text: 'Used AI Assistant for Chemistry revision', time: 'Yesterday' },
-    { icon: '🎴', text: 'Completed 24 Flashcards in Mathematics', time: '2 days ago' },
-    { icon: '📄', text: 'Completed a Practice Paper in English', time: '3 days ago' },
-  ],
-  achievements: [
-    { icon: '🚀', name: 'First Study Session', desc: 'Complete your first study session', unlocked: true },
-    { icon: '📝', name: 'First Practice Paper', desc: 'Complete your first practice paper', unlocked: true },
-    { icon: '🔥', name: '7 Day Streak', desc: 'Study for 7 consecutive days', unlocked: true },
-    { icon: '📚', name: '25 Topics Completed', desc: 'Complete 25 topics across all subjects', unlocked: true },
-    { icon: '🍅', name: '100 Pomodoro Sessions', desc: 'Complete 100 focus sessions', unlocked: false },
-    { icon: '🎴', name: '500 Flashcards', desc: 'Review 500 flashcards total', unlocked: false },
-    { icon: '🏆', name: 'Subject Master', desc: 'Reach 100% in any subject', unlocked: false },
-    { icon: '⭐', name: '30 Day Streak', desc: 'Study for 30 consecutive days', unlocked: false },
-  ],
+  subjects: [],
+  activities: [],
+  achievements: [],
   insights: {
-    mostStudied: { label: 'Most Studied', value: 'Computer Science', sub: '8.5 hours this week' },
-    leastStudied: { label: 'Least Studied', value: 'Business Studies', sub: '2.1 hours this week' },
-    favourite: { label: 'Favourite Subject', value: 'Physics', sub: 'Opened 24 times' },
-    pomodoroTotal: { label: 'Total Pomodoro Sessions', value: '47', sub: '19.6 hours focused' },
-    averageTime: { label: 'Average Study Time', value: '1.8h', sub: 'per day this week' },
-    strongest: { label: 'Strongest Subject', value: 'Mathematics', sub: '65% completion' },
+    mostStudied: { label: 'Most Studied', value: 'No data yet', sub: 'Start a study session' },
+    leastStudied: { label: 'Least Studied', value: 'No data yet', sub: 'Add more subjects' },
+    favourite: { label: 'Favourite Subject', value: 'No data yet', sub: 'Study activity will appear here' },
+    pomodoroTotal: { label: 'Pomodoro Sessions', value: '0', sub: 'Focus sessions' },
+    averageTime: { label: 'Average Study Time', value: '0h', sub: 'per active day' },
+    strongest: { label: 'Strongest Subject', value: 'No data yet', sub: 'Complete more topics' },
   },
   quotes: [
     { text: 'Success is the sum of small efforts, repeated day in and day out.', attr: 'Robert Collier' },
@@ -863,6 +838,129 @@ function initProgressSection() {
   renderProgressQuote();
 }
 
+function renderProgressFromDashboard(dashboard = {}) {
+  const subjects = (dashboard.subjects?.items || []).map((subject) => ({
+    id: subject.id || subject.name,
+    name: subject.name || 'Subject',
+    icon: subject.icon || '📚',
+    color: subject.color || '#00674F',
+    progress: subject.progress || 0,
+    completedTopics: subject.completedTopics || 0,
+    totalTopics: subject.totalTopics || 0,
+  }));
+
+  const stats = {
+    subjectsStarted: dashboard.subjects?.count || subjects.length || 0,
+    topicsCompleted: dashboard.subjects?.completedTopics || 0,
+    practicePapersCompleted: dashboard.analytics?.weeklyTasksCompleted || 0,
+    flashcardsCompleted: dashboard.analytics?.weeklyPomodoros || 0,
+    totalStudyTime: `${dashboard.focus?.weeklyHours || 0}h`,
+    currentStreak: dashboard.streak?.current || 0,
+  };
+
+  const activities = [];
+  if (dashboard.planner?.upcomingRevision) {
+    activities.push({
+      icon: '📝',
+      text: `Upcoming revision: ${dashboard.planner.upcomingRevision.title}`,
+      time: 'Next on your planner',
+    });
+  }
+  if (dashboard.goals?.nearestDeadline) {
+    activities.push({
+      icon: '🎯',
+      text: `Goal deadline: ${dashboard.goals.nearestDeadline.title}`,
+      time: 'Nearest goal',
+    });
+  }
+  if (dashboard.music?.lastPlaylistPlayed) {
+    activities.push({
+      icon: '🎵',
+      text: `Last playlist: ${dashboard.music.lastPlaylistPlayed.title}`,
+      time: 'Recently played',
+    });
+  }
+  if (activities.length === 0) {
+    activities.push({
+      icon: '✨',
+      text: 'Your recent study activity will appear here as you progress.',
+      time: 'Ready to begin',
+    });
+  }
+
+  const achievements = [
+    { icon: '🔥', name: 'Current Streak', desc: `${stats.currentStreak} day streak`, unlocked: stats.currentStreak > 0 },
+    { icon: '📚', name: 'Subjects Started', desc: `${stats.subjectsStarted} active subjects`, unlocked: stats.subjectsStarted > 0 },
+    { icon: '✅', name: 'Topics Completed', desc: `${stats.topicsCompleted} completed topics`, unlocked: stats.topicsCompleted > 0 },
+    { icon: '⏱', name: 'Focus Time', desc: `${dashboard.focus?.weeklyHours || 0}h this week`, unlocked: (dashboard.focus?.weeklyHours || 0) > 0 },
+  ];
+
+  const insights = {
+    mostStudied: {
+      label: 'Most Studied',
+      value: dashboard.subjects?.mostStudied?.name || 'No data yet',
+      sub: dashboard.subjects?.mostStudied?.minutes
+        ? `${dashboard.subjects.mostStudied.minutes} mins this week`
+        : 'Start a study session',
+    },
+    leastStudied: {
+      label: 'Least Studied',
+      value: subjects.length > 1
+        ? subjects.slice().sort((a, b) => a.progress - b.progress)[0]?.name || 'No data yet'
+        : 'No data yet',
+      sub: subjects.length > 1 ? 'Lower recent progress' : 'Add more subjects',
+    },
+    favourite: {
+      label: 'Favourite Subject',
+      value: dashboard.subjects?.mostStudied?.name || 'No data yet',
+      sub: 'Based on your recent activity',
+    },
+    pomodoroTotal: {
+      label: 'Pomodoro Sessions',
+      value: dashboard.focus?.weeklyPomodoros || 0,
+      sub: 'this week',
+    },
+    averageTime: {
+      label: 'Average Study Time',
+      value: `${(dashboard.focus?.weeklyHours || 0) > 0 && (dashboard.analytics?.daysActive || 0) > 0 ? ((dashboard.focus.weeklyHours || 0) / (dashboard.analytics.daysActive || 1)).toFixed(1) : 0}h`,
+      sub: 'per active day',
+    },
+    strongest: {
+      label: 'Strongest Subject',
+      value: dashboard.subjects?.mostStudied?.name || 'No data yet',
+      sub: `${dashboard.subjects?.progress || 0}% overall progress`,
+    },
+  };
+
+  renderProgressOverview(stats);
+  renderOverallProgress(subjects);
+  renderProgressSubjects(subjects);
+  renderProgressAchievements(achievements);
+  renderProgressActivities(activities);
+  renderProgressInsights(insights);
+  renderProgressQuote();
+}
+
+async function fetchDashboardProgress() {
+  const token = getAuthToken();
+  if (!token) return;
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/dashboard`, {
+      headers: { Authorization: `Bearer ${token}` },
+    });
+
+    if (!response.ok) return;
+
+    const data = await response.json();
+    if (data.success && data.dashboard) {
+      renderProgressFromDashboard(data.dashboard);
+    }
+  } catch (err) {
+    console.warn('Could not load dashboard progress data.', err.message);
+  }
+}
+
 // ── MAIN INIT ────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   // Route protection — runs after DOM/scripts are ready
@@ -882,4 +980,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 3. Fetch fresh data from backend (will update UI when it arrives)
   fetchUserSettings();
+  fetchDashboardProgress();
 });

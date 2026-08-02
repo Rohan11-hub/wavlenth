@@ -5,9 +5,6 @@
    Falls back gracefully when data is empty.
 ============================================ */
 
-// ── ROUTE PROTECTION ─────────────────────────────────────────
-// Declared inside DOMContentLoaded so auth.js is already parsed.
-
 // ── API URL ──────────────────────────────────────────────────
 const DASH_API = (
   window.location.hostname === 'localhost' ||
@@ -17,6 +14,42 @@ const DASH_API = (
   ? 'http://localhost:5000/api'
   : (window.WAVELENGTH_API_URL || 'https://wavelength-backend.onrender.com/api');
 
+function setLoadingState() {
+  const list = document.querySelector('.task-list');
+  if (list) {
+    list.innerHTML = `
+      <li class="task-item task-empty">
+        <span style="color: var(--muted); font-size: 0.9rem;">Loading your dashboard…</span>
+      </li>
+    `;
+  }
+
+  const continueGrid = document.querySelector('.continue-grid');
+  if (continueGrid) {
+    continueGrid.innerHTML = `
+      <div class="continue-card" data-accent="goals">
+        <span class="continue-subject">Loading</span>
+        <span class="continue-topic">Fetching your latest goals…</span>
+        <a href="goals.html" class="continue-btn">View Goals</a>
+      </div>
+    `;
+  }
+
+  const musicTitle = document.querySelector('.music-title');
+  if (musicTitle) musicTitle.textContent = 'Loading...';
+
+  const musicArtist = document.querySelector('.music-artist');
+  if (musicArtist) musicArtist.textContent = 'Fetching music preview…';
+
+  document.querySelectorAll('.stat-value').forEach((value) => {
+    value.textContent = '—';
+  });
+
+  document.querySelectorAll('.stat-trend').forEach((trend) => {
+    trend.textContent = 'Loading...';
+  });
+}
+
 // ── GREETING ─────────────────────────────────────────────────
 function setGreeting(name) {
   const hour = new Date().getHours();
@@ -25,43 +58,32 @@ function setGreeting(name) {
   else if (hour < 18) timeOfDay = 'Good Afternoon';
 
   const greetingEl = document.getElementById('greeting');
-  const nameEl = document.getElementById('userName');
-
   const displayName = name || getUserProfile()?.name || getUserProfile()?.username || 'there';
 
-  if (nameEl) nameEl.textContent = displayName;
   if (greetingEl) {
-    // Replace only the text node (first child), keeping the <span> intact
-    const textNode = greetingEl.firstChild;
-    if (textNode && textNode.nodeType === Node.TEXT_NODE) {
-      textNode.textContent = `${timeOfDay}, `;
-    }
+    greetingEl.innerHTML = `${timeOfDay}, <span id="userName">${displayName}</span> 👋`;
   }
 }
 
 // ── STAT CARDS ───────────────────────────────────────────────
 function renderStats(dashboard) {
-  const { user, focus, goals, analytics } = dashboard;
+  const { user, focus, goals, analytics, streak } = dashboard;
 
   const values = document.querySelectorAll('.stat-value');
   const trends = document.querySelectorAll('.stat-trend');
 
   if (values.length >= 4) {
-    // Streak
-    values[0].textContent = user.streak || 0;
-    if (trends[0]) trends[0].textContent = user.streak > 0 ? `${user.streak} day streak 🔥` : 'Start your streak!';
+    values[0].textContent = streak?.current ?? user?.streak ?? 0;
+    if (trends[0]) trends[0].textContent = (streak?.current || user?.streak || 0) > 0 ? `${streak?.current || user?.streak || 0} day streak 🔥` : 'Start your streak!';
 
-    // Study hours this week
-    values[1].textContent = `${focus.weeklyHours}h`;
-    if (trends[1]) trends[1].textContent = `${analytics.daysActive} active days`;
+    values[1].textContent = `${focus?.weeklyHours ?? 0}h`;
+    if (trends[1]) trends[1].textContent = `${analytics?.daysActive || 0} active days`;
 
-    // Subjects
-    values[2].textContent = user.level || 1;
-    if (trends[2]) trends[2].textContent = `${user.xp || 0} XP earned`;
+    values[2].textContent = user?.level || 1;
+    if (trends[2]) trends[2].textContent = `${user?.xp || 0} XP earned`;
 
-    // Completed tasks / goals
-    values[3].textContent = goals.completedCount || 0;
-    if (trends[3]) trends[3].textContent = `${goals.activeCount || 0} goals in progress`;
+    values[3].textContent = goals?.completedCount || 0;
+    if (trends[3]) trends[3].textContent = `${goals?.activeCount || 0} goals in progress`;
   }
 }
 
@@ -70,7 +92,7 @@ function renderTodaysTasks(planner) {
   const list = document.querySelector('.task-list');
   if (!list) return;
 
-  const tasks = planner.todaysTasks || [];
+  const tasks = planner?.todaysTasks || [];
 
   if (tasks.length === 0) {
     list.innerHTML = `
@@ -92,7 +114,6 @@ function renderTodaysTasks(planner) {
     `;
   }).join('');
 
-  // Persist checkbox state
   initTaskPersistence();
 }
 
@@ -102,7 +123,7 @@ function initTaskPersistence() {
   const storageKey = `wavelength_tasks_${new Date().toDateString()}`;
 
   const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-  checkboxes.forEach(box => {
+  checkboxes.forEach((box) => {
     if (saved[box.id]) box.checked = true;
     box.addEventListener('change', () => {
       const state = JSON.parse(localStorage.getItem(storageKey) || '{}');
@@ -114,13 +135,20 @@ function initTaskPersistence() {
 
 // ── GOALS PREVIEW ────────────────────────────────────────────
 function renderGoalsPreview(goals) {
-  // Update stat cards with goal counts (already done in renderStats)
-  // Also update the continue-grid section if goals are available
   const continueGrid = document.querySelector('.continue-grid');
   if (!continueGrid) return;
 
-  const active = goals.active || [];
-  if (active.length === 0) return; // Keep existing placeholder cards
+  const active = goals?.active || [];
+  if (active.length === 0) {
+    continueGrid.innerHTML = `
+      <div class="continue-card" data-accent="goals">
+        <span class="continue-subject">No goals yet</span>
+        <span class="continue-topic">Create your first goal to start building momentum.</span>
+        <a href="goals.html" class="continue-btn">Create Goal</a>
+      </div>
+    `;
+    return;
+  }
 
   const priorityColors = {
     high: '#EF4444',
@@ -128,7 +156,7 @@ function renderGoalsPreview(goals) {
     low: '#00674F',
   };
 
-  continueGrid.innerHTML = active.slice(0, 3).map(goal => {
+  continueGrid.innerHTML = active.slice(0, 3).map((goal) => {
     const color = priorityColors[goal.priority] || '#5B7CFA';
     const deadlineText = goal.targetDate
       ? `Due ${new Date(goal.targetDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`
@@ -145,6 +173,19 @@ function renderGoalsPreview(goals) {
       </div>
     `;
   }).join('');
+}
+
+function renderMusicPreview(music) {
+  const titleEl = document.querySelector('.music-title');
+  const artistEl = document.querySelector('.music-artist');
+
+  const fallbackTitle = 'No playlists yet';
+  const fallbackArtist = 'Pick a playlist to set your focus mood';
+
+  const current = music?.lastPlaylistPlayed || music?.favouritePlaylist || null;
+
+  if (titleEl) titleEl.textContent = current?.title || fallbackTitle;
+  if (artistEl) artistEl.textContent = current?.description || fallbackArtist;
 }
 
 // ── MOTIVATION QUOTE ─────────────────────────────────────────
@@ -171,11 +212,15 @@ function renderMotivationQuote() {
 
 // ── FETCH & POPULATE ALL WIDGETS ─────────────────────────────
 async function loadDashboard() {
+  setLoadingState();
+
   const token = getAuthToken();
 
-  // If no token, populate from local profile and show static data
   if (!token) {
     setGreeting();
+    renderTodaysTasks({ todaysTasks: [] });
+    renderGoalsPreview({ active: [] });
+    renderMusicPreview({});
     renderMotivationQuote();
     initTaskPersistence();
     return;
@@ -194,43 +239,39 @@ async function loadDashboard() {
     const data = await response.json();
 
     if (!data.success || !data.dashboard) {
-      // Graceful fallback: use local profile
       setGreeting();
+      renderTodaysTasks({ todaysTasks: [] });
+      renderGoalsPreview({ active: [] });
+      renderMusicPreview({});
       renderMotivationQuote();
-      initTaskPersistence();
       return;
     }
 
     const { dashboard } = data;
 
-    // Populate each section
     setGreeting(dashboard.user?.name || dashboard.user?.username);
     renderStats(dashboard);
     renderTodaysTasks(dashboard.planner);
     renderGoalsPreview(dashboard.goals);
+    renderMusicPreview(dashboard.music);
     renderMotivationQuote();
-
   } catch (err) {
-    console.warn('Dashboard fetch failed; using local data.', err.message);
+    console.warn('Dashboard fetch failed; using local fallback.', err.message);
     setGreeting();
+    renderTodaysTasks({ todaysTasks: [] });
+    renderGoalsPreview({ active: [] });
+    renderMusicPreview({});
     renderMotivationQuote();
-    initTaskPersistence();
   }
 }
 
 // ── INIT ─────────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  // Route protection
   if (typeof redirectIfLoggedOut === 'function') {
     redirectIfLoggedOut();
   }
 
-  // Set greeting immediately from localStorage (no flicker)
   setGreeting();
-
-  // Load live data from backend
   loadDashboard();
-
-  // Always render a motivational quote
   renderMotivationQuote();
 });
