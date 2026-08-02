@@ -3,6 +3,8 @@
 
 require('dotenv').config();
 
+const fs = require('fs');
+const path = require('path');
 const express = require('express');
 const helmet = require('helmet');
 const cors = require('cors');
@@ -109,6 +111,20 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/focus', focusRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/dashboard', dashboardRoutes);
+
+// ── Serve frontend assets when deployed from the repo root ──
+const clientBuildPath = path.join(__dirname, '..', 'client');
+const clientIndex = path.join(clientBuildPath, 'index.html');
+if (fs.existsSync(clientIndex)) {
+  app.use(express.static(clientBuildPath));
+
+  app.get('*', (req, res, next) => {
+    if (req.path.startsWith('/api/')) {
+      return next();
+    }
+    res.sendFile(clientIndex);
+  });
+}
 
 // ── 404 handler ──────────────────────────────────────────────
 app.use((req, res) => {
