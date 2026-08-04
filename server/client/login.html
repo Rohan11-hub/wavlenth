@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-container">
+    <div class="auth-card">
+
+      <span class="auth-logo">Wavelength</span>
+      <h1 class="auth-title">Welcome Back</h1>
+      <p class="auth-subtitle">Sign in to continue your study journey.</p>
+
+      <form id="loginForm" class="auth-form" novalidate>
+
+        <div class="form-field" data-field="email">
+          <label class="form-label" for="loginEmail">Email</label>
+          <input
+            class="form-input"
+            type="email"
+            id="loginEmail"
+            name="email"
+            placeholder="you@example.com"
+            autocomplete="email"
+          >
+        </div>
+
+        <div class="form-field" data-field="password">
+          <label class="form-label" for="loginPassword">Password</label>
+          <div class="password-wrapper">
+            <input
+              class="form-input"
+              type="password"
+              id="loginPassword"
+              name="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              data-password-toggle
+              data-password-target="loginPassword"
+              aria-label="Show password"
+            >SHOW</button>
+          </div>
+        </div>
+
+        <button type="submit" class="auth-btn-primary">Login</button>
+      </form>
+
+      <div class="auth-divider"><span>OR</span></div>
+
+      <div class="auth-switch">
+        <p>New to Wavelength?</p>
+        <a href="signup.html" class="auth-btn-secondary">Sign Up</a>
+      </div>
+
+      <p class="auth-footer">Built for Cambridge IGCSE students.</p>
+    </div>
+  </div>
+  
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

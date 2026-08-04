@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/analytics.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <!-- ============================
+         SIDEBAR
+    ================================ -->
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">Wavelength</a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+          <span class="sidebar-dot"></span> Dashboard
+        </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
+        <a href="music.html" class="sidebar-link" data-accent="music">
+          <span class="sidebar-dot"></span> Music
+        </a>
+        <a href="subjects.html" class="sidebar-link" data-accent="subjects">
+          <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+          <span class="sidebar-dot"></span> Focus
+        </a>
+        <a href="planner.html" class="sidebar-link" data-accent="planner">
+          <span class="sidebar-dot"></span> Planner
+        </a>
+        <a href="goals.html" class="sidebar-link" data-accent="goals">
+          <span class="sidebar-dot"></span> Goals
+        </a>
+        <a href="analytics.html" class="sidebar-link active" data-accent="analytics">
+          <span class="sidebar-dot"></span> Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link" data-accent="settings">
+          <span class="sidebar-dot"></span> Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================
+         MAIN CONTENT
+    ================================ -->
+    <div class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 class="analytics-title">Analytics</h1>
+          <p class="analytics-subtitle">Track your focus stats and subjects breakdown.</p>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-label">DARK</span>
+        </button>
+      </header>
+
+      <main class="app-content analytics-content">
+
+        <!-- ANALYTICS CARDS ROW -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-icon">⏱</span>
+            <span class="stat-value">12.5h</span>
+            <span class="stat-label">Total Focused</span>
+            <span class="stat-trend">+2.1h vs last week</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🎯</span>
+            <span class="stat-value">88%</span>
+            <span class="stat-label">Focus Accuracy</span>
+            <span class="stat-trend">+3% this week</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">📈</span>
+            <span class="stat-value">45m</span>
+            <span class="stat-label">Average Session</span>
+            <span class="stat-trend">stable</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🏆</span>
+            <span class="stat-value">Rank 4</span>
+            <span class="stat-label">Weekly Board</span>
+            <span class="stat-trend">Top 10% scholars</span>
+          </div>
+        </section>
+
+        <!-- TWO COLUMN CHARTS SECTION -->
+        <div class="analytics-grid">
+
+          <!-- STUDY TIME CHART (SVG GRAPH) -->
+          <section class="panel chart-panel">
+            <div class="chart-header">
+              <h3 class="panel-heading">Weekly Study Trend</h3>
+              <span class="chart-sub">Hours focused per day</span>
+            </div>
+            <div class="chart-body">
+              <!-- Inline SVG Line Chart -->
+              <svg class="line-chart" viewBox="0 0 500 200">
+                <!-- Grid Lines -->
+                <line class="grid-line" x1="50" y1="40" x2="450" y2="40"></line>
+                <line class="grid-line" x1="50" y1="90" x2="450" y2="90"></line>
+                <line class="grid-line" x1="50" y1="140" x2="450" y2="140"></line>
+                
+                <!-- Y-Axis Labels -->
+                <text class="chart-text" x="25" y="45">4h</text>
+                <text class="chart-text" x="25" y="95">2h</text>
+                <text class="chart-text" x="25" y="145">0h</text>
+                
+                <!-- Gradient under the curve -->
+                <defs>
+                  <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="var(--analytics-accent)" stop-opacity="0.3"/>
+                    <stop offset="100%" stop-color="var(--analytics-accent)" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path class="chart-area" d="M 50 140 L 50 90 L 116 115 L 183 65 L 250 80 L 316 40 L 383 115 L 450 65 L 450 140 Z" fill="url(#chartGrad)"></path>
+
+                <!-- Line Path -->
+                <path class="chart-line" d="M 50 90 L 116 115 L 183 65 L 250 80 L 316 40 L 383 115 L 450 65" fill="none" stroke="var(--analytics-accent)" stroke-width="3"></path>
+
+                <!-- Data Nodes -->
+                <circle class="chart-node" cx="50" cy="90" r="5"></circle>
+                <circle class="chart-node" cx="116" cy="115" r="5"></circle>
+                <circle class="chart-node" cx="183" cy="65" r="5"></circle>
+                <circle class="chart-node" cx="250" cy="80" r="5"></circle>
+                <circle class="chart-node" cx="316" cy="40" r="5"></circle>
+                <circle class="chart-node" cx="383" cy="115" r="5"></circle>
+                <circle class="chart-node" cx="450" cy="65" r="5"></circle>
+
+                <!-- X-Axis Labels -->
+                <text class="chart-text" x="50" y="170" text-anchor="middle">Mon</text>
+                <text class="chart-text" x="116" y="170" text-anchor="middle">Tue</text>
+                <text class="chart-text" x="183" y="170" text-anchor="middle">Wed</text>
+                <text class="chart-text" x="250" y="170" text-anchor="middle">Thu</text>
+                <text class="chart-text" x="316" y="170" text-anchor="middle">Fri</text>
+                <text class="chart-text" x="383" y="170" text-anchor="middle">Sat</text>
+                <text class="chart-text" x="450" y="170" text-anchor="middle">Sun</text>
+              </svg>
+            </div>
+          </section>
+
+          <!-- SUBJECT TIME DISTRIBUTION (BAR GRAPH) -->
+          <section class="panel chart-panel">
+            <div class="chart-header">
+              <h3 class="panel-heading">Subjects Split</h3>
+              <span class="chart-sub">Time allocation per curriculum area</span>
+            </div>
+            <div class="chart-body subject-split-wrap">
+              <div class="bar-row">
+                <span class="bar-subject">Physics</span>
+                <div class="bar-container"><div class="bar-inner" style="width: 75%;"></div></div>
+                <span class="bar-value">4.2h</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-subject">Mathematics</span>
+                <div class="bar-container"><div class="bar-inner" style="width: 60%;"></div></div>
+                <span class="bar-value">3.0h</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-subject">Chemistry</span>
+                <div class="bar-container"><div class="bar-inner" style="width: 45%;"></div></div>
+                <span class="bar-value">2.1h</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-subject">Economics</span>
+                <div class="bar-container"><div class="bar-inner" style="width: 38%;"></div></div>
+                <span class="bar-value">1.8h</span>
+              </div>
+              <div class="bar-row">
+                <span class="bar-subject">Others</span>
+                <div class="bar-container"><div class="bar-inner" style="width: 25%;"></div></div>
+                <span class="bar-value">1.4h</span>
+              </div>
+            </div>
+          </section>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/analytics.js"></script>
+</body>
+</html>

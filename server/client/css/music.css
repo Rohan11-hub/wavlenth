@@ -1,0 +1,395 @@
+/* ============================================
+   WAVELENGTH — MUSIC PAGE STYLES
+   Music-specific only. Shared app-shell lives
+   in app-shell.css. Tokens live in global.css.
+
+   Uses a local --accent-music (#EF4444) rather
+   than the sitewide --accent-music token, so this
+   page's red doesn't shift colors already in use
+   on the sidebar/dashboard/subjects pages.
+============================================ */
+
+
+
+.music-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.music-subtitle {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.section-heading {
+  color: var(--accent-music);
+}
+
+.section-sub {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: -8px;
+  margin-bottom: var(--space-md);
+}
+
+/* ---------- Search ---------- */
+.music-search {
+  width: 100%;
+  background: var(--card);
+  border: 1px var(--accent-music);
+  border-radius: 14px;
+  padding: 14px 18px;
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  color: var(--text);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.music-search::placeholder {
+  color: var(--muted);
+}
+
+.music-search:focus {
+  outline: none;
+  border-color: var(--accent-music);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* ---------- Mood selector ---------- */
+.mood-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-sm);
+}
+
+.mood-pill {
+  background: var(--card);
+  border: 1px solid var(--accent-music);
+  border-radius: 14px;
+  padding: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  text-align: center;
+  transition: transform var(--transition), border-color var(--transition), background var(--transition);
+}
+
+.mood-pill:hover {
+  transform: translateY(-3px);
+}
+
+.mood-pill.active {
+  border-color: var(--accent-music);
+  background: var(--card-hover);
+  color: var(--accent-music);
+}
+
+/* ---------- Study categories ---------- */
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--space-sm);
+}
+
+.category-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-sm);
+  text-align: center;
+  transition: transform var(--transition), border-color var(--transition);
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+}
+
+.category-card.active {
+  border-color: var(--accent-music);
+  background: var(--card-hover);
+}
+
+.category-icon {
+  font-size: 1.75rem;
+}
+
+.category-name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+}
+
+/* ---------- Genres (horizontal scroll) ---------- */
+.genre-scroll {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+  scrollbar-width: thin;
+}
+
+.genre-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.genre-scroll::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 10px;
+}
+
+.genre-pill {
+  flex-shrink: 0;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  white-space: nowrap;
+  transition: border-color var(--transition), color var(--transition);
+}
+
+.genre-pill:hover {
+  color: var(--text);
+}
+
+.genre-pill.active {
+  border-color: var(--accent-music);
+  color: var(--accent-music);
+}
+
+/* ---------- Active filters bar ---------- */
+.active-filters {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: var(--space-sm) var(--space-md);
+}
+
+.active-filters-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.active-filter-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.active-filter-chip {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--accent-music);
+  border: 1px solid var(--accent-music);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+
+.clear-filters-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color var(--transition);
+}
+
+.clear-filters-btn:hover {
+  color: var(--text);
+}
+
+/* ---------- Playlist grid ---------- */
+.playlist-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.playlist-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  position: relative;
+}
+
+.playlist-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-card);
+}
+
+.playlist-cover {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--cover-a, var(--accent-music)), var(--cover-b, var(--accent-focus)));
+}
+
+.playlist-favorite {
+  position: absolute;
+  top: var(--space-lg);
+  right: var(--space-lg);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(26, 26, 26, 0.6);
+  color: #FFFFFF;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--transition), background var(--transition);
+}
+
+.playlist-favorite:hover {
+  transform: scale(1.1);
+}
+
+.playlist-favorite.favorited {
+  color: var(--accent-music);
+}
+
+.playlist-name {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.playlist-desc {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.playlist-meta {
+  display: flex;
+  gap: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.playlist-open-btn {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-music);
+  border: 1px solid var(--accent-music);
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin-top: var(--space-xs);
+  transition: background var(--transition), color var(--transition);
+}
+
+.playlist-card:hover .playlist-open-btn {
+  background: var(--accent-music);
+  color: #FFFFFF;
+}
+
+.no-results,
+.favorites-empty {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  text-align: center;
+  padding: var(--space-lg) 0;
+}
+
+.favorites-empty.hidden,
+.no-results.hidden {
+  display: none;
+}
+
+/* ---------- Recently played ---------- */
+.recent-row {
+  display: flex;
+  gap: var(--space-sm);
+  overflow-x: auto;
+  padding-bottom: var(--space-sm);
+}
+
+.recent-item {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 16px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--text);
+  transition: transform var(--transition);
+}
+
+.recent-item:hover {
+  transform: translateY(-2px);
+}
+
+.recent-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.recent-empty {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+
+  .mood-grid,
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .playlist-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 700px) {
+
+  .mood-grid,
+  .category-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .playlist-grid {
+    grid-template-columns: 1fr;
+  }
+}

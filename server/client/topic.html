@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Topic — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/topic.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <!-- ============================
+         SIDEBAR
+    ============================ -->
+        <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">Wavelength</a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+          <span class="sidebar-dot"></span> Dashboard
+        </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
+        <a href="music.html" class="sidebar-link" data-accent="music">
+          <span class="sidebar-dot"></span> Music
+        </a>
+        <a href="subjects.html" class="sidebar-link active" data-accent="subjects">
+          <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+          <span class="sidebar-dot"></span> Focus
+        </a>
+        <a href="planner.html" class="sidebar-link" data-accent="planner">
+          <span class="sidebar-dot"></span> Planner
+        </a>
+        <a href="goals.html" class="sidebar-link" data-accent="goals">
+          <span class="sidebar-dot"></span> Goals
+        </a>
+        <a href="analytics.html" class="sidebar-link" data-accent="analytics">
+          <span class="sidebar-dot"></span> Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link" data-accent="settings">
+          <span class="sidebar-dot"></span> Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================
+         MAIN CONTENT
+    ============================ -->
+    <div class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 class="subjects-title" id="pageTitle">Topic</h1>
+          <p class="subjects-subtitle" id="pageSubtitle">Loading...</p>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-label">DARK</span>
+        </button>
+      </header>
+
+      <main class="app-content" id="appContent">
+
+        <!-- Loading State -->
+        <div class="loading-state" id="loadingState">
+          <div class="loading-spinner"></div>
+          <p>Loading topic...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="errorState" style="display: none;">
+          <div class="error-icon">⚠</div>
+          <h2>Topic Not Found</h2>
+          <p>The topic you are looking for does not exist.</p>
+          <a href="subjects.html" class="btn-primary">Back to Subjects</a>
+        </div>
+
+        <!-- Topic Content -->
+        <div class="topic-content" id="topicContent" style="display: none;">
+
+          <!-- Breadcrumb -->
+          <nav class="breadcrumb" id="breadcrumb">
+            <a href="subjects.html">Subjects</a>
+            <span class="breadcrumb-sep">/</span>
+            <a href="#" id="breadcrumbSubject">Subject</a>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current" id="breadcrumbTopic">Topic</span>
+          </nav>
+
+          <!-- Topic Header with Progress Ring -->
+          <section class="topic-header-section">
+            <div class="topic-header-info">
+              <span class="topic-icon" id="topicIcon">⚡</span>
+              <div class="topic-header-text">
+                <h1 class="topic-title" id="topicTitle">Topic Name</h1>
+                <p class="topic-description" id="topicDescription">Description goes here.</p>
+              </div>
+            </div>
+            <div class="topic-progress-ring">
+              <svg class="progress-ring" viewBox="0 0 100 100">
+                <circle class="progress-ring-bg" cx="50" cy="50" r="42"/>
+                <circle class="progress-ring-fill" id="progressRingFill" cx="50" cy="50" r="42"/>
+              </svg>
+              <div class="progress-ring-text">
+                <span class="progress-ring-value" id="progressRingValue">0%</span>
+                <span class="progress-ring-label">Complete</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab Navigation -->
+          <nav class="tab-nav" id="tabNav">
+            <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="notes">Notes</button>
+            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+            <button class="tab-btn" data-tab="practice">Practice</button>
+            <button class="tab-btn" data-tab="past-papers">Past Papers</button>
+            <button class="tab-btn" data-tab="ai-help">AI Help</button>
+          </nav>
+
+          <!-- Tab Content -->
+          <div class="tab-content" id="tabContent">
+
+            <!-- Overview Tab -->
+            <div class="tab-panel active" id="tab-overview">
+              <div class="subject-grid">
+                <div class="overview-card">
+                  <span class="overview-icon">📝</span>
+                  <h3>Notes</h3>
+                  <p class="overview-count" id="overviewNotesCount">0</p>
+                  <p class="overview-desc">Study notes available</p>
+                  <button class="overview-btn" data-tab="notes">View Notes</button>
+                </div>
+                <div class="overview-card">
+                  <span class="overview-icon">🎴</span>
+                  <h3>Flashcards</h3>
+                  <p class="overview-count" id="overviewFlashcardsCount">0</p>
+                  <p class="overview-desc">Flashcards to review</p>
+                  <button class="overview-btn" data-tab="flashcards">Study Flashcards</button>
+                </div>
+                <div class="overview-card">
+                  <span class="overview-icon">✏</span>
+                  <h3>Practice</h3>
+                  <p class="overview-count" id="overviewQuestionsCount">0</p>
+                  <p class="overview-desc">Practice questions</p>
+                  <button class="overview-btn" data-tab="practice">Start Practice</button>
+                </div>
+                <div class="overview-card">
+                  <span class="overview-icon">📄</span>
+                  <h3>Past Papers</h3>
+                  <p class="overview-count" id="overviewPapersCount">0</p>
+                  <p class="overview-desc">Past paper questions</p>
+                  <button class="overview-btn" data-tab="past-papers">View Papers</button>
+                </div>
+              </div>
+              <div class="overview-ai-card">
+                <div class="overview-ai-icon">🤖</div>
+                <div class="overview-ai-text">
+                  <h3>Need Help?</h3>
+                  <p>Ask the AI tutor for explanations, examples, or clarifications on this topic.</p>
+                </div>
+                <button class="overview-btn" data-tab="ai-help">Ask AI</button>
+              </div>
+            </div>
+
+            <!-- Notes Tab -->
+            <div class="tab-panel" id="tab-notes">
+              <div class="placeholder-content">
+                <span class="placeholder-icon">📝</span>
+                <h2>Notes</h2>
+                <p>Study notes for this topic will be available here.</p>
+                <p class="placeholder-sub">Coming in Phase 2 with backend integration.</p>
+              </div>
+            </div>
+
+            <!-- Flashcards Tab -->
+            <div class="tab-panel" id="tab-flashcards">
+              <div class="placeholder-content">
+                <span class="placeholder-icon">🎴</span>
+                <h2>Flashcards</h2>
+                <p>Review flashcards to test your memory.</p>
+                <p class="placeholder-sub">Coming in Phase 3 with AI generation.</p>
+              </div>
+            </div>
+
+            <!-- Practice Tab -->
+            <div class="tab-panel" id="tab-practice">
+              <div class="placeholder-content">
+                <span class="placeholder-icon">✏</span>
+                <h2>Practice Questions</h2>
+                <p>Test your knowledge with topic-specific questions.</p>
+                <p class="placeholder-sub">Coming in Phase 3 with AI marking.</p>
+              </div>
+            </div>
+
+            <!-- Past Papers Tab -->
+            <div class="tab-panel" id="tab-past-papers">
+              <div class="placeholder-content">
+                <span class="placeholder-icon">📄</span>
+                <h2>Past Paper Questions</h2>
+                <p>Practice with real Cambridge IGCSE past paper questions.</p>
+                <p class="placeholder-sub">Coming in Phase 3.</p>
+              </div>
+            </div>
+
+            <!-- AI Help Tab -->
+            <div class="tab-panel" id="tab-ai-help">
+              <div class="ai-chat-container">
+                <div class="ai-chat-header">
+                  <span class="ai-chat-icon">🤖</span>
+                  <div class="ai-chat-info">
+                    <h3>AI Tutor</h3>
+                    <p>Ask about <span id="aiTopicName">this topic</span></p>
+                  </div>
+                </div>
+                <div class="ai-chat-messages" id="aiChatMessages">
+                  <div class="ai-message ai-message-bot">
+                    <div class="ai-message-avatar">🤖</div>
+                    <div class="ai-message-bubble">
+                      <p>Hi! I can help you understand this topic. What would you like to know?</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="ai-chat-input">
+                  <input type="text" id="aiChatInput" placeholder="Ask about this topic..." disabled>
+                  <button id="aiChatSend" disabled>
+                    <span>➤</span>
+                  </button>
+                </div>
+                <p class="ai-chat-note">AI integration coming in Phase 3</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/topic.js"></script>
+</body>
+</html>

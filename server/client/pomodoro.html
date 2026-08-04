@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Focus — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/pomodoro.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <!-- ============================
+         SIDEBAR (same as dashboard.html)
+    ============================ -->
+        <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">Wavelength</a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+          <span class="sidebar-dot"></span> Dashboard
+        </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
+        <a href="music.html" class="sidebar-link" data-accent="music">
+          <span class="sidebar-dot"></span> Music
+        </a>
+        <a href="subjects.html" class="sidebar-link" data-accent="subjects">
+          <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="pomodoro.html" class="sidebar-link active" data-accent="focus">
+          <span class="sidebar-dot"></span> Focus
+        </a>
+        <a href="planner.html" class="sidebar-link" data-accent="planner">
+          <span class="sidebar-dot"></span> Planner
+        </a>
+        <a href="goals.html" class="sidebar-link" data-accent="goals">
+          <span class="sidebar-dot"></span> Goals
+        </a>
+        <a href="analytics.html" class="sidebar-link" data-accent="analytics">
+          <span class="sidebar-dot"></span> Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link" data-accent="settings">
+          <span class="sidebar-dot"></span> Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================
+         MAIN CONTENT
+    ============================ -->
+    <div class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 class="focus-title">Focus</h1>
+          <p class="focus-subtitle">Stay in the zone. One session at a time.</p>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-label">DARK</span>
+        </button>
+      </header>
+
+      <main class="app-content focus-content">
+
+        <!-- TIMER -->
+        <section class="timer-section">
+          <div class="timer-ring-wrap">
+            <svg class="timer-ring" viewBox="0 0 220 220">
+              <circle class="timer-track" cx="110" cy="110" r="100"></circle>
+              <circle class="timer-progress" id="timerProgress" cx="110" cy="110" r="100"></circle>
+            </svg>
+            <div class="timer-center">
+              <span class="timer-time" id="timerTime">25:00</span>
+              <span class="timer-mode" id="timerModeLabel">Focus</span>
+            </div>
+          </div>
+
+          <!-- CONTROLS -->
+          <div class="timer-controls">
+            <button class="timer-btn timer-btn-secondary" id="resetBtn" aria-label="Reset">↺</button>
+            <button class="timer-btn timer-btn-primary" id="startPauseBtn" aria-label="Start">▶</button>
+          </div>
+        </section>
+
+        <!-- SESSION MODES -->
+        <section class="modes-grid">
+          <button class="mode-card active" data-mode="focus" data-minutes="25">
+            <span class="mode-icon">🍅</span>
+            <span class="mode-name">Focus</span>
+            <span class="mode-length">25 Minutes</span>
+          </button>
+          <button class="mode-card" data-mode="short" data-minutes="5">
+            <span class="mode-icon">☕</span>
+            <span class="mode-name">Short Break</span>
+            <span class="mode-length">5 Minutes</span>
+          </button>
+          <button class="mode-card" data-mode="long" data-minutes="15">
+            <span class="mode-icon">🌙</span>
+            <span class="mode-name">Long Break</span>
+            <span class="mode-length">15 Minutes</span>
+          </button>
+        </section>
+
+        <!-- CURRENT TASK -->
+        <section class="panel current-task-panel">
+          <label class="form-label" for="currentTaskInput">What are you working on?</label>
+          <input
+            type="text"
+            id="currentTaskInput"
+            class="current-task-input"
+            placeholder="Physics — Waves"
+            autocomplete="off"
+          >
+        </section>
+
+        <!-- TASK LIST -->
+        <section class="section-block">
+          <h2 class="section-heading">Task List</h2>
+          <div class="panel">
+            <form id="addTaskForm" class="add-task-form">
+              <input type="text" id="newTaskInput" class="new-task-input" placeholder="Add a task…" autocomplete="off">
+              <button type="submit" class="add-task-btn">Add</button>
+            </form>
+            <ul class="task-list" id="focusTaskList"></ul>
+          </div>
+        </section>
+
+        <!-- SESSION STATISTICS -->
+        <section class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-icon">🍅</span>
+            <span class="stat-value" id="statSessions">0</span>
+            <span class="stat-label">Sessions Today</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">⏱</span>
+            <span class="stat-value" id="statFocusTime">0m</span>
+            <span class="stat-label">Focus Time Today</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">🔥</span>
+            <span class="stat-value" id="statStreak">3</span>
+            <span class="stat-label">Current Streak</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-icon">✅</span>
+            <span class="stat-value" id="statTasksDone">0</span>
+            <span class="stat-label">Tasks Completed</span>
+          </div>
+        </section>
+
+        <!-- MOTIVATION -->
+        <section class="motivation-card">
+          <p class="motivation-quote" id="motivationQuote">"The future depends on what you do today."</p>
+          <p class="motivation-attr" id="motivationAttr">— Mahatma Gandhi</p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/pomodoro.js"></script>
+</body>
+</html>

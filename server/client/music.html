@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/music.css">
+  <link rel="stylesheet" href="css/search.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <!-- ============================
+         SIDEBAR (same as every app page)
+    ============================ -->
+        <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">Wavelength</a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+          <span class="sidebar-dot"></span> Dashboard
+        </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
+        <a href="music.html" class="sidebar-link active" data-accent="music">
+          <span class="sidebar-dot"></span> Music
+        </a>
+        <a href="subjects.html" class="sidebar-link" data-accent="subjects">
+          <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+          <span class="sidebar-dot"></span> Focus
+        </a>
+        <a href="planner.html" class="sidebar-link" data-accent="planner">
+          <span class="sidebar-dot"></span> Planner
+        </a>
+        <a href="goals.html" class="sidebar-link" data-accent="goals">
+          <span class="sidebar-dot"></span> Goals
+        </a>
+        <a href="analytics.html" class="sidebar-link" data-accent="analytics">
+          <span class="sidebar-dot"></span> Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link" data-accent="settings">
+          <span class="sidebar-dot"></span> Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================
+         MAIN CONTENT
+    ============================ -->
+    <div class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 class="music-title">Music</h1>
+          <p class="music-subtitle">Find the perfect soundtrack for every study session.</p>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-label">DARK</span>
+        </button>
+      </header>
+
+      <main class="app-content">
+
+        <!-- SEARCH -->
+        <section>
+          <input
+            type="text"
+            id="musicSearch"
+            class="music-search"
+            placeholder="Search playlists, genres or artists…"
+            autocomplete="off"
+          >
+        </section>
+
+        <!-- STUDY MOOD SELECTOR -->
+        <section class="section-block">
+          <h2 class="section-heading">What are you doing?</h2>
+          <p class="section-sub">Pick your activity and we'll recommend music that fits.</p>
+          <div class="mood-grid" id="moodGrid">
+            <button class="mood-pill" data-mood="memorising">🧠 Memorising</button>
+            <button class="mood-pill" data-mood="reading">📖 Reading</button>
+            <button class="mood-pill" data-mood="writing">✍️ Writing</button>
+            <button class="mood-pill" data-mood="coding">💻 Coding</button>
+            <button class="mood-pill" data-mood="problemSolving">🧮 Problem Solving</button>
+            <button class="mood-pill" data-mood="relaxing">😴 Relaxing</button>
+          </div>
+        </section>
+
+        <!-- STUDY CATEGORIES -->
+        <section class="section-block">
+          <h2 class="section-heading">Study Categories</h2>
+          <div class="category-grid" id="categoryGrid">
+            <button class="category-card" data-category="Deep Focus">
+              <span class="category-icon">📚</span>
+              <span class="category-name">Deep Focus</span>
+            </button>
+            <button class="category-card" data-category="Revision">
+              <span class="category-icon">📝</span>
+              <span class="category-name">Revision</span>
+            </button>
+            <button class="category-card" data-category="Late Night">
+              <span class="category-icon">🌙</span>
+              <span class="category-name">Late Night</span>
+            </button>
+            <button class="category-card" data-category="High Energy">
+              <span class="category-icon">⚡</span>
+              <span class="category-name">High Energy</span>
+            </button>
+            <button class="category-card" data-category="Relax">
+              <span class="category-icon">😌</span>
+              <span class="category-name">Relax</span>
+            </button>
+            <button class="category-card" data-category="Rain Sounds">
+              <span class="category-icon">🌧</span>
+              <span class="category-name">Rain Sounds</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- GENRES -->
+        <section class="section-block">
+          <h2 class="section-heading">Genres</h2>
+          <div class="genre-scroll" id="genreScroll">
+            <button class="genre-pill" data-genre="Lo-Fi">Lo-Fi</button>
+            <button class="genre-pill" data-genre="Pop">Pop</button>
+            <button class="genre-pill" data-genre="Rock">Rock</button>
+            <button class="genre-pill" data-genre="Rap">Rap</button>
+            <button class="genre-pill" data-genre="Classical">Classical</button>
+            <button class="genre-pill" data-genre="EDM">EDM</button>
+            <button class="genre-pill" data-genre="Instrumentals & Noise">Instrumentals & Noise</button>
+            <button class="genre-pill" data-genre="Indian">Indian</button>
+            <button class="genre-pill" data-genre="White Girl Music">White Girl Music</button>
+            <button class="genre-pill" data-genre="Throwbacks">Throwbacks</button>
+          </div>
+        </section>
+
+        <!-- ACTIVE FILTERS -->
+        <div class="active-filters hidden" id="activeFilters">
+          <span class="active-filters-label">Filtering by:</span>
+          <div class="active-filter-chips" id="activeFilterChips"></div>
+          <button class="clear-filters-btn" id="clearFiltersBtn">Clear all</button>
+        </div>
+
+        <!-- FEATURED PLAYLISTS -->
+        <section class="section-block">
+          <h2 class="section-heading">Featured Playlists</h2>
+          <div class="playlist-grid" id="playlistGrid"></div>
+          <p class="no-results hidden" id="noResults">No playlists match your filters.</p>
+        </section>
+
+        <!-- RECENTLY PLAYED -->
+        <section class="section-block">
+          <h2 class="section-heading">Recently Played</h2>
+          <div class="recent-row" id="recentRow">
+            <p class="recent-empty" id="recentEmpty">You haven't played anything yet.</p>
+          </div>
+        </section>
+
+        <!-- FAVORITES -->
+        <section class="section-block">
+          <h2 class="section-heading">Favorites</h2>
+          <div class="playlist-grid" id="favoritesGrid"></div>
+          <p class="favorites-empty" id="favoritesEmpty">Tap the ♡ on any playlist to save it here.</p>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/music.js"></script>
+</body>
+</html>

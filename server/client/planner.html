@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planner — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/planner.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <!-- ============================
+         SIDEBAR
+    ================================ -->
+    <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">Wavelength</a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+          <span class="sidebar-dot"></span> Dashboard
+        </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
+        <a href="music.html" class="sidebar-link" data-accent="music">
+          <span class="sidebar-dot"></span> Music
+        </a>
+        <a href="subjects.html" class="sidebar-link" data-accent="subjects">
+          <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+          <span class="sidebar-dot"></span> Focus
+        </a>
+        <a href="planner.html" class="sidebar-link active" data-accent="planner">
+          <span class="sidebar-dot"></span> Planner
+        </a>
+        <a href="goals.html" class="sidebar-link" data-accent="goals">
+          <span class="sidebar-dot"></span> Goals
+        </a>
+        <a href="analytics.html" class="sidebar-link" data-accent="analytics">
+          <span class="sidebar-dot"></span> Analytics
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link" data-accent="settings">
+          <span class="sidebar-dot"></span> Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================
+         MAIN CONTENT
+    ================================ -->
+    <div class="main">
+
+      <header class="topbar">
+        <div>
+          <h1 class="planner-title">Planner</h1>
+          <p class="planner-subtitle">Organize your study schedule. Calm and intentional.</p>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-label">DARK</span>
+        </button>
+      </header>
+
+      <main class="app-content planner-content">
+
+        <!-- HEADER CALENDAR NAVIGATION -->
+        <section class="planner-header-nav">
+          <h2 class="current-month" id="currentMonth">July 2026</h2>
+          <div class="nav-buttons">
+            <button class="planner-btn" id="prevMonthBtn">←</button>
+            <button class="planner-btn" id="nextMonthBtn">→</button>
+          </div>
+        </section>
+
+        <!-- TWO-COLUMN WORKSPACE: CALENDAR GRID & JOURNAL NOTEBOOK -->
+        <div class="planner-layout">
+          
+          <!-- CALENDAR COLUMN -->
+          <div class="calendar-column">
+            <div class="calendar-wrapper">
+              <div class="calendar-weekdays">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+              <div class="calendar-days" id="calendarDays">
+                <!-- Injected dynamically by planner.js -->
+              </div>
+            </div>
+          </div>
+
+          <!-- JOURNAL NOTEBOOK COLUMN -->
+          <div class="notebook-column">
+            <div class="notebook-card">
+              <div class="notebook-binder"></div>
+              <div class="notebook-page">
+                <h3 class="notebook-date-header" id="notebookDateHeader">July 19, 2026</h3>
+                
+                <div class="notebook-section">
+                  <h4 class="notebook-section-title">📝 Daily Focus Notes</h4>
+                  <textarea class="notebook-textarea" id="dailyNotesInput" placeholder="Write your intentions for today..."></textarea>
+                </div>
+
+                <div class="notebook-section">
+                  <h4 class="notebook-section-title">📌 Scheduled Tasks</h4>
+                  <div class="notebook-task-list" id="notebookTaskList">
+                    <!-- Tasks will populate here based on selected date -->
+                  </div>
+                  <form id="addPlannerTaskForm" class="add-planner-task-form">
+                    <input type="text" id="plannerTaskInput" class="planner-task-input" placeholder="New study event..." autocomplete="off">
+                    <button type="submit" class="planner-add-btn">Add</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/planner.js"></script>
+</body>
+</html>
