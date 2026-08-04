@@ -9,6 +9,6 @@
   "main": "server/server.js",
   "scripts": {
     "dev": "npm run dev --workspace=server",
-    "start": "node server.js"
+    "start": "node server/server.js"
   }
 }

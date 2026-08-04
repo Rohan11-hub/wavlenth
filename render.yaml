@@ -3,7 +3,7 @@ services:
     name: wavelength-backend
     env: node
     buildCommand: npm install
-    startCommand: node server.js
+    startCommand: node server/server.js
     envVars:
       - key: NODE_ENV
         value: production
