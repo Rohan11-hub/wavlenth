@@ -1,10 +1,14 @@
 {
   "name": "wavelength-root",
   "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "server"
+  ],
   "description": "Wavelength root workspace runner",
   "main": "server/server.js",
   "scripts": {
-    "dev": "npm run dev --prefix server",
-    "start": "npm start --prefix server"
+    "dev": "npm run dev --workspace=server",
+    "start": "node server.js"
   }
 }
