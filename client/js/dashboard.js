@@ -12,7 +12,7 @@ const DASH_API = (
   window.location.protocol === 'file:'
 )
   ? 'http://localhost:5000/api'
-  : (window.WAVELENGTH_API_URL || 'https://wavelength-backend.onrender.com/api');
+  : (window.WAVELENGTH_API_URL || 'https://wvl-try.onrender.com/api');
 
 function setLoadingState() {
   const list = document.querySelector('.task-list');
