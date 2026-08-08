@@ -141,6 +141,7 @@ userSchema.pre('save', async function (next) {
 
 // ── Instance method: compare password ────────────────────────
 userSchema.methods.comparePassword = async function (candidate) {
+  if (!this.passwordHash) return false;
   return bcrypt.compare(candidate, this.passwordHash);
 };
 
