@@ -9,6 +9,32 @@
 <link rel="stylesheet" href="css/settings.css">
 </head>
 <body class="dashboard-body">
+<script>
+// Pre-fill account info from localStorage BEFORE any JS loads — eliminates loading flash
+(function() {
+  try {
+    var raw = localStorage.getItem('wavelength_profile') || localStorage.getItem('wavelength_user');
+    if (!raw) return;
+    var u = JSON.parse(raw);
+    if (!u) return;
+    var name = (u.name || '').trim() || (u.username || '').trim();
+    var username = (u.username || '').trim();
+    var email = (u.email || '').trim();
+    var joined = u.joinedDate || u.createdAt;
+    var joinedStr = joined ? 'Joined ' + new Date(joined).toLocaleDateString('en-US', {month:'long', year:'numeric'}) : '';
+    var initials = name ? name.split(' ').map(function(w){return w[0];}).join('').toUpperCase().slice(0,2) : '?';
+    // Wait for DOM
+    document.addEventListener('DOMContentLoaded', function() {
+      var n = document.getElementById('profileName'); if(n && name) n.textContent = name;
+      var un = document.getElementById('profileUsername'); if(un && username) un.textContent = '@' + username;
+      var j = document.getElementById('profileJoined'); if(j && joinedStr) j.textContent = joinedStr;
+      var em = document.getElementById('accountEmail'); if(em && email) em.textContent = email;
+      var au = document.getElementById('accountUsername'); if(au && username) au.textContent = username;
+      var av = document.getElementById('profileAvatar'); if(av) av.textContent = initials;
+    });
+  } catch(e) {}
+})();
+</script>
 <div class="app-shell">
 
 <!-- ============================
@@ -75,11 +101,11 @@ MAIN CONTENT
 <h2 class="section-heading">Account Information</h2>
 
 <div class="panel profile-card">
-<div class="profile-avatar" id="profileAvatar" aria-hidden="true">—</div>
+<div class="profile-avatar" id="profileAvatar" aria-hidden="true"></div>
 <div class="profile-info">
-<p class="profile-name" id="profileName">Loading…</p>
+<p class="profile-name" id="profileName">—</p>
 <p class="profile-username" id="profileUsername">@—</p>
-<p class="profile-joined" id="profileJoined">—</p>
+<p class="profile-joined" id="profileJoined"></p>
 </div>
 <button class="btn-outline" id="editProfileBtn">Edit Profile</button>
 </div>

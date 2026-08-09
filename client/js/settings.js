@@ -120,8 +120,7 @@ function populateSettingsUI(user) {
 // ── INITIAL LOCAL PROFILE LOAD ──────────────────────────────
 function loadLocalProfile() {
   const localProfile = getUserProfile();
-  // Only use if it has real data (not a default/empty profile)
-  if (localProfile && ((localProfile.username || '').trim() || (localProfile.email || '').trim())) {
+  if (localProfile) {
     currentUser = localProfile;
     populateSettingsUI(localProfile);
   }
@@ -997,12 +996,12 @@ async function fetchDashboardProgress() {
 
 // ── MAIN INIT ────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  // Route protection — runs after DOM/scripts are ready
+  // Route protection
   if (typeof redirectIfLoggedOut === 'function') {
     redirectIfLoggedOut();
   }
 
-  // 1. Immediately populate from localStorage (no flicker / "Loading...")
+  // 1. IMMEDIATELY show whatever is in localStorage (no flicker / blank state)
   loadLocalProfile();
 
   // 2. Wire up all interactive elements
@@ -1012,7 +1011,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDataExportImport();
   initProgressSection();
 
-  // 3. Fetch fresh data from backend (will update UI when it arrives)
+  // 3. Fetch fresh data from backend silently in the background
   fetchUserSettings();
   fetchDashboardProgress();
 });
