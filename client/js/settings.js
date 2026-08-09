@@ -44,31 +44,32 @@ function populateSettingsUI(user) {
   if (!user) return;
 
   // Account & Profile
-  const nameEl = document.getElementById('profileName');
-  const usernameEl = document.getElementById('profileUsername');
-  const joinedEl = document.getElementById('profileJoined');
-  const emailEl = document.getElementById('accountEmail');
+  const nameEl        = document.getElementById('profileName');
+  const usernameEl    = document.getElementById('profileUsername');
+  const joinedEl      = document.getElementById('profileJoined');
+  const emailEl       = document.getElementById('accountEmail');
   const accountUserEl = document.getElementById('accountUsername');
-  const avatarEl = document.getElementById('profileAvatar');
+  const avatarEl      = document.getElementById('profileAvatar');
 
   const joinedDateFormatted = (user.joinedDate || user.createdAt)
     ? new Date(user.joinedDate || user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
-    : 'July 2026';
+    : '';
 
-  const displayName = user.name || user.username || 'Student';
-  const displayUsername = user.username || 'student';
-  const displayEmail = user.email || '—';
+  // Trim so empty strings '' don't masquerade as truthy
+  const displayName     = (user.name || '').trim() || (user.username || '').trim() || 'Unknown';
+  const displayUsername = (user.username || '').trim() || 'unknown';
+  const displayEmail    = (user.email || '').trim() || '—';
 
-  if (nameEl) nameEl.textContent = displayName;
-  if (usernameEl) usernameEl.textContent = `@${displayUsername}`;
-  if (joinedEl) joinedEl.textContent = `Joined ${joinedDateFormatted}`;
-  if (emailEl) emailEl.textContent = displayEmail;
-  if (accountUserEl) accountUserEl.textContent = displayUsername;
+  if (nameEl)        nameEl.textContent        = displayName;
+  if (usernameEl)    usernameEl.textContent     = `@${displayUsername}`;
+  if (joinedEl)      joinedEl.textContent       = joinedDateFormatted ? `Joined ${joinedDateFormatted}` : '';
+  if (emailEl)       emailEl.textContent        = displayEmail;
+  if (accountUserEl) accountUserEl.textContent  = displayUsername;
 
   // Avatar initials
   if (avatarEl) {
     const initials = displayName.split(' ').map(w => w[0]).join('').toUpperCase().slice(0, 2);
-    avatarEl.textContent = initials;
+    avatarEl.textContent = initials || '?';
   }
 
   // Security Info
@@ -119,7 +120,8 @@ function populateSettingsUI(user) {
 // ── INITIAL LOCAL PROFILE LOAD ──────────────────────────────
 function loadLocalProfile() {
   const localProfile = getUserProfile();
-  if (localProfile) {
+  // Only use if it has real data (not a default/empty profile)
+  if (localProfile && ((localProfile.username || '').trim() || (localProfile.email || '').trim())) {
     currentUser = localProfile;
     populateSettingsUI(localProfile);
   }
@@ -146,13 +148,13 @@ async function fetchUserSettings() {
         logout();
         return;
       }
-      // Non-auth error: use local profile as fallback
+      // Non-auth error: use local fallback
       loadLocalProfile();
       return;
     }
 
     currentUser = data.user;
-    // Update localStorage with fresh data from server
+    // Persist fresh data to localStorage so loadLocalProfile shows real data on next load
     localStorage.setItem('wavelength_profile', JSON.stringify(data.user));
     localStorage.setItem('wavelength_user', JSON.stringify(data.user));
     populateSettingsUI(data.user);
