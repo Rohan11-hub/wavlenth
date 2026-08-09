@@ -73,10 +73,13 @@ function renderStats(dashboard) {
   const trends = document.querySelectorAll('.stat-trend');
 
   if (values.length >= 4) {
-    values[0].textContent = streak?.current ?? user?.streak ?? 0;
-    if (trends[0]) trends[0].textContent = (streak?.current || user?.streak || 0) > 0 ? `${streak?.current || user?.streak || 0} day streak 🔥` : 'Start your streak!';
+    const currentStreak = streak?.current ?? user?.streak ?? 0;
+    values[0].textContent = currentStreak;
+    if (trends[0]) trends[0].textContent = currentStreak > 0 ? `${currentStreak} day streak 🔥` : 'Start your streak!';
 
-    values[1].textContent = `${focus?.weeklyHours ?? 0}h`;
+    // Use whichever is bigger: pure focus session hours or analytics-tracked study hours
+    const weeklyHours = Math.max(focus?.weeklyHours ?? 0, focus?.weeklyStudyHours ?? 0);
+    values[1].textContent = `${weeklyHours}h`;
     if (trends[1]) trends[1].textContent = `${analytics?.daysActive || 0} active days`;
 
     values[2].textContent = user?.level || 1;

@@ -116,12 +116,16 @@ async function apiStartSession() {
 }
 
 /* ============================================================
-   BACKEND: End a focus session
+   BACKEND: End a focus session + log to analytics
    ============================================================ */
 async function apiEndSession(extra = {}) {
   if (!activeSessionId) return;
+  const sessionId = activeSessionId;
+  activeSessionId = null; // clear immediately so double-calls are no-ops
+
   try {
-    const res  = await fetch(`${API_BASE}/focus/sessions/${activeSessionId}`, {
+    const durationMinutes = MODES[currentMode]?.minutes || 25;
+    const res = await fetch(`${API_BASE}/focus/sessions/${sessionId}`, {
       method: 'PATCH',
       headers: authHeaders(),
       body: JSON.stringify({
@@ -133,13 +137,23 @@ async function apiEndSession(extra = {}) {
     });
     const data = await res.json();
     if (data.success) {
+      // Also log to analytics so dashboard/streak update correctly
+      await fetch(`${API_BASE}/analytics/log`, {
+        method: 'POST',
+        headers: authHeaders(),
+        body: JSON.stringify({
+          studyMinutes:       durationMinutes,
+          focusSessions:      1,
+          pomodorosCompleted: pomodorosThisSession || 0,
+          xpEarned:           (pomodorosThisSession || 0) * 10,
+        }),
+      });
       // Refresh stats after session ends
       await loadStatsFromBackend();
     }
   } catch (err) {
     console.warn('[Pomodoro] Could not end session on backend:', err);
   }
-  activeSessionId = null;
 }
 
 /* ============================================================

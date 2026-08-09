@@ -80,6 +80,12 @@ function populateSettingsUI(user) {
   if (secDevice) secDevice.textContent = 'Web Browser';
   if (secCreated) secCreated.textContent = joinedDateFormatted;
 
+  // Streak / XP / Level — update the progress overview if it has already been rendered
+  if (user.streak !== undefined || user.xp !== undefined) {
+    const streakEls = document.querySelectorAll('.progress-overview-value[data-key="currentStreak"]');
+    streakEls.forEach(el => { el.textContent = user.streak || 0; });
+  }
+
   // Theme & Accent
   const themeSelect = document.getElementById('themeSelect');
   const themeSubLabel = document.getElementById('themeSubLabel');
@@ -656,7 +662,7 @@ function renderProgressOverview(stats) {
     return `
       <div class="progress-overview-card">
         <span class="progress-overview-icon">${config.icon}</span>
-        <span class="progress-overview-value" data-target="${value}" data-is-numeric="${isNumeric}">0</span>
+        <span class="progress-overview-value" data-key="${config.key}" data-target="${value}" data-is-numeric="${isNumeric}">0</span>
         <span class="progress-overview-label">${config.label}</span>
         <span class="progress-overview-desc">${config.desc}</span>
       </div>
@@ -849,13 +855,15 @@ function renderProgressFromDashboard(dashboard = {}) {
     totalTopics: subject.totalTopics || 0,
   }));
 
+  // Try to get streak from settings user data (most accurate)
+  const settingsUser = currentUser || {};
   const stats = {
     subjectsStarted: dashboard.subjects?.count || subjects.length || 0,
     topicsCompleted: dashboard.subjects?.completedTopics || 0,
     practicePapersCompleted: dashboard.analytics?.weeklyTasksCompleted || 0,
     flashcardsCompleted: dashboard.analytics?.weeklyPomodoros || 0,
     totalStudyTime: `${dashboard.focus?.weeklyHours || 0}h`,
-    currentStreak: dashboard.streak?.current || 0,
+    currentStreak: settingsUser.streak ?? dashboard.streak?.current ?? dashboard.user?.streak ?? 0,
   };
 
   const activities = [];

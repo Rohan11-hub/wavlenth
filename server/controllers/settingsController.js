@@ -21,6 +21,10 @@ exports.getSettings = async (req, res, next) => {
         theme: user.theme || 'dark',
         accent: user.accent || '#00674F',
         joinedDate: user.joinedDate || user.createdAt,
+        streak: user.streak || 0,
+        xp: user.xp || 0,
+        level: user.level || 1,
+        lastStudyDate: user.lastStudyDate || null,
         settings: user.settings || {},
       },
     });
