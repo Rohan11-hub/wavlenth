@@ -131,35 +131,59 @@ function loadLocalProfile() {
 async function fetchUserSettings() {
   const token = getAuthToken();
   if (!token) {
-    // No JWT — try local fallback
     loadLocalProfile();
     return;
   }
 
-  try {
-    const response = await fetch(`${API_BASE_URL}/settings`, {
-      headers: { Authorization: `Bearer ${token}` },
-    });
+  const headers = { Authorization: `Bearer ${token}` };
 
+  // Try /api/settings first, fall back to /api/auth/me
+  let user = null;
+
+  try {
+    const response = await fetch(`${API_BASE_URL}/settings`, { headers });
     const data = await response.json();
 
-    if (!response.ok || !data.success) {
-      if (response.status === 401) {
-        logout();
-        return;
-      }
-      // Non-auth error: use local fallback
-      loadLocalProfile();
+    if (response.status === 401) {
+      console.warn('[Settings] Token rejected (401) — logging out.');
+      logout();
       return;
     }
 
-    currentUser = data.user;
-    // Persist fresh data to localStorage so loadLocalProfile shows real data on next load
-    localStorage.setItem('wavelength_profile', JSON.stringify(data.user));
-    localStorage.setItem('wavelength_user', JSON.stringify(data.user));
-    populateSettingsUI(data.user);
+    if (response.ok && data.success && data.user) {
+      user = data.user;
+      console.log('[Settings] Loaded from /api/settings:', user.username || user.email);
+    } else {
+      console.warn('[Settings] /api/settings returned non-success:', data);
+    }
   } catch (err) {
-    console.warn('Could not reach backend; using local profile.', err.message);
+    console.warn('[Settings] /api/settings failed:', err.message);
+  }
+
+  // Secondary fallback: /api/auth/me
+  if (!user) {
+    try {
+      const res2 = await fetch(`${API_BASE_URL}/auth/me`, { headers });
+      const d2   = await res2.json();
+      if (res2.ok && d2.success && d2.user) {
+        user = d2.user;
+        console.log('[Settings] Loaded from /api/auth/me:', user.username || user.email);
+      } else {
+        console.warn('[Settings] /api/auth/me returned non-success:', d2);
+      }
+    } catch (err2) {
+      console.warn('[Settings] /api/auth/me also failed:', err2.message);
+    }
+  }
+
+  if (user) {
+    currentUser = user;
+    localStorage.setItem('wavelength_profile', JSON.stringify(user));
+    localStorage.setItem('wavelength_user',    JSON.stringify(user));
+    populateSettingsUI(user);
+  } else {
+    // Last resort: localStorage
+    console.warn('[Settings] Both API calls failed — using localStorage fallback.');
     loadLocalProfile();
   }
 }

@@ -73,8 +73,11 @@ exports.login = async (req, res, next) => {
 // ── GET /api/auth/me ─────────────────────────────────────────
 exports.getMe = async (req, res, next) => {
   try {
-    // req.user is attached by the protect middleware
-    res.status(200).json({ success: true, user: req.user });
+    const u = req.user;
+    // Always return a non-empty name so the frontend never shows blanks
+    const user = u.toObject ? u.toObject() : { ...u };
+    user.name = (user.name || '').trim() || user.username;
+    res.status(200).json({ success: true, user });
   } catch (err) {
     next(err);
   }

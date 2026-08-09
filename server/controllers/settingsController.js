@@ -15,7 +15,7 @@ exports.getSettings = async (req, res, next) => {
       success: true,
       user: {
         _id: user._id,
-        name: user.name || user.username,
+        name: (user.name || '').trim() || user.username,
         username: user.username,
         email: user.email,
         theme: user.theme || 'dark',
