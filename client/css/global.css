@@ -22,13 +22,14 @@
      page's accent color. Pages should reference these
      tokens directly rather than redefining a local variant. */
   --accent-dashboard: #D4AF37;
-  --accent-music: #bb002f;
+  --accent-music: #ff3333;
   --accent-ai: #5B7CFA;
   --accent-subjects: #00674F;
   --accent-focus: #C026D3;
   --accent-planner: #C08081;
   --accent-goals: #C76D3A;
   --accent-analytics: #0891B2;
+  --accent-progress: #cc5500;
 
   /* Primary accent (landing page uses gold — ties to Dashboard) */
   --accent-primary: var(--accent-dashboard);

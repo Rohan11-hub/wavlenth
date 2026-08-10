@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress — Wavelength</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/app-shell.css">
+  <link rel="stylesheet" href="css/progress.css">
+</head>
+<body class="dashboard-body">
+
+  <div class="app-shell">
+
+    <!-- ============================
+         SIDEBAR
+    ============================ -->
+        <aside class="sidebar">
+      <a href="index.html" class="sidebar-logo">Wavelength</a>
+
+      <nav class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+          <span class="sidebar-dot"></span> Dashboard
+        </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
+        
+        <a href="music.html" class="sidebar-link" data-accent="music">
+          <span class="sidebar-dot"></span> Music
+        </a>
+        <a href="subjects.html" class="sidebar-link" data-accent="subjects">
+          <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+          <span class="sidebar-dot"></span> Focus
+        </a>
+        <a href="progress.html" class="sidebar-link active" data-accent="progress">
+          <span class="sidebar-dot"></span> Progress
+        </a>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <a href="settings.html" class="sidebar-link" data-accent="settings">
+          <span class="sidebar-dot"></span> Settings
+        </a>
+      </div>
+    </aside>
+
+    <!-- ============================
+         MAIN CONTENT
+    ============================ -->
+    <div class="main">
+
+      
+
+      <header class="topbar">
+        <div>
+          <h1 class="music-title" style="color: var(--accent-progress)">Progress</h1>
+          <p class="music-subtitle">Track your goals, planner, and analytics in one place.</p>
+        </div>
+        <button class="theme-toggle" aria-label="Toggle theme">
+          <span class="theme-label">DARK</span>
+        </button>
+      </header>
+
+      <main class="app-content">
+
+      <div class="progress-tabs">
+        <button class="progress-tab active" data-tab="overview">Overview</button>
+        <button class="progress-tab" data-tab="planner">Planner</button>
+        <button class="progress-tab" data-tab="goals">Goals</button>
+        <button class="progress-tab" data-tab="analytics">Analytics</button>
+      </div>
+
+        <!-- =================== OVERVIEW TAB =================== -->
+        <div id="tab-overview" class="progress-tab-content active">
+          <section class="stats-grid" id="overviewStatsGrid">
+            <!-- Populated via JS -->
+          </section>
+          <section class="section-block">
+            <h2 class="section-heading">Today's Focus</h2>
+            <div id="overviewFocusArea">Loading...</div>
+          </section>
+        </div>
+
+        <!-- =================== PLANNER TAB =================== -->
+        <div id="tab-planner" class="progress-tab-content" style="display: none;">
+          
+        </div>
+
+        <!-- =================== GOALS TAB =================== -->
+        <div id="tab-goals" class="progress-tab-content" style="display: none;">
+          
+        </div>
+
+        <!-- =================== ANALYTICS TAB =================== -->
+        <div id="tab-analytics" class="progress-tab-content" style="display: none;">
+          
+        </div>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="js/global.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/auth.js"></script>
+  <!-- Third-party Chart library for Analytics -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- Modals and external logic from the original pages need to be appended -->
+  <script src="js/progress.js"></script>
+
+
+</body>
+</html>

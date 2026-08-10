@@ -1,3 +1,9 @@
+
+.music-container {
+  max-width: 1450px;
+  margin: 0 auto;
+  width: 100%;
+}
 /* ============================================
    WAVELENGTH — MUSIC PAGE STYLES
    Music-specific only. Shared app-shell lives
@@ -64,7 +70,7 @@
 /* ---------- Mood selector ---------- */
 .mood-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: var(--space-sm);
 }
 
@@ -72,7 +78,7 @@
   background: var(--card);
   border: 1px solid var(--accent-music);
   border-radius: 14px;
-  padding: var(--space-md);
+  padding: 10px 16px;
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
   color: var(--text);
@@ -93,7 +99,7 @@
 /* ---------- Study categories ---------- */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(6, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: var(--space-sm);
 }
 
@@ -101,7 +107,7 @@
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: var(--space-lg);
+  padding: 16px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -120,7 +126,7 @@
 }
 
 .category-icon {
-  font-size: 1.75rem;
+  font-size: 1.4rem;
 }
 
 .category-name {
@@ -221,7 +227,7 @@
 /* ---------- Playlist grid ---------- */
 .playlist-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--space-md);
 }
 
@@ -229,12 +235,11 @@
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 18px;
-  padding: var(--space-lg);
+  overflow: hidden;
+  transition: transform var(--transition), border-color var(--transition);
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: var(--space-sm);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
-  position: relative;
 }
 
 .playlist-card:hover {
@@ -244,9 +249,8 @@
 
 .playlist-cover {
   width: 100%;
-  aspect-ratio: 1;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--cover-a, var(--accent-music)), var(--cover-b, var(--accent-focus)));
+  height: 100%;
+  object-fit: cover;
 }
 
 .playlist-favorite {
@@ -374,7 +378,7 @@
 
   .mood-grid,
   .category-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   }
 
   .playlist-grid {
