@@ -12,8 +12,13 @@
 }
 
 @keyframes dash-fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* ---------- App shell ---------- */
@@ -106,30 +111,56 @@
 }
 
 .sidebar-link[data-accent="ai"]:hover,
-.sidebar-link[data-accent="ai"].active { color: var(--accent-ai); }
+.sidebar-link[data-accent="ai"].active {
+  color: var(--accent-ai);
+}
+
 .sidebar-link[data-accent="music"]:hover,
-.sidebar-link[data-accent="music"].active { color: var(--accent-music); }
+.sidebar-link[data-accent="music"].active {
+  color: var(--accent-music);
+}
+
 .sidebar-link[data-accent="subjects"]:hover,
-.sidebar-link[data-accent="subjects"].active { color: var(--accent-subjects); }
+.sidebar-link[data-accent="subjects"].active {
+  color: var(--accent-subjects);
+}
+
 .sidebar-link[data-accent="focus"]:hover,
-.sidebar-link[data-accent="focus"].active { color: var(--accent-focus); }
+.sidebar-link[data-accent="focus"].active {
+  color: var(--accent-focus);
+}
+
 .sidebar-link[data-accent="dashboard"]:hover,
-.sidebar-link[data-accent="dashboard"].active { color: var(--accent-dashboard); }
+.sidebar-link[data-accent="dashboard"].active {
+  color: var(--accent-dashboard);
+}
+
 .sidebar-link[data-accent="planner"]:hover,
-.sidebar-link[data-accent="planner"].active { color: var(--accent-planner); }
+.sidebar-link[data-accent="planner"].active {
+  color: var(--accent-planner);
+}
+
 .sidebar-link[data-accent="goals"]:hover,
-.sidebar-link[data-accent="goals"].active { color: var(--accent-goals); }
+.sidebar-link[data-accent="goals"].active {
+  color: var(--accent-goals);
+}
+
 .sidebar-link[data-accent="analytics"]:hover,
-.sidebar-link[data-accent="analytics"].active { color: var(--accent-analytics); }
+.sidebar-link[data-accent="analytics"].active {
+  color: var(--accent-analytics);
+}
+
 .sidebar-link[data-accent="settings"]:hover,
-.sidebar-link[data-accent="settings"].active { color: var(--accent-settings); }
+.sidebar-link[data-accent="settings"].active {
+  color: var(--accent-settings);
+}
 
 .sidebar-logout {
   cursor: pointer;
 }
 
 .sidebar-logout:hover {
-  color: #EF4444;
+  color: #--accent-music;
 }
 
 /* ---------- Main content ---------- */
@@ -276,8 +307,8 @@
   flex: 1;
 }
 
-.task-item input:checked + label,
-.task-item input:checked ~ span.task-text {
+.task-item input:checked+label,
+.task-item input:checked~span.task-text {
   color: var(--muted);
   text-decoration: line-through;
 }

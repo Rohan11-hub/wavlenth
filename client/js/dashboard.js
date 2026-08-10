@@ -154,7 +154,7 @@ function renderGoalsPreview(goals) {
   }
 
   const priorityColors = {
-    high: '#EF4444',
+    high: '#--accent-music',
     medium: '#D4AF37',
     low: '#00674F',
   };

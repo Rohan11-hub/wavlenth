@@ -52,7 +52,7 @@ const PLAYLISTS = [
     moods: ['coding', 'problemSolving'],
     songs: 30,
     duration: '1h 40m',
-    coverA: '#EF4444',
+    coverA: '#--accent-music',
     coverB: '#000000',
   },
   {

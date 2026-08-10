@@ -94,8 +94,15 @@ WELCOME CARD
 }
 
 @keyframes ai-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.4;
+  }
 }
 
 .ai-status-text {
@@ -207,8 +214,15 @@ CHAT SECTION
 }
 
 @keyframes ai-message-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .ai-message-user {
@@ -287,12 +301,25 @@ CHAT SECTION
   animation: ai-typing-bounce 1.4s ease-in-out infinite;
 }
 
-.ai-typing-dot:nth-child(2) { animation-delay: 0.2s; }
-.ai-typing-dot:nth-child(3) { animation-delay: 0.4s; }
+.ai-typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ai-typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
 
 @keyframes ai-typing-bounce {
-  0%, 60%, 100% { transform: translateY(0); }
-  30% { transform: translateY(-6px); }
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(-6px);
+  }
 }
 
 /* Suggested Prompts */
@@ -423,7 +450,7 @@ CHAT SECTION
 }
 
 .ai-clear-btn:hover {
-  color: #EF4444;
+  color: #--accent-music;
   background: rgba(239, 68, 68, 0.1);
 }
 
@@ -535,9 +562,11 @@ RESPONSIVE
     flex-direction: column;
     align-items: flex-start;
   }
+
   .ai-status {
     margin-left: 0;
   }
+
   .ai-message {
     max-width: 90%;
   }
@@ -547,17 +576,21 @@ RESPONSIVE
   .quick-actions-grid {
     grid-template-columns: 1fr;
   }
+
   .ai-chat-messages {
     min-height: 300px;
     max-height: 450px;
     padding: var(--space-md);
   }
+
   .ai-suggested-prompts {
     padding: var(--space-sm) var(--space-md);
   }
+
   .ai-chat-input-area {
     padding: var(--space-sm) var(--space-md);
   }
+
   .ai-input-meta {
     flex-wrap: wrap;
   }
@@ -567,11 +600,13 @@ RESPONSIVE
   .ai-message {
     max-width: 95%;
   }
+
   .ai-message-avatar {
     width: 28px;
     height: 28px;
     font-size: 1rem;
   }
+
   .ai-message-bubble {
     padding: 10px 14px;
     font-size: 14px;

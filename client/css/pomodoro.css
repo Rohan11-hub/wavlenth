@@ -77,8 +77,15 @@
 }
 
 @keyframes timer-pulse {
-  0%, 100% { stroke-opacity: 1; }
-  50% { stroke-opacity: 0.6; }
+
+  0%,
+  100% {
+    stroke-opacity: 1;
+  }
+
+  50% {
+    stroke-opacity: 0.6;
+  }
 }
 
 .timer-center {
@@ -275,7 +282,7 @@
 }
 
 .task-delete-btn:hover {
-  color: #EF4444;
+  color: #--accent-music;
   background: var(--card-hover);
 }
 

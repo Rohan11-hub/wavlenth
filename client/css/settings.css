@@ -229,16 +229,16 @@ lives in app-shell.css. Tokens live in global.css.
   transition: transform var(--transition);
 }
 
-.switch input:checked + .switch-track {
+.switch input:checked+.switch-track {
   background: var(--accent-primary);
 }
 
-.switch input:checked + .switch-track::before {
+.switch input:checked+.switch-track::before {
   transform: translateX(20px);
   background: #1A1A1A;
 }
 
-.switch input:disabled + .switch-track {
+.switch input:disabled+.switch-track {
   cursor: not-allowed;
 }
 
@@ -246,7 +246,7 @@ lives in app-shell.css. Tokens live in global.css.
 .danger-zone {
   background: var(--card);
   border: 1px solid rgba(239, 68, 68, 0.3);
-  border-left: 3px solid #EF4444;
+  border-left: 3px solid #--accent-music;
   border-radius: 18px;
   padding: var(--space-lg);
 }
@@ -256,7 +256,7 @@ lives in app-shell.css. Tokens live in global.css.
   font-size: var(--fs-lg);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #EF4444;
+  color: #--accent-music;
   margin-bottom: var(--space-md);
 }
 
@@ -286,15 +286,15 @@ lives in app-shell.css. Tokens live in global.css.
   font-size: var(--fs-sm);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #EF4444;
-  border: 1px solid #EF4444;
+  color: #--accent-music;
+  border: 1px solid #--accent-music;
   border-radius: 10px;
   padding: 10px 20px;
   transition: background var(--transition), color var(--transition);
 }
 
 .btn-danger:hover {
-  background: #EF4444;
+  background: #--accent-music;
   color: #FFFFFF;
 }
 
@@ -698,10 +698,12 @@ RESPONSIVE
 ============================================================ */
 
 @media (max-width: 1100px) {
+
   .progress-overview-grid,
   .progress-insights-grid {
     grid-template-columns: repeat(2, 1fr);
   }
+
   .progress-achievements-grid {
     grid-template-columns: repeat(3, 1fr);
   }
@@ -711,22 +713,26 @@ RESPONSIVE
   .account-grid {
     grid-template-columns: 1fr;
   }
+
   .profile-card {
     flex-direction: column;
     align-items: flex-start;
     text-align: left;
   }
+
   .progress-subjects-grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 700px) {
+
   .progress-overview-grid,
   .progress-achievements-grid,
   .progress-insights-grid {
     grid-template-columns: 1fr;
   }
+
   .danger-row {
     flex-direction: column;
     align-items: flex-start;
@@ -949,4 +955,3 @@ MODAL DIALOGS
   transform: translateY(-2px);
   filter: brightness(1.1);
 }
-

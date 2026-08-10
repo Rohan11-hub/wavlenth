@@ -51,7 +51,8 @@
   stroke: var(--goals-accent);
   stroke-width: 12px;
   stroke-linecap: round;
-  stroke-dasharray: 439.8; /* 2 * pi * r = 2 * 3.14159 * 70 */
+  stroke-dasharray: 439.8;
+  /* 2 * pi * r = 2 * 3.14159 * 70 */
   stroke-dashoffset: 439.8;
   transition: stroke-dashoffset 0.8s ease-in-out;
 }
@@ -123,8 +124,15 @@
 }
 
 @keyframes fire-flicker {
-  0% { transform: scale(1); filter: brightness(1); }
-  100% { transform: scale(1.1); filter: brightness(1.2); }
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+
+  100% {
+    transform: scale(1.1);
+    filter: brightness(1.2);
+  }
 }
 
 .streak-days {
@@ -264,7 +272,7 @@
 }
 
 .goal-del-btn {
-  color: #EF4444;
+  color: #--accent-music;
   font-family: var(--font-mono);
   font-size: 11px;
   cursor: pointer;
@@ -321,15 +329,27 @@
   font-weight: 700;
 }
 
-.rarity-common .badge-rarity { color: var(--rarity-common); }
-.rarity-rare .badge-rarity { color: var(--rarity-rare); }
-.rarity-epic .badge-rarity { color: var(--rarity-epic); }
-.rarity-legendary .badge-rarity { color: var(--rarity-legendary); }
+.rarity-common .badge-rarity {
+  color: var(--rarity-common);
+}
+
+.rarity-rare .badge-rarity {
+  color: var(--rarity-rare);
+}
+
+.rarity-epic .badge-rarity {
+  color: var(--rarity-epic);
+}
+
+.rarity-legendary .badge-rarity {
+  color: var(--rarity-legendary);
+}
 
 @media (max-width: 900px) {
   .goals-summary-section {
     grid-template-columns: 1fr;
   }
+
   .goals-grid {
     grid-template-columns: 1fr;
   }
