@@ -272,6 +272,19 @@ function createMessageElement(message) {
     </div>
   `;
 
+  const bubble = div.querySelector('.ai-message-bubble');
+  if (bubble && message.role !== 'user' && typeof renderMathInElement === 'function') {
+    renderMathInElement(bubble, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      throwOnError: false,
+    });
+  }
+
   return div;
 }
 
