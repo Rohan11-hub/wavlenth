@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require('@google/genai');
 
-const MODEL = 'gemini-2.5-flash';
+const MODEL = 'gemini-flash-latest';
 const SUBJECT_GUIDANCE = {
   Mathematics: 'Use step-by-step problem solving, hints, worked examples, and ask the student to attempt the next step.',
   Physics: 'Define variables and units, explain physical principles and equations, and explain why an answer is correct.',
