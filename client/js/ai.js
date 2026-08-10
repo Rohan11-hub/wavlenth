@@ -327,6 +327,13 @@ function renderAllMath() {
   });
 }
 
+function waitForMathRenderer(attempt = 0) {
+  renderAllMath();
+  if (typeof renderMathInElement !== 'function' && attempt < 20) {
+    window.setTimeout(() => waitForMathRenderer(attempt + 1), 250);
+  }
+}
+
 function renderMessages() {
   const container = document.getElementById('aiChatMessages');
   if (!container) return;
@@ -617,4 +624,4 @@ document.addEventListener('DOMContentLoaded', () => {
   initAiTutor();
 });
 
-window.addEventListener('load', renderAllMath);
+window.addEventListener('load', () => waitForMathRenderer());
