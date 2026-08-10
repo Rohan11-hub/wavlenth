@@ -13,3 +13,5 @@ services:
         sync: false
       - key: CLIENT_URLS
         value: "https://wvl-try.vercel.app,http://localhost:3000"
+      - key: GEMINI_API_KEY
+        sync: false
