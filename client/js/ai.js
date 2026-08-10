@@ -133,23 +133,36 @@ function getRelativeTime(dateString) {
 
 /* Send the current message through the authenticated backend. */
 async function getAIResponse(prompt) {
-  const response = await fetch(`${API_BASE_URL}/ai/chat`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${getAuthToken()}`,
-    },
-    body: JSON.stringify({
-      message: prompt,
-      subject: SUBJECTS[state.selectedSubject] || undefined,
-      topic: state.selectedTopic || undefined,
-      mode: 'tutor',
-    }),
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}/ai/chat`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${getAuthToken()}`,
+      },
+      body: JSON.stringify({
+        message: prompt,
+        subject: SUBJECTS[state.selectedSubject] || undefined,
+        topic: state.selectedTopic || undefined,
+        mode: 'tutor',
+      }),
+    });
+  } catch {
+    const error = new Error(`Cannot reach the Wavelength backend at ${API_BASE_URL}.`);
+    error.status = 0;
+    throw error;
+  }
+
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(data.message || 'Wavelength AI could not process that request.');
     error.status = response.status;
+    throw error;
+  }
+  if (!data.reply) {
+    const error = new Error('The Wavelength backend returned no AI reply.');
+    error.status = 502;
     throw error;
   }
   return data.reply;
@@ -478,6 +491,7 @@ async function handleSend() {
       429: 'Wavelength AI is busy right now. Please wait a moment and try again.',
       502: 'Wavelength AI is temporarily unavailable. Please try again shortly.',
       503: 'Wavelength AI is not configured on the server yet.',
+      0: error.message,
     };
     addMessage('ai', messages[error.status] || 'Wavelength AI could not respond. Please try again.');
     console.error('AI response error:', error);
