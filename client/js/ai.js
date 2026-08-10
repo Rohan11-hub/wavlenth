@@ -312,6 +312,21 @@ function formatMessageContent(content) {
     .replace(/\n/g, '<br>');
 }
 
+function renderAllMath() {
+  if (typeof renderMathInElement !== 'function') return;
+  document.querySelectorAll('.ai-message-bubble').forEach((bubble) => {
+    renderMathInElement(bubble, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      throwOnError: false,
+    });
+  });
+}
+
 function renderMessages() {
   const container = document.getElementById('aiChatMessages');
   if (!container) return;
@@ -333,6 +348,7 @@ function renderMessages() {
     container.appendChild(createMessageElement(msg));
   });
 
+  renderAllMath();
   scrollToBottom();
 }
 
@@ -600,3 +616,5 @@ async function initAiTutor() {
 document.addEventListener('DOMContentLoaded', () => {
   initAiTutor();
 });
+
+window.addEventListener('load', renderAllMath);
