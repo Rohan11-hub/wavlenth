@@ -22,7 +22,7 @@
      page's accent color. Pages should reference these
      tokens directly rather than redefining a local variant. */
   --accent-dashboard: #D4AF37;
-  --accent-music: #A7002A;
+  --accent-music: #bb002f;
   --accent-ai: #5B7CFA;
   --accent-subjects: #00674F;
   --accent-focus: #C026D3;
@@ -90,13 +90,15 @@ body::before {
   z-index: 0;
 }
 
-body > * {
+body>* {
   position: relative;
   z-index: 1;
 }
 
 /* ---------- Reset ---------- */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -106,7 +108,8 @@ html {
   scroll-behavior: smooth;
 }
 
-html, body {
+html,
+body {
   height: 100%;
 }
 
@@ -121,7 +124,8 @@ body {
   overflow-x: hidden;
 }
 
-img, svg {
+img,
+svg {
   display: block;
   max-width: 100%;
 }
@@ -131,7 +135,10 @@ a {
   color: inherit;
 }
 
-button, input, textarea, select {
+button,
+input,
+textarea,
+select {
   font-family: inherit;
   border: none;
   background: none;
@@ -142,14 +149,19 @@ button {
   cursor: pointer;
 }
 
-ul, ol {
+ul,
+ol {
   list-style: none;
 }
 
 /* ---------- Typography defaults ---------- */
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
   font-family: var(--font-display);
-  font-weight: 400; /* Bebas Neue ships one weight */
+  font-weight: 400;
+  /* Bebas Neue ships one weight */
   line-height: 1.05;
   letter-spacing: 0.01em;
   text-transform: uppercase;
@@ -209,7 +221,9 @@ p {
   transition: background var(--transition), transform var(--transition);
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
@@ -218,16 +232,31 @@ input, textarea, select {
   transition: border-color var(--transition);
 }
 
-input:focus, textarea:focus, select:focus {
+input:focus,
+textarea:focus,
+select:focus {
   outline: none;
   border-color: var(--accent-primary);
 }
 
 /* ---------- Utilities ---------- */
-.flex { display: flex; }
-.flex-center { display: flex; align-items: center; justify-content: center; }
-.hidden { display: none !important; }
-.text-center { text-align: center; }
+.flex {
+  display: flex;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.text-center {
+  text-align: center;
+}
 
 /* ---------- Accessibility: visible keyboard focus ---------- */
 a:focus-visible,
@@ -279,7 +308,10 @@ input:focus-visible {
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
