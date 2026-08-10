@@ -1,73 +1,56 @@
-// services/gemini.js
-// Wraps the Google Gemini REST API.
-// Gracefully stubs when GEMINI_API_KEY is not configured.
+const { GoogleGenAI } = require('@google/genai');
 
-const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta';
-const MODEL = 'gemini-1.5-flash';
-
-const isConfigured = () => {
-  const key = process.env.GEMINI_API_KEY;
-  return key && key !== 'REPLACE_WITH_YOUR_GEMINI_KEY';
+const MODEL = 'gemini-2.5-flash';
+const SUBJECT_GUIDANCE = {
+  Mathematics: 'Use step-by-step problem solving, hints, worked examples, and ask the student to attempt the next step.',
+  Physics: 'Define variables and units, explain physical principles and equations, and explain why an answer is correct.',
+  Chemistry: 'Explain reactions, chemical equations, calculations, and conceptual questions clearly.',
+  Biology: 'Explain processes and structures, then use recall and application questions to reinforce learning.',
+  Economics: 'Use definitions, diagram descriptions, evaluation, real-world examples, and exam-style questions.',
+  'Business Studies': 'Use case-study reasoning, analysis, evaluation, and decision-making.',
+  'Computer Science': 'Explain theory, algorithms, debugging, and programming concepts without skipping the reasoning.',
+  ICT: 'Focus on theory, applications, and practical concepts.',
+  Languages: 'Encourage responses in the target language, and help with conversation, grammar, vocabulary, translation, and corrections.',
+  Coding: 'Explain code and errors, give hints, and teach the reasoning before offering a complete solution.',
 };
 
-/**
- * Send a message to Gemini and get a response.
- * @param {string} userMessage - The user's latest message
- * @param {Array}  history     - Previous conversation [{ role, parts }]
- * @param {string} subjectContext - Optional subject name for system context
- * @returns {Promise<string>} Gemini's text response
- */
-const chatWithGemini = async (userMessage, history = [], subjectContext = null) => {
-  if (!isConfigured()) {
-    return "⚠️ The AI Tutor isn't set up yet. Add your GEMINI_API_KEY to the .env file to enable it.";
+const SYSTEM_INSTRUCTION = `You are Wavelength AI, an educational AI tutor inside Wavelength.
+Explain concepts clearly and adapt explanations to the student's level. Ask questions instead of always giving answers immediately; use Socratic questioning when appropriate. Give step-by-step help, hints before answers when suitable, examples, practice questions, and explanations of mistakes.
+Stay focused on the selected subject and topic. Be concise, use appropriate academic terminology, and do not pretend to know progress that was not supplied or fabricate syllabus requirements. Use markdown when it improves clarity.
+Subject-specific guidance: ${Object.entries(SUBJECT_GUIDANCE).map(([subject, guidance]) => `${subject}: ${guidance}`).join(' ')}`;
+
+const chatWithGemini = async ({ message, subject, topic, history = [], progressContext = '' }) => {
+  if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY') {
+    const error = new Error('Wavelength AI is not configured.');
+    error.statusCode = 503;
+    throw error;
   }
 
-  const apiKey = process.env.GEMINI_API_KEY;
-  const url = `${GEMINI_API_BASE}/models/${MODEL}:generateContent?key=${apiKey}`;
+  const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+  const context = [
+    subject && `Selected subject: ${subject}`,
+    topic && `Selected topic: ${topic}`,
+    progressContext && `Student context supplied by Wavelength: ${progressContext}`,
+  ].filter(Boolean).join('\n');
 
-  // Build system instruction
-  let systemInstruction =
-    'You are Wavelength AI, a friendly and knowledgeable study assistant. ' +
-    'Help students understand topics clearly, provide detailed explanations, and encourage effective study habits. ' +
-    'Be concise but thorough. Use markdown formatting when helpful.';
-
-  if (subjectContext) {
-    systemInstruction += ` The student is currently studying: ${subjectContext}.`;
+  try {
+    const result = await ai.models.generateContent({
+      model: MODEL,
+      contents: [...history, { role: 'user', parts: [{ text: message }] }],
+      config: {
+        systemInstruction: `${SYSTEM_INSTRUCTION}\n\n${context || 'No subject, topic, or progress context was supplied.'}`,
+        temperature: 0.7,
+        maxOutputTokens: 1024,
+      },
+    });
+    const text = result.text;
+    if (!text) throw new Error('No response from provider.');
+    return text.trim();
+  } catch (error) {
+    const providerError = new Error('Wavelength AI is temporarily unavailable.');
+    providerError.statusCode = error.status === 429 || error.statusCode === 429 ? 429 : 502;
+    throw providerError;
   }
-
-  const contents = [
-    ...history,
-    { role: 'user', parts: [{ text: userMessage }] },
-  ];
-
-  const body = {
-    system_instruction: { parts: [{ text: systemInstruction }] },
-    contents,
-    generationConfig: {
-      temperature: 0.7,
-      maxOutputTokens: 1024,
-    },
-  };
-
-  const response = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body),
-  });
-
-  if (!response.ok) {
-    const error = await response.json();
-    throw new Error(`Gemini API error: ${error?.error?.message || response.statusText}`);
-  }
-
-  const data = await response.json();
-  const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-
-  if (!text) {
-    throw new Error('No response from Gemini API.');
-  }
-
-  return text;
 };
 
 module.exports = { chatWithGemini };

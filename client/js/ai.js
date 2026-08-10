@@ -1,9 +1,4 @@
-/* ============================================
-WAVELENGTH — AI TUTOR.JS
-Frontend-only AI Tutor with placeholder responses.
-Designed for easy Gemini API integration later.
-No external API calls. All data is local.
-============================================ */
+/* WAVELENGTH AI page client. Provider access stays on the Wavelength backend. */
 
 // ============================
 // ROUTE PROTECTION
@@ -53,11 +48,10 @@ const SUGGESTED_PROMPTS = [
 ];
 
 /* ============================================================
-PLACEHOLDER RESPONSE DATABASE
-Keyword-matched responses for demo mode.
+STUDY PROMPT CONTENT
 ============================================================ */
 
-const PLACEHOLDER_RESPONSES = {
+const STUDY_PROMPT_CONTENT = {
   newton: `Newton's Three Laws of Motion are fundamental to Physics:
 
 **First Law (Inertia):** An object remains at rest or in uniform motion unless acted upon by an external force.
@@ -140,9 +134,9 @@ For IGCSE, you must be able to apply the 4 Ps to any business scenario.`,
 
 Practice drawing and shifting supply and demand curves for your exam.`,
 
-  default: `I'm currently running in demo mode. Here's what I can help you with:
+  default: `Wavelength AI can help you with:
 
-**As an AI Tutor, I can:**
+**As Wavelength AI, I can:**
 - Explain complex IGCSE concepts in simple terms
 - Generate practice questions for any subject
 - Create flashcards for revision
@@ -150,9 +144,7 @@ Practice drawing and shifting supply and demand curves for your exam.`,
 - Check your answers and explain mistakes
 - Quiz you to test your knowledge
 
-**Coming soon:** Full Gemini AI integration for personalised, intelligent responses tailored to your learning style.
-
-Try asking about Newton's Laws, Photosynthesis, Chemical Bonding, Pythagoras, the Marketing Mix, or Demand and Supply for a demo response!`,
+Try asking about Newton's Laws, Photosynthesis, Chemical Bonding, Pythagoras, the Marketing Mix, or Demand and Supply.`,
 };
 
 /* ============================================================
@@ -240,52 +232,27 @@ function getRelativeTime(dateString) {
 }
 
 /* ============================================================
-PLACEHOLDER RESPONSE ENGINE
-============================================================ */
-
-function findPlaceholderResponse(userMessage) {
-  const lower = userMessage.toLowerCase();
-
-  if (lower.includes('newton') || lower.includes('law of motion') || lower.includes('inertia')) {
-    return PLACEHOLDER_RESPONSES.newton;
-  }
-  if (lower.includes('photosynthesis') || lower.includes('chlorophyll') || lower.includes('chloroplast')) {
-    return PLACEHOLDER_RESPONSES.photosynthesis;
-  }
-  if (lower.includes('bonding') || lower.includes('ionic') || lower.includes('covalent') || lower.includes('metallic')) {
-    return PLACEHOLDER_RESPONSES.bonding;
-  }
-  if (lower.includes('pythagoras') || lower.includes('hypotenuse') || lower.includes('right angle')) {
-    return PLACEHOLDER_RESPONSES.pythagoras;
-  }
-  if (lower.includes('marketing mix') || lower.includes('4 ps') || lower.includes('product') && lower.includes('price')) {
-    return PLACEHOLDER_RESPONSES.marketing;
-  }
-  if (lower.includes('demand') || lower.includes('supply') || lower.includes('equilibrium price')) {
-    return PLACEHOLDER_RESPONSES.demand;
-  }
-
-  return PLACEHOLDER_RESPONSES.default;
-}
-
-/* ============================================================
-GEMINI API INTEGRATION (Future)
-Replace this function to connect to backend.
-============================================================ */
-
 async function getAIResponse(prompt) {
-  // TODO: Replace with Gemini API call via Node.js backend
-  // const response = await fetch('/api/ai/gemini', {
-  //   method: 'POST',
-  //   headers: { 'Content-Type': 'application/json' },
-  //   body: JSON.stringify({ prompt, subject: state.selectedSubject }),
-  // });
-  // const data = await response.json();
-  // return data.reply;
-
-  // Demo mode: simulate network delay and return placeholder
-  await new Promise(resolve => setTimeout(resolve, 1200 + Math.random() * 800));
-  return findPlaceholderResponse(prompt);
+  const response = await fetch(`${API_BASE_URL}/ai/chat`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${getAuthToken()}`,
+    },
+    body: JSON.stringify({
+      message: prompt,
+      subject: SUBJECTS[state.selectedSubject] || undefined,
+      topic: state.selectedTopic || undefined,
+      mode: 'tutor',
+    }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    const error = new Error(data.message || 'Wavelength AI could not process that request.');
+    error.status = response.status;
+    throw error;
+  }
+  return data.reply;
 }
 
 /* ============================================================
@@ -353,6 +320,25 @@ function clearAllChat() {
   renderMessages();
 }
 
+async function loadServerHistory() {
+  const response = await fetch(`${API_BASE_URL}/ai/history`, {
+    headers: { Authorization: `Bearer ${getAuthToken()}` },
+  });
+  if (!response.ok) return;
+
+  const data = await response.json();
+  state.messages = (data.history || []).map((message, index) => ({
+    id: `server-${index}-${message.timestamp || Date.now()}`,
+    role: message.role === 'user' ? 'user' : 'ai',
+    content: message.parts?.map(part => part.text || '').join('') || '',
+    timestamp: message.timestamp || new Date().toISOString(),
+    time: getCurrentTime(),
+    subject: state.selectedSubject,
+  }));
+  saveChatHistory();
+  renderMessages();
+}
+
 /* ============================================================
 RENDER: CHAT MESSAGES
 ============================================================ */
@@ -410,7 +396,7 @@ function renderMessages() {
     container.innerHTML = `
       <div class="ai-empty-state">
         <span class="ai-empty-icon">🤖</span>
-        <p class="ai-empty-text">Start a conversation with your AI Tutor</p>
+        <p class="ai-empty-text">Start a conversation with Wavelength AI</p>
         <p class="ai-empty-sub">Ask about any IGCSE topic or try a quick action above</p>
       </div>
     `;
@@ -585,7 +571,15 @@ async function handleSend() {
     addMessage('ai', response);
   } catch (error) {
     hideTyping();
-    addMessage('ai', 'Sorry, something went wrong. Please try again.');
+    const messages = {
+      400: 'Please check your message and try again.',
+      401: 'Your session has expired. Please log in again.',
+      403: 'Wavelength AI is disabled in your settings.',
+      429: 'Wavelength AI is busy right now. Please wait a moment and try again.',
+      502: 'Wavelength AI is temporarily unavailable. Please try again shortly.',
+      503: 'Wavelength AI is not configured on the server yet.',
+    };
+    addMessage('ai', messages[error.status] || 'Wavelength AI could not respond. Please try again.');
     console.error('AI response error:', error);
   }
 }
@@ -627,7 +621,15 @@ function initClearChat() {
   btn.addEventListener('click', () => {
     if (state.messages.length === 0) return;
     if (confirm('Clear this conversation? This cannot be undone.')) {
-      clearAllChat();
+      fetch(`${API_BASE_URL}/ai/history`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${getAuthToken()}` },
+      }).then(response => {
+        if (!response.ok) throw new Error('Unable to clear conversation.');
+        clearAllChat();
+      }).catch(() => {
+        alert('Wavelength AI could not clear this conversation. Please try again.');
+      });
     }
   });
 }
@@ -658,13 +660,14 @@ function initEventListeners() {
   initClearChat();
 }
 
-function initAiTutor() {
+async function initAiTutor() {
   loadState();
   renderQuickActions();
   renderSuggestedPrompts();
   renderStudyHistory();
   renderMessages();
   initEventListeners();
+  await loadServerHistory();
 }
 
 document.addEventListener('DOMContentLoaded', () => {

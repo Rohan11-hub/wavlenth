@@ -1,46 +1,57 @@
-// controllers/aiController.js
-// Gemini AI chat. Gracefully stubs when GEMINI_API_KEY is not set.
-
 const { chatWithGemini } = require('../services/gemini');
 const User = require('../models/User');
 
 // ── POST /api/ai/chat ────────────────────────────────────────
 exports.chat = async (req, res, next) => {
   try {
-    const { message, subjectContext } = req.body;
+    const { message, subject, topic, mode = 'tutor' } = req.body;
 
-    if (!message || !message.trim()) {
-      return res.status(400).json({ success: false, message: 'Message cannot be empty.' });
+    if (typeof message !== 'string' || !message.trim()) {
+      return res.status(400).json({ success: false, message: 'Please enter a message for Wavelength AI.' });
+    }
+    if (message.trim().length > 4000) {
+      return res.status(400).json({ success: false, message: 'Messages must be 4,000 characters or fewer.' });
+    }
+    if (subject !== undefined && (typeof subject !== 'string' || subject.length > 100)) {
+      return res.status(400).json({ success: false, message: 'Please provide a valid subject.' });
+    }
+    if (topic !== undefined && (typeof topic !== 'string' || topic.length > 150)) {
+      return res.status(400).json({ success: false, message: 'Please provide a valid topic.' });
+    }
+    if (mode !== 'tutor') {
+      return res.status(400).json({ success: false, message: 'Unsupported tutoring mode.' });
     }
 
-    // Build conversation history for context
     const user = await User.findById(req.user._id).select('aiConversationHistory settings');
-    if (!user.settings.aiEnabled) {
-      return res.status(403).json({ success: false, message: 'AI Tutor is disabled in your settings.' });
+    if (user.settings?.aiEnabled === false) {
+      return res.status(403).json({ success: false, message: 'Wavelength AI is disabled in your settings.' });
     }
 
-    // Last 10 exchanges for context (keep tokens low)
-    const history = user.aiConversationHistory.slice(-20).map((h) => ({
+    const history = (user.aiConversationHistory || []).slice(-20).map((h) => ({
       role: h.role,
       parts: h.parts,
     }));
 
-    const response = await chatWithGemini(message, history, subjectContext);
+    const reply = await chatWithGemini({
+      message: message.trim(),
+      subject: subject?.trim(),
+      topic: topic?.trim(),
+      history,
+    });
 
-    // Persist to conversation history
     await User.findByIdAndUpdate(req.user._id, {
       $push: {
         aiConversationHistory: {
           $each: [
-            { role: 'user', parts: [{ text: message }] },
-            { role: 'model', parts: [{ text: response }] },
+            { role: 'user', parts: [{ text: message.trim() }] },
+            { role: 'model', parts: [{ text: reply }] },
           ],
-          $slice: -100, // Keep last 100 messages
+          $slice: -100,
         },
       },
     });
 
-    res.status(200).json({ success: true, response });
+    res.status(200).json({ success: true, reply });
   } catch (err) {
     next(err);
   }

@@ -1,6 +1,6 @@
 /* ============================================
-WAVELENGTH — AI TUTOR PAGE STYLES
-AI Tutor-specific only. Shared app-shell lives
+WAVELENGTH — WAVELENGTH AI PAGE STYLES
+Wavelength AI-specific only. Shared app-shell lives
 in app-shell.css. Tokens live in global.css.
 Accent color: AI Blue (#5B7CFA)
 ============================================ */
@@ -18,6 +18,16 @@ Accent color: AI Blue (#5B7CFA)
   font-size: var(--fs-sm);
   color: var(--muted);
   margin-top: 4px;
+}
+
+.ai-credits {
+  padding: var(--space-xl) 0 var(--space-md);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.6;
+  text-align: center;
+  opacity: 0.75;
 }
 
 .ai-content .section-heading {
