@@ -63,6 +63,12 @@ lives in app-shell.css. Tokens live in global.css.
   border-radius: 50%;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-focus));
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 28px;
+  color: #FFFFFF;
 }
 
 .profile-info {
@@ -246,7 +252,7 @@ lives in app-shell.css. Tokens live in global.css.
 .danger-zone {
   background: var(--card);
   border: 1px solid rgba(239, 68, 68, 0.3);
-  border-left: 3px solid #--accent-music;
+  border-left: 3px solid #EF4444;
   border-radius: 18px;
   padding: var(--space-lg);
 }
@@ -256,7 +262,7 @@ lives in app-shell.css. Tokens live in global.css.
   font-size: var(--fs-lg);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #--accent-music;
+  color: #EF4444;
   margin-bottom: var(--space-md);
 }
 
@@ -286,15 +292,15 @@ lives in app-shell.css. Tokens live in global.css.
   font-size: var(--fs-sm);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #--accent-music;
-  border: 1px solid #--accent-music;
+  color: #EF4444;
+  border: 1px solid #EF4444;
   border-radius: 10px;
   padding: 10px 20px;
   transition: background var(--transition), color var(--transition);
 }
 
 .btn-danger:hover {
-  background: #--accent-music;
+  background: #EF4444;
   color: #FFFFFF;
 }
 
