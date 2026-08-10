@@ -309,16 +309,40 @@ async function onSessionComplete() {
 function playNotificationSound(type) {
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.type      = 'sine';
-    osc.frequency.value = type === 'focus' ? 880 : 660;
-    gain.gain.setValueAtTime(0.3, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.8);
+    const t = ctx.currentTime;
+    
+    // Apple "Radial" inspired alarm pattern
+    const pattern = [
+      { f: 880, d: 0 },       // A5
+      { f: 987.77, d: 0.1 },  // B5
+      { f: 1108.73, d: 0.2 }, // C#6
+      { f: 1318.51, d: 0.3 }  // E6
+    ];
+    
+    // Play the pattern 4 times
+    for (let i = 0; i < 4; i++) {
+      const offset = i * 1.2;
+      
+      pattern.forEach(note => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        
+        osc.type = 'sine'; // Clean bell-like tone
+        osc.frequency.value = note.f;
+        
+        const startTime = t + offset + note.d;
+        
+        gain.gain.setValueAtTime(0, startTime);
+        gain.gain.linearRampToValueAtTime(0.3, startTime + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.4);
+        
+        osc.start(startTime);
+        osc.stop(startTime + 0.5);
+      });
+    }
   } catch (_) { /* ignore if audio not allowed */ }
 }
 
