@@ -4,10 +4,8 @@
    Max content width: 1450px centered
 ============================================ */
 
-/* ── Content container (prevents ultra-wide stretch) ────────── */
+/* ── Content wrapper ────────────────────────────────────────── */
 .music-container {
-  max-width: 1450px;
-  margin: 0 auto;
   width: 100%;
 }
 
@@ -66,13 +64,14 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
 }
 
 .mood-pill {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 999px;
-  padding: 8px 18px;
+  padding: 10px 20px;
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
   color: var(--muted);
@@ -94,32 +93,32 @@
 /* ── Study categories ────────────────────────────────────────── */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  grid-template-columns: repeat(6, 1fr);
   gap: var(--space-sm);
 }
 
 .category-card {
   background: var(--card);
   border: 1px solid var(--border);
-  border-radius: 16px;
-  padding: 16px 12px;
+  border-radius: 18px;
+  padding: var(--space-lg) var(--space-md);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
   text-align: center;
   cursor: pointer;
   transition: transform var(--transition), border-color var(--transition), background var(--transition);
 }
 .category-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
   border-color: var(--accent-music);
 }
 .category-card.active {
   border-color: var(--accent-music);
   background: rgba(255, 51, 51, 0.08);
 }
-.category-icon { font-size: 1.4rem; }
+.category-icon { font-size: 1.75rem; }
 .category-name {
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
@@ -208,7 +207,7 @@
 /* ── Playlist grid — compact square cards ───────────────────── */
 .playlist-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: var(--space-md);
 }
 
@@ -302,14 +301,14 @@
 
 /* Card text info below cover */
 .playlist-info {
-  padding: 12px 14px;
+  padding: 14px 16px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 5px;
 }
 .playlist-name {
   font-family: var(--font-display);
-  font-size: var(--fs-base);
+  font-size: var(--fs-lg);
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--text);
@@ -321,7 +320,7 @@
   font-family: var(--font-mono);
   font-size: 11px;
   color: var(--muted);
-  line-height: 1.4;
+  line-height: 1.5;
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
@@ -405,12 +404,12 @@
 
 /* ── Responsive ──────────────────────────────────────────────── */
 @media (max-width: 1100px) {
-  .playlist-grid { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
-  .category-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+  .playlist-grid { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  .category-grid { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 700px) {
   .playlist-grid { grid-template-columns: repeat(2, 1fr); }
-  .category-grid { grid-template-columns: repeat(3, 1fr); }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 400px) {
   .playlist-grid { grid-template-columns: 1fr; }
