@@ -48,106 +48,6 @@ const SUGGESTED_PROMPTS = [
 ];
 
 /* ============================================================
-STUDY PROMPT CONTENT
-============================================================ */
-
-const STUDY_PROMPT_CONTENT = {
-  newton: `Newton's Three Laws of Motion are fundamental to Physics:
-
-**First Law (Inertia):** An object remains at rest or in uniform motion unless acted upon by an external force.
-
-**Second Law:** Force equals mass times acceleration (F = ma).
-
-**Third Law:** For every action, there is an equal and opposite reaction.
-
-These laws form the foundation of classical mechanics and are essential for your IGCSE Physics exam.`,
-
-  photosynthesis: `Photosynthesis is the process by which plants convert light energy into chemical energy.
-
-**Key equation:**
-6CO₂ + 6H₂O → C₆H₁₂O₆ + 6O₂
-
-**Key points for IGCSE:**
-- Takes place in chloroplasts
-- Requires chlorophyll, light, and water
-- Produces glucose and oxygen
-- Occurs in two stages: light-dependent and light-independent (Calvin cycle)
-
-Make sure you can draw and label a chloroplast for your exam.`,
-
-  bonding: `Chemical Bonding involves three main types:
-
-**Ionic Bonding:**
-- Transfer of electrons between metals and non-metals
-- Forms giant ionic lattices
-- High melting points, conduct electricity when molten or dissolved
-
-**Covalent Bonding:**
-- Sharing of electrons between non-metals
-- Can form simple molecules or giant structures
-- Diamond and graphite are examples of giant covalent structures
-
-**Metallic Bonding:**
-- Delocalised electrons in a lattice of positive ions
-- Good conductors of heat and electricity
-- Malleable and ductile
-
-Focus on explaining the differences between these bonding types.`,
-
-  pythagoras: `Pythagoras' Theorem states that in a right-angled triangle:
-
-**a² + b² = c²**
-
-Where c is the hypotenuse (the longest side, opposite the right angle).
-
-**For IGCSE, you need to know:**
-- How to find the hypotenuse
-- How to find a shorter side
-- How to identify if a triangle is right-angled
-- Applications in 3D problems
-
-**Common mistake:** Forgetting to square root your answer at the end!`,
-
-  marketing: `The Marketing Mix (4 Ps) is a core Business Studies concept:
-
-**Product:** What you sell — features, quality, branding, packaging
-
-**Price:** How much you charge — penetration, skimming, competitive, psychological
-
-**Place:** Where you sell it — distribution channels, online vs physical
-
-**Promotion:** How you tell people — advertising, sales promotion, PR, personal selling
-
-For IGCSE, you must be able to apply the 4 Ps to any business scenario.`,
-
-  demand: `Demand and Supply is fundamental to Economics:
-
-**The Law of Demand:** As price increases, quantity demanded decreases (inverse relationship).
-
-**The Law of Supply:** As price increases, quantity supplied increases (direct relationship).
-
-**Equilibrium:** Where demand equals supply — this determines the market price.
-
-**Shifts vs Movements:**
-- Movement along the curve = price change
-- Shift of the curve = non-price factor change (income, tastes, technology, etc.)
-
-Practice drawing and shifting supply and demand curves for your exam.`,
-
-  default: `Wavelength AI can help you with:
-
-**As Wavelength AI, I can:**
-- Explain complex IGCSE concepts in simple terms
-- Generate practice questions for any subject
-- Create flashcards for revision
-- Summarise your notes
-- Check your answers and explain mistakes
-- Quiz you to test your knowledge
-
-Try asking about Newton's Laws, Photosynthesis, Chemical Bonding, Pythagoras, the Marketing Mix, or Demand and Supply.`,
-};
-
-/* ============================================================
 STATE
 ============================================================ */
 
@@ -231,7 +131,7 @@ function getRelativeTime(dateString) {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
 }
 
-/* ============================================================
+/* Send the current message through the authenticated backend. */
 async function getAIResponse(prompt) {
   const response = await fetch(`${API_BASE_URL}/ai/chat`, {
     method: 'POST',
