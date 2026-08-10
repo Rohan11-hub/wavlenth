@@ -228,17 +228,23 @@ function createPlaylistCard(playlist) {
   const favorited = isFavorited(playlist.id);
 
   card.innerHTML = `
-    <button class="playlist-favorite ${favorited ? 'favorited' : ''}" aria-label="Toggle favorite">
-      ${favorited ? '♥' : '♡'}
-    </button>
-    <div class="playlist-cover" style="--cover-a:${playlist.coverA}; --cover-b:${playlist.coverB};"></div>
-    <p class="playlist-name">${playlist.name}</p>
-    <p class="playlist-desc">${playlist.desc}</p>
-    <div class="playlist-meta">
-      <span>${playlist.songs} songs</span>
-      <span>${playlist.duration}</span>
+    <div class="playlist-cover-wrapper">
+      <div class="playlist-cover" style="background: linear-gradient(135deg, ${playlist.coverA}, ${playlist.coverB}); width:100%; height:100%;"></div>
+      <div class="playlist-play-overlay">
+        <button class="playlist-play-btn-overlay" aria-label="Play">▶</button>
+      </div>
+      <button class="playlist-favorite ${favorited ? 'favorited' : ''}" aria-label="Toggle favorite">
+        ${favorited ? '♥' : '♡'}
+      </button>
     </div>
-    <button class="playlist-open-btn">Open Playlist</button>
+    <div class="playlist-info">
+      <p class="playlist-name">${playlist.name}</p>
+      <p class="playlist-desc">${playlist.desc}</p>
+      <div class="playlist-meta">
+        <span>${playlist.songs} songs</span>
+        <span>${playlist.duration}</span>
+      </div>
+    </div>
   `;
 
   card.querySelector('.playlist-favorite').addEventListener('click', e => {
@@ -246,9 +252,12 @@ function createPlaylistCard(playlist) {
     toggleFavorite(playlist.id);
   });
 
-  card.querySelector('.playlist-open-btn').addEventListener('click', () => {
+  card.querySelector('.playlist-play-btn-overlay').addEventListener('click', e => {
+    e.stopPropagation();
     openPlaylist(playlist);
   });
+
+  card.addEventListener('click', () => openPlaylist(playlist));
 
   return card;
 }

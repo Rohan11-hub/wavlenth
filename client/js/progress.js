@@ -1,532 +1,653 @@
-
 /* ============================================
    WAVELENGTH — PROGRESS PAGE LOGIC
-   (Combined Goals, Planner, Analytics)
+   Handles: tab switching, overview, planner,
+   goals, and analytics tabs.
 ============================================ */
 
+// ── API BASE (comes from auth.js which loads first) ──────────
 
-// ── PROGRESS TABS LOGIC ──────────────────────────────────────
-function initProgressTabs() {
-  const tabs = document.querySelectorAll('.progress-tab');
-  const contents = document.querySelectorAll('.progress-tab-content');
+// ── TAB SWITCHING ────────────────────────────────────────────
+function switchTab(tabName) {
+  document.querySelectorAll('.progress-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.progress-pane').forEach(p => { p.style.display = 'none'; p.classList.remove('active'); });
 
-  tabs.forEach(tab => {
-    tab.addEventListener('click', () => {
-      // Remove active from all
-      tabs.forEach(t => t.classList.remove('active'));
-      contents.forEach(c => c.classList.remove('active'));
-      contents.forEach(c => c.style.display = 'none');
+  const btn = document.querySelector(`.progress-tab[data-tab="${tabName}"]`);
+  const pane = document.getElementById(`tab-${tabName}`);
+  if (btn) btn.classList.add('active');
+  if (pane) { pane.style.display = 'block'; pane.classList.add('active'); }
+}
 
-      // Add active to clicked
-      tab.classList.add('active');
-      const target = document.getElementById('tab-' + tab.dataset.tab);
-      if (target) {
-        target.classList.add('active');
-        target.style.display = 'block';
-      }
-    });
+function initTabs() {
+  document.querySelectorAll('.progress-tab').forEach(tab => {
+    tab.addEventListener('click', () => switchTab(tab.dataset.tab));
   });
 }
 
-// ── OVERVIEW TAB LOGIC ───────────────────────────────────────
+// ── OVERVIEW ─────────────────────────────────────────────────
 async function fetchOverview() {
   const token = getAuthToken();
   if (!token) return;
 
   try {
-    const res = await fetch(API_BASE_URL + '/dashboard', {
+    const res = await fetch(`${API_BASE_URL}/dashboard`, {
       headers: { Authorization: `Bearer ${token}` }
     });
     const data = await res.json();
-    if (res.ok && data.success) {
-      renderOverview(data.dashboard);
-    }
-  } catch(e) {
-    console.error('Overview fetch failed', e);
+    if (res.ok && data.success) renderOverview(data.dashboard);
+  } catch (e) {
+    console.warn('[Progress] Overview fetch error:', e.message);
   }
 }
 
-function renderOverview(dashboard) {
-  const statsGrid = document.getElementById('overviewStatsGrid');
-  const focusArea = document.getElementById('overviewFocusArea');
-  
-  if (statsGrid) {
-    statsGrid.innerHTML = `
-      <div class="stat-card">
-        <span class="stat-icon">🎯</span>
-        <span class="stat-value">${dashboard.goals?.activeCount || 0}</span>
-        <span class="stat-label">Active Goals</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-icon">✅</span>
-        <span class="stat-value">${dashboard.planner?.todayTaskCount || 0}</span>
-        <span class="stat-label">Tasks Today</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-icon">⏱</span>
-        <span class="stat-value">${dashboard.focus?.weeklyHours || 0}h</span>
-        <span class="stat-label">Focus this week</span>
-      </div>
-      <div class="stat-card">
-        <span class="stat-icon">🔥</span>
-        <span class="stat-value">${dashboard.streak?.current || 0}</span>
-        <span class="stat-label">Study Streak</span>
-      </div>
-    `;
-  }
-  
-  if (focusArea) {
-    const nextTask = dashboard.planner?.nextTask;
-    if (nextTask) {
-      focusArea.innerHTML = `
-        <div style="background: var(--card); padding: 20px; border-radius: 14px; border-left: 3px solid var(--accent-progress);">
-          <h3 style="color: var(--text); margin-bottom: 5px;">${nextTask.title}</h3>
-          <p style="color: var(--muted); font-size: 14px;">Next up ${nextTask.subject?.name ? '(' + nextTask.subject.name + ')' : ''}</p>
-        </div>
-      `;
+function renderOverview(d) {
+  // Stats
+  const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+  set('ovStreak',      `${d.streak?.current || 0} 🔥`);
+  set('ovHours',       `${d.focus?.weeklyHours || 0}h`);
+  set('ovGoals',       d.goals?.activeCount || 0);
+  set('ovTasks',       d.planner?.todayTaskCount || 0);
+  set('ovWeekHours',   `${d.focus?.weeklyHours || 0}h`);
+  set('ovWeekPomodoros', d.analytics?.weeklyPomodoros || 0);
+  set('ovDaysActive',  d.analytics?.daysActive || 0);
+
+  // Today's tasks
+  const taskList = document.getElementById('ovTaskList');
+  if (taskList) {
+    const tasks = d.planner?.todaysTasks || [];
+    if (tasks.length === 0) {
+      taskList.innerHTML = '<li class="ov-empty">No tasks for today 🎉</li>';
     } else {
-      focusArea.innerHTML = `
-        <div style="background: var(--card); padding: 20px; border-radius: 14px;">
-          <p style="color: var(--muted);">No tasks scheduled for today. You're all caught up!</p>
-        </div>
-      `;
+      taskList.innerHTML = tasks.map(t =>
+        `<li>${t.completed ? '✅' : '⬜'} <span>${t.title}</span></li>`
+      ).join('');
+    }
+  }
+
+  // Active goals
+  const goalList = document.getElementById('ovGoalList');
+  if (goalList) {
+    const goals = d.goals?.active || [];
+    if (goals.length === 0) {
+      goalList.innerHTML = '<li class="ov-empty">No active goals yet.</li>';
+    } else {
+      goalList.innerHTML = goals.slice(0, 4).map(g =>
+        `<li>🎯 <span>${g.title}</span> <span style="margin-left:auto;color:var(--accent-progress)">${g.progress || 0}%</span></li>`
+      ).join('');
+    }
+  }
+
+  // Deadlines
+  const dlList = document.getElementById('ovDeadlineList');
+  if (dlList) {
+    const upcoming = d.planner?.upcomingTasks || [];
+    if (upcoming.length === 0) {
+      dlList.innerHTML = '<li class="ov-empty">No upcoming deadlines.</li>';
+    } else {
+      dlList.innerHTML = upcoming.slice(0, 4).map(t => {
+        const date = t.dueDate ? new Date(t.dueDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+        return `<li>📅 <span>${t.title}</span><span style="margin-left:auto;color:var(--muted)">${date}</span></li>`;
+      }).join('');
     }
   }
 }
 
+// ── PLANNER ──────────────────────────────────────────────────
+let plannerState = {
+  selectedDate: new Date(),
+  calViewDate: new Date(),
+  tasks: [],
+  filter: 'all',
+};
 
-/* --- GOALS LOGIC --- */
-/* ============================================
-   WAVELENGTH — GOALS PAGE LOGIC
-   Loads, updates, and templates goals.
-============================================ */
+function formatDateStr(date) {
+  return date.toISOString().split('T')[0];
+}
 
-redirectIfLoggedOut();
+function initPlanner() {
+  renderMiniCal();
+  fetchPlannerTasks();
 
-const GOALS_KEY = 'wavelength_goals';
+  document.getElementById('calPrev')?.addEventListener('click', () => {
+    plannerState.calViewDate.setMonth(plannerState.calViewDate.getMonth() - 1);
+    renderMiniCal();
+  });
+  document.getElementById('calNext')?.addEventListener('click', () => {
+    plannerState.calViewDate.setMonth(plannerState.calViewDate.getMonth() + 1);
+    renderMiniCal();
+  });
 
-class GoalsPage {
-  constructor() {
-    this.goals = this.loadGoals();
-    this.initElements();
-    this.initEventListeners();
-    this.render();
-  }
+  document.getElementById('addTaskBtn')?.addEventListener('click', () => openTaskModal(null));
+  document.getElementById('taskModalClose')?.addEventListener('click', closeTaskModal);
+  document.getElementById('taskModalCancel')?.addEventListener('click', closeTaskModal);
+  document.getElementById('taskForm')?.addEventListener('submit', handleTaskSubmit);
 
-  loadGoals() {
-    const raw = localStorage.getItem(GOALS_KEY);
-    if (raw) return JSON.parse(raw);
-    
-    // Seed sample goals if empty
-    const seed = [
-      { id: '1', title: 'Complete Physics Forces exercise paper', category: 'Physics', completed: false },
-      { id: '2', title: 'Score 90%+ on next Math checkup', category: 'Mathematics', completed: true },
-      { id: '3', title: 'Summarize Economics trade notes', category: 'Economics', completed: false }
-    ];
-    localStorage.setItem(GOALS_KEY, JSON.stringify(seed));
-    return seed;
-  }
-
-  saveGoals() {
-    localStorage.setItem(GOALS_KEY, JSON.stringify(this.goals));
-    this.render();
-  }
-
-  initElements() {
-    this.addGoalForm = document.getElementById('addGoalForm');
-    this.goalTitleInput = document.getElementById('goalTitleInput');
-    this.goalCategorySelect = document.getElementById('goalCategorySelect');
-    this.activeGoalsList = document.getElementById('activeGoalsList');
-    
-    this.overallRing = document.getElementById('overallGoalsRing');
-    this.overallPercentText = document.getElementById('overallGoalsPercent');
-    this.activeCountLabel = document.getElementById('activeGoalsCount');
-    this.completedCountLabel = document.getElementById('completedGoalsCount');
-  }
-
-  initEventListeners() {
-    this.addGoalForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      this.addNewGoal();
+  document.querySelectorAll('.filter-pill[data-filter]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill[data-filter]').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      plannerState.filter = pill.dataset.filter;
+      renderTasks();
     });
-  }
+  });
+}
 
-  addNewGoal() {
-    const title = this.goalTitleInput.value.trim();
-    const category = this.goalCategorySelect.value;
-    if (!title) return;
-
-    const newGoal = {
-      id: Date.now().toString(),
-      title,
-      category,
-      completed: false
-    };
-
-    this.goals.push(newGoal);
-    this.saveGoals();
-    this.goalTitleInput.value = '';
-  }
-
-  toggleGoal(goalId) {
-    this.goals = this.goals.map(g => {
-      if (g.id === goalId) {
-        g.completed = !g.completed;
-      }
-      return g;
-    });
-    this.saveGoals();
-  }
-
-  deleteGoal(goalId) {
-    this.goals = this.goals.filter(g => g.id !== goalId);
-    this.saveGoals();
-  }
-
-  render() {
-    this.renderList();
-    this.renderProgress();
-  }
-
-  renderList() {
-    this.activeGoalsList.innerHTML = '';
-    
-    if (this.goals.length === 0) {
-      this.activeGoalsList.innerHTML = '<p style="font-style: italic; color: var(--muted); font-size:13px; text-align: center; padding: 20px 0;">No active milestones. Set one above!</p>';
-      return;
+async function fetchPlannerTasks() {
+  const token = getAuthToken();
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/planner`, { headers: { Authorization: `Bearer ${token}` } });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      plannerState.tasks = data.tasks || data.data || [];
+      renderTasks();
+      renderMiniCal(); // refresh dots
     }
+  } catch (e) {
+    console.warn('[Progress] Planner fetch error:', e.message);
+  }
+}
 
-    // Sort: uncompleted first
-    const sorted = [...this.goals].sort((a, b) => a.completed - b.completed);
+function renderMiniCal() {
+  const grid = document.getElementById('calGrid');
+  const label = document.getElementById('calMonthLabel');
+  if (!grid) return;
 
-    sorted.forEach(g => {
-      const card = document.createElement('div');
-      card.className = `goal-card ${g.completed ? 'completed' : ''}`;
-      
-      card.innerHTML = `
-        <div class="goal-left">
-          <input type="checkbox" class="goal-chk" ${g.completed ? 'checked' : ''}>
-          <div class="goal-info">
-            <span class="goal-title">${g.title}</span>
-            <span class="goal-meta">${g.category}</span>
+  const viewDate = plannerState.calViewDate;
+  const today = new Date();
+  const todayStr = formatDateStr(today);
+  const selectedStr = formatDateStr(plannerState.selectedDate);
+
+  label.textContent = viewDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+
+  // Get dates with tasks for dots
+  const taskDates = new Set(plannerState.tasks.map(t => t.dueDate?.split('T')[0]).filter(Boolean));
+
+  const year = viewDate.getFullYear();
+  const month = viewDate.getMonth();
+  const firstDay = new Date(year, month, 1).getDay(); // 0=Sun
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const dayNames = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+  grid.innerHTML = dayNames.map(d => `<div class="cal-day-label">${d}</div>`).join('');
+
+  // Empty cells before first day
+  for (let i = 0; i < firstDay; i++) {
+    grid.innerHTML += '<div class="cal-day empty"></div>';
+  }
+
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    const isToday = dateStr === todayStr;
+    const isSelected = dateStr === selectedStr;
+    const hasTasks = taskDates.has(dateStr);
+    const classes = ['cal-day',
+      isToday ? 'today' : '',
+      isSelected ? 'selected' : '',
+      hasTasks ? 'has-tasks' : ''
+    ].filter(Boolean).join(' ');
+
+    grid.innerHTML += `<div class="${classes}" data-date="${dateStr}">${day}</div>`;
+  }
+
+  // Click to select day
+  grid.querySelectorAll('.cal-day:not(.empty)').forEach(cell => {
+    cell.addEventListener('click', () => {
+      plannerState.selectedDate = new Date(cell.dataset.date + 'T12:00:00');
+      updatePlannerDateLabel();
+      renderMiniCal();
+      renderTasks();
+    });
+  });
+
+  updatePlannerDateLabel();
+}
+
+function updatePlannerDateLabel() {
+  const sel = plannerState.selectedDate;
+  const today = new Date();
+  const isToday = formatDateStr(sel) === formatDateStr(today);
+  const label = isToday ? 'Today' : sel.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  const el = document.getElementById('plannerDateLabel');
+  const heading = document.getElementById('plannerDateHeading');
+  if (el) el.textContent = label;
+  if (heading) heading.textContent = isToday ? 'today' : sel.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function renderTasks() {
+  const list = document.getElementById('plannerTaskList');
+  if (!list) return;
+  const selStr = formatDateStr(plannerState.selectedDate);
+
+  let filtered = plannerState.tasks.filter(t => {
+    const tDate = (t.dueDate || '').split('T')[0];
+    return tDate === selStr;
+  });
+
+  if (plannerState.filter !== 'all') {
+    filtered = filtered.filter(t => t.type === plannerState.filter);
+  }
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<li class="task-empty">No tasks for this date.</li>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(t => {
+    const typeClass = ['exam', 'assignment', 'revision'].includes(t.type) ? t.type : '';
+    return `
+      <li class="task-item ${t.completed ? 'completed' : ''}" data-id="${t._id}">
+        <div class="task-check" data-id="${t._id}" title="Toggle complete"></div>
+        <div class="task-info">
+          <div class="task-title">${t.title}</div>
+          <div class="task-meta">${t.notes || ''}</div>
+        </div>
+        ${t.type ? `<span class="task-type-badge ${typeClass}">${t.type}</span>` : ''}
+        <div class="task-actions">
+          <button class="task-action-btn edit-task-btn" data-id="${t._id}" title="Edit">✏️</button>
+          <button class="task-action-btn delete delete-task-btn" data-id="${t._id}" title="Delete">🗑</button>
+        </div>
+      </li>`;
+  }).join('');
+
+  // Bind events
+  list.querySelectorAll('.task-check').forEach(check => {
+    check.addEventListener('click', () => toggleTaskComplete(check.dataset.id));
+  });
+  list.querySelectorAll('.edit-task-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const task = plannerState.tasks.find(t => t._id === btn.dataset.id);
+      if (task) openTaskModal(task);
+    });
+  });
+  list.querySelectorAll('.delete-task-btn').forEach(btn => {
+    btn.addEventListener('click', () => deleteTask(btn.dataset.id));
+  });
+}
+
+function openTaskModal(task) {
+  document.getElementById('taskModal')?.classList.remove('hidden');
+  document.getElementById('taskModalTitle').textContent = task ? 'Edit Task' : 'Add Task';
+  document.getElementById('taskId').value = task?._id || '';
+  document.getElementById('taskTitle').value = task?.title || '';
+  document.getElementById('taskType').value = task?.type || 'task';
+  document.getElementById('taskDueDate').value = (task?.dueDate || formatDateStr(plannerState.selectedDate)).split('T')[0];
+  document.getElementById('taskNotes').value = task?.notes || '';
+}
+
+function closeTaskModal() {
+  document.getElementById('taskModal')?.classList.add('hidden');
+}
+
+async function handleTaskSubmit(e) {
+  e.preventDefault();
+  const token = getAuthToken();
+  if (!token) return;
+
+  const id = document.getElementById('taskId').value;
+  const body = {
+    title:   document.getElementById('taskTitle').value,
+    type:    document.getElementById('taskType').value,
+    dueDate: document.getElementById('taskDueDate').value,
+    notes:   document.getElementById('taskNotes').value,
+  };
+
+  try {
+    const url = id ? `${API_BASE_URL}/planner/${id}` : `${API_BASE_URL}/planner`;
+    const method = id ? 'PATCH' : 'POST';
+    const res = await fetch(url, {
+      method,
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      if (id) {
+        plannerState.tasks = plannerState.tasks.map(t => t._id === id ? (data.task || data.data || t) : t);
+      } else {
+        plannerState.tasks.push(data.task || data.data);
+      }
+      closeTaskModal();
+      renderTasks();
+      renderMiniCal();
+    }
+  } catch (e) {
+    console.error('[Progress] Task save error:', e.message);
+  }
+}
+
+async function toggleTaskComplete(id) {
+  const token = getAuthToken();
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/planner/${id}/complete`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (res.ok) {
+      plannerState.tasks = plannerState.tasks.map(t =>
+        t._id === id ? { ...t, completed: !t.completed } : t
+      );
+      renderTasks();
+    }
+  } catch (e) {
+    console.error('[Progress] Toggle task error:', e.message);
+  }
+}
+
+async function deleteTask(id) {
+  const token = getAuthToken();
+  if (!token) return;
+  if (!confirm('Delete this task?')) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/planner/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (res.ok) {
+      plannerState.tasks = plannerState.tasks.filter(t => t._id !== id);
+      renderTasks();
+      renderMiniCal();
+    }
+  } catch (e) {
+    console.error('[Progress] Delete task error:', e.message);
+  }
+}
+
+// ── GOALS ─────────────────────────────────────────────────────
+let goalsState = { goals: [], filter: 'all' };
+
+function initGoals() {
+  fetchGoals();
+  document.getElementById('addGoalBtn')?.addEventListener('click', () => openGoalModal(null));
+  document.getElementById('goalModalClose')?.addEventListener('click', closeGoalModal);
+  document.getElementById('goalModalCancel')?.addEventListener('click', closeGoalModal);
+  document.getElementById('goalForm')?.addEventListener('submit', handleGoalSubmit);
+
+  document.querySelectorAll('.filter-pill[data-gfilter]').forEach(pill => {
+    pill.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill[data-gfilter]').forEach(p => p.classList.remove('active'));
+      pill.classList.add('active');
+      goalsState.filter = pill.dataset.gfilter;
+      renderGoals();
+    });
+  });
+}
+
+async function fetchGoals() {
+  const token = getAuthToken();
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/goals`, { headers: { Authorization: `Bearer ${token}` } });
+    const data = await res.json();
+    if (res.ok && data.success) {
+      goalsState.goals = data.goals || data.data || [];
+      renderGoals();
+    }
+  } catch (e) {
+    console.warn('[Progress] Goals fetch error:', e.message);
+  }
+}
+
+function renderGoals() {
+  const grid = document.getElementById('goalsGrid');
+  if (!grid) return;
+
+  let display = goalsState.goals;
+  if (goalsState.filter === 'active') display = display.filter(g => !g.completed);
+  if (goalsState.filter === 'completed') display = display.filter(g => g.completed);
+
+  const active = goalsState.goals.filter(g => !g.completed).length;
+  const completed = goalsState.goals.filter(g => g.completed).length;
+  const avgProgress = goalsState.goals.length
+    ? Math.round(goalsState.goals.reduce((s, g) => s + (g.progress || 0), 0) / goalsState.goals.length)
+    : 0;
+
+  const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  s('activeGoalsCount', active);
+  s('completedGoalsCount', completed);
+  s('overallGoalsPercent', `${avgProgress}%`);
+
+  if (display.length === 0) {
+    grid.innerHTML = '<p class="goals-empty">No goals here yet.</p>';
+    return;
+  }
+
+  grid.innerHTML = display.map(g => {
+    const progress = g.progress || 0;
+    const deadline = g.targetDate
+      ? new Date(g.targetDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+      : 'No deadline';
+    const priorityClass = g.priority === 'high' ? 'priority-high' : g.priority === 'low' ? 'priority-low' : 'priority-medium';
+    return `
+      <div class="goal-card ${g.completed ? 'completed' : ''}">
+        <div class="goal-card-header">
+          <div class="goal-title">${g.title}</div>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <span class="goal-priority-badge ${priorityClass}">${g.priority || 'medium'}</span>
+            <span class="goal-category">${g.category || 'general'}</span>
           </div>
         </div>
-        <span class="goal-del-btn" aria-label="Delete">DELETE</span>
-      `;
+        <div class="goal-progress-label">
+          <span>Progress</span><span>${progress}%</span>
+        </div>
+        <div class="goal-progress-bar-wrap">
+          <div class="goal-progress-bar" style="width:${progress}%"></div>
+        </div>
+        <div class="goal-deadline">📅 Deadline: <span>${deadline}</span></div>
+        <div class="goal-card-actions">
+          ${!g.completed ? `<button class="goal-action-btn complete-btn" data-id="${g._id}">✓ Mark Done</button>` : ''}
+          <button class="goal-action-btn edit-goal-btn" data-id="${g._id}">✏️ Edit</button>
+          <button class="goal-action-btn delete-btn" data-id="${g._id}">🗑</button>
+        </div>
+      </div>`;
+  }).join('');
 
-      card.querySelector('.goal-chk').addEventListener('change', () => {
-        this.toggleGoal(g.id);
-      });
-
-      card.querySelector('.goal-del-btn').addEventListener('click', () => {
-        this.deleteGoal(g.id);
-      });
-
-      this.activeGoalsList.appendChild(card);
+  grid.querySelectorAll('.complete-btn').forEach(btn => {
+    btn.addEventListener('click', () => updateGoalProgress(btn.dataset.id, 100, true));
+  });
+  grid.querySelectorAll('.edit-goal-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const goal = goalsState.goals.find(g => g._id === btn.dataset.id);
+      if (goal) openGoalModal(goal);
     });
-  }
+  });
+  grid.querySelectorAll('.delete-btn').forEach(btn => {
+    btn.addEventListener('click', () => deleteGoal(btn.dataset.id));
+  });
+}
 
-  renderProgress() {
-    const total = this.goals.length;
-    const completed = this.goals.filter(g => g.completed).length;
-    const active = total - completed;
+function openGoalModal(goal) {
+  document.getElementById('goalModal')?.classList.remove('hidden');
+  document.getElementById('goalModalTitle').textContent = goal ? 'Edit Goal' : 'New Goal';
+  document.getElementById('goalId').value = goal?._id || '';
+  document.getElementById('goalTitle').value = goal?.title || '';
+  document.getElementById('goalCategory').value = goal?.category || 'academic';
+  document.getElementById('goalTargetDate').value = (goal?.targetDate || '').split('T')[0];
+  document.getElementById('goalPriority').value = goal?.priority || 'medium';
+  document.getElementById('goalProgress').value = goal?.progress || 0;
+}
 
-    this.activeCountLabel.textContent = active;
-    this.completedCountLabel.textContent = completed;
+function closeGoalModal() {
+  document.getElementById('goalModal')?.classList.add('hidden');
+}
 
-    const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
-    this.overallPercentText.textContent = `${percent}%`;
+async function handleGoalSubmit(e) {
+  e.preventDefault();
+  const token = getAuthToken();
+  if (!token) return;
 
-    // Circumference = 2 * pi * r = 2 * 3.14159 * 70 = 439.82
-    const circumference = 439.82;
-    const offset = circumference - (percent / 100) * circumference;
-    if (this.overallRing) {
-      this.overallRing.style.strokeDashoffset = offset;
+  const id = document.getElementById('goalId').value;
+  const body = {
+    title:      document.getElementById('goalTitle').value,
+    category:   document.getElementById('goalCategory').value,
+    targetDate: document.getElementById('goalTargetDate').value,
+    priority:   document.getElementById('goalPriority').value,
+    progress:   Number(document.getElementById('goalProgress').value),
+  };
+
+  try {
+    const url = id ? `${API_BASE_URL}/goals/${id}` : `${API_BASE_URL}/goals`;
+    const method = id ? 'PATCH' : 'POST';
+    const res = await fetch(url, {
+      method,
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await res.json();
+    if (res.ok) {
+      if (id) {
+        goalsState.goals = goalsState.goals.map(g => g._id === id ? (data.goal || data.data || g) : g);
+      } else {
+        goalsState.goals.push(data.goal || data.data);
+      }
+      closeGoalModal();
+      renderGoals();
     }
+  } catch (e) {
+    console.error('[Progress] Goal save error:', e.message);
   }
 }
 
-
-
-
-/* --- PLANNER LOGIC --- */
-/* ============================================
-   WAVELENGTH — PLANNER PAGE LOGIC
-   Loads tasks/notes from localStorage by date.
-============================================ */
-
-redirectIfLoggedOut();
-
-class PlannerPage {
-  constructor() {
-    this.currentDate = new Date(2026, 6, 19); // Default to spec time (July 19, 2026)
-    this.selectedDateStr = this.formatDateKey(this.currentDate);
-    
-    this.initElements();
-    this.initEventListeners();
-    this.render();
-  }
-
-  initElements() {
-    this.monthLabel = document.getElementById('currentMonth');
-    this.calendarDaysGrid = document.getElementById('calendarDays');
-    this.notebookDateLabel = document.getElementById('notebookDateHeader');
-    this.dailyNotesInput = document.getElementById('dailyNotesInput');
-    this.notebookTaskList = document.getElementById('notebookTaskList');
-    this.addTaskForm = document.getElementById('addPlannerTaskForm');
-    this.taskInput = document.getElementById('plannerTaskInput');
-    
-    this.prevBtn = document.getElementById('prevMonthBtn');
-    this.nextBtn = document.getElementById('nextMonthBtn');
-  }
-
-  initEventListeners() {
-    this.prevBtn.addEventListener('click', () => this.changeMonth(-1));
-    this.nextBtn.addEventListener('click', () => this.changeMonth(1));
-    
-    this.addTaskForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      this.addScheduledTask();
+async function updateGoalProgress(id, progress, completed) {
+  const token = getAuthToken();
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/goals/${id}`, {
+      method: 'PATCH',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ progress, completed }),
     });
-
-    this.dailyNotesInput.addEventListener('input', () => {
-      this.saveDailyNotes();
-    });
-  }
-
-  formatDateKey(date) {
-    const y = date.getFullYear();
-    const m = (date.getMonth() + 1).toString().padStart(2, '0');
-    const d = date.getDate().toString().padStart(2, '0');
-    return `${y}-${m}-${d}`;
-  }
-
-  formatHumanDate(date) {
-    return date.toLocaleDateString('en-US', {
-      weekday: 'long',
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  }
-
-  changeMonth(direction) {
-    this.currentDate.setMonth(this.currentDate.getMonth() + direction);
-    this.render();
-  }
-
-  getPlannerData(dateStr) {
-    const data = localStorage.getItem(`planner_${dateStr}`);
-    if (data) return JSON.parse(data);
-    return { notes: '', tasks: [] };
-  }
-
-  savePlannerData(dateStr, data) {
-    localStorage.setItem(`planner_${dateStr}`, JSON.stringify(data));
-  }
-
-  addScheduledTask() {
-    const text = this.taskInput.value.trim();
-    if (!text) return;
-
-    const data = this.getPlannerData(this.selectedDateStr);
-    data.tasks.push({
-      id: Date.now().toString(),
-      text: text,
-      completed: false
-    });
-
-    this.savePlannerData(this.selectedDateStr, data);
-    this.taskInput.value = '';
-    this.renderNotebook();
-    this.renderCalendarDays(); // Refresh dot indicators
-  }
-
-  toggleTask(taskId) {
-    const data = this.getPlannerData(this.selectedDateStr);
-    data.tasks = data.tasks.map(t => {
-      if (t.id === taskId) {
-        t.completed = !t.completed;
-      }
-      return t;
-    });
-    this.savePlannerData(this.selectedDateStr, data);
-    this.renderNotebook();
-  }
-
-  deleteTask(taskId) {
-    const data = this.getPlannerData(this.selectedDateStr);
-    data.tasks = data.tasks.filter(t => t.id !== taskId);
-    this.savePlannerData(this.selectedDateStr, data);
-    this.renderNotebook();
-    this.renderCalendarDays(); // Refresh dot indicators
-  }
-
-  saveDailyNotes() {
-    const data = this.getPlannerData(this.selectedDateStr);
-    data.notes = this.dailyNotesInput.value;
-    this.savePlannerData(this.selectedDateStr, data);
-  }
-
-  render() {
-    // Render Month name
-    const monthNames = [
-      "January", "February", "March", "April", "May", "June",
-      "July", "August", "September", "October", "November", "December"
-    ];
-    this.monthLabel.textContent = `${monthNames[this.currentDate.getMonth()]} ${this.currentDate.getFullYear()}`;
-    
-    this.renderCalendarDays();
-    this.renderNotebook();
-  }
-
-  renderCalendarDays() {
-    this.calendarDaysGrid.innerHTML = '';
-    const year = this.currentDate.getFullYear();
-    const month = this.currentDate.getMonth();
-    
-    // First day of the month
-    const firstDay = new Date(year, month, 1);
-    // Day of the week (0 = Sun, 1 = Mon, ..., 6 = Sat)
-    // Convert to 0 = Mon, ..., 6 = Sun
-    let startDayOfWeek = firstDay.getDay() - 1;
-    if (startDayOfWeek === -1) startDayOfWeek = 6;
-
-    // Number of days in month
-    const numDays = new Date(year, month + 1, 0).getDate();
-
-    // Inject empty cells for offset
-    for (let i = 0; i < startDayOfWeek; i++) {
-      const cell = document.createElement('div');
-      cell.className = 'calendar-day empty';
-      this.calendarDaysGrid.appendChild(cell);
+    const data = await res.json();
+    if (res.ok) {
+      goalsState.goals = goalsState.goals.map(g => g._id === id ? (data.goal || data.data || g) : g);
+      renderGoals();
     }
+  } catch (e) {
+    console.error('[Progress] Update goal error:', e.message);
+  }
+}
 
-    // Inject day cells
-    for (let day = 1; day <= numDays; day++) {
-      const cellDate = new Date(year, month, day);
-      const cellDateStr = this.formatDateKey(cellDate);
-      
-      const cell = document.createElement('div');
-      cell.className = 'calendar-day';
-      if (cellDateStr === this.selectedDateStr) {
-        cell.classList.add('selected');
-      }
-      
-      // Is today (based on 2026-07-19)
-      if (cellDateStr === '2026-07-19') {
-        cell.classList.add('today');
-      }
-
-      cell.innerHTML = `<span class="day-number">${day}</span>`;
-      
-      // Add dot indicator if there are tasks for that day
-      const dayData = this.getPlannerData(cellDateStr);
-      if (dayData.tasks.length > 0) {
-        const dotsWrap = document.createElement('div');
-        dotsWrap.className = 'day-indicator-dots';
-        dayData.tasks.slice(0, 3).forEach(() => {
-          const dot = document.createElement('span');
-          dot.className = 'day-dot';
-          dotsWrap.appendChild(dot);
-        });
-        cell.appendChild(dotsWrap);
-      }
-
-      // Day click event
-      cell.addEventListener('click', () => {
-        this.selectedDateStr = cellDateStr;
-        // Update layout active class
-        document.querySelectorAll('.calendar-day').forEach(c => c.classList.remove('selected'));
-        cell.classList.add('selected');
-        
-        this.renderNotebook();
-      });
-
-      this.calendarDaysGrid.appendChild(cell);
+async function deleteGoal(id) {
+  const token = getAuthToken();
+  if (!token) return;
+  if (!confirm('Delete this goal?')) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/goals/${id}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    if (res.ok) {
+      goalsState.goals = goalsState.goals.filter(g => g._id !== id);
+      renderGoals();
     }
+  } catch (e) {
+    console.error('[Progress] Delete goal error:', e.message);
+  }
+}
+
+// ── ANALYTICS ────────────────────────────────────────────────
+let studyChart = null;
+let pomodoroChart = null;
+
+async function fetchAnalytics() {
+  const token = getAuthToken();
+  if (!token) return;
+  try {
+    const res = await fetch(`${API_BASE_URL}/dashboard`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    const data = await res.json();
+    if (res.ok && data.success) renderAnalytics(data.dashboard);
+  } catch (e) {
+    console.warn('[Progress] Analytics fetch error:', e.message);
+  }
+}
+
+function renderAnalytics(d) {
+  const a = d.analytics || {};
+  const f = d.focus || {};
+  const g = d.goals || {};
+
+  const s = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  s('aWeekHours',   `${f.weeklyHours || a.weeklyHours || 0}h`);
+  s('aPomodoros',   a.weeklyPomodoros || f.weeklyPomodoros || 0);
+  s('aTasksDone',   a.weeklyTasksCompleted || 0);
+  s('aDaysActive',  a.daysActive || 0);
+  s('aProductivity', a.productivityScore || 0);
+  s('analyticsTrend', a.weeklyTrend || 'Keep studying to build your trend!');
+  s('analyticsCompletion', `${a.completionRate || 0}%`);
+
+  const chartData = a.chartData || [];
+  const labels = chartData.map(d => {
+    const dt = new Date(d.date);
+    return dt.toLocaleDateString('en-US', { weekday: 'short' });
+  });
+  const studyHours = chartData.map(d => d.studyHours || 0);
+  const pomodoros  = chartData.map(d => d.pomodoros || 0);
+
+  const chartOptions = (label, color) => ({
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: { display: false },
+    },
+    scales: {
+      x: { ticks: { color: '#A3A3A3', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' } },
+      y: { ticks: { color: '#A3A3A3', font: { family: 'JetBrains Mono', size: 10 } }, grid: { color: 'rgba(255,255,255,0.04)' }, beginAtZero: true },
+    },
+  });
+
+  const studyCtx = document.getElementById('studyHoursChart');
+  const pomCtx = document.getElementById('pomodoroChart');
+
+  if (studyCtx) {
+    if (studyChart) studyChart.destroy();
+    studyChart = new Chart(studyCtx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Hours',
+          data: studyHours,
+          backgroundColor: 'rgba(204, 85, 0, 0.5)',
+          borderColor: '#cc5500',
+          borderWidth: 2,
+          borderRadius: 6,
+        }],
+      },
+      options: chartOptions('Hours', '#cc5500'),
+    });
   }
 
-  renderNotebook() {
-    const parts = this.selectedDateStr.split('-');
-    const dateObj = new Date(parseInt(parts[0]), parseInt(parts[1]) - 1, parseInt(parts[2]));
-    
-    // Set Header
-    this.notebookDateLabel.textContent = this.formatHumanDate(dateObj);
-    
-    const data = this.getPlannerData(this.selectedDateStr);
-    
-    // Set Notes
-    this.dailyNotesInput.value = data.notes;
-    
-    // Set Tasks
-    this.notebookTaskList.innerHTML = '';
-    
-    if (data.tasks.length === 0) {
-      this.notebookTaskList.innerHTML = '<p style="font-style: italic; color: #8C7E7A; font-size:12px;">No scheduled tasks for this day.</p>';
-      return;
-    }
-
-    data.tasks.forEach(t => {
-      const item = document.createElement('div');
-      item.className = `notebook-task-item ${t.completed ? 'done' : ''}`;
-      item.innerHTML = `
-        <input type="checkbox" class="notebook-task-checkbox" ${t.completed ? 'checked' : ''}>
-        <span>${t.text}</span>
-        <button class="notebook-task-delete" aria-label="Delete">&times;</button>
-      `;
-
-      item.querySelector('.notebook-task-checkbox').addEventListener('change', () => {
-        this.toggleTask(t.id);
-      });
-
-      item.querySelector('.notebook-task-delete').addEventListener('click', () => {
-        this.deleteTask(t.id);
-      });
-
-      this.notebookTaskList.appendChild(item);
+  if (pomCtx) {
+    if (pomodoroChart) pomodoroChart.destroy();
+    pomodoroChart = new Chart(pomCtx, {
+      type: 'bar',
+      data: {
+        labels,
+        datasets: [{
+          label: 'Pomodoros',
+          data: pomodoros,
+          backgroundColor: 'rgba(204, 85, 0, 0.3)',
+          borderColor: '#cc5500',
+          borderWidth: 2,
+          borderRadius: 6,
+        }],
+      },
+      options: chartOptions('Pomodoros', '#cc5500'),
     });
   }
 }
 
-
-
-
-/* --- ANALYTICS LOGIC --- */
-/* ============================================
-   WAVELENGTH — ANALYTICS PAGE LOGIC
-   Loads stats and triggers animations.
-============================================ */
-
-redirectIfLoggedOut();
-
-
-});
-
-
-// ── MAIN INIT ────────────────────────────────────────────────
+// ── MAIN INIT ─────────────────────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
   if (typeof redirectIfLoggedOut === 'function') {
     redirectIfLoggedOut();
   }
 
-  initProgressTabs();
-  
-  // Overview
+  initTabs();
   fetchOverview();
-  
-  // Goals
-  initGoalsTabs();
-  initGoalModals();
-  fetchGoals();
-  
-  // Planner
-  initPlannerTabs();
-  initPlannerModals();
-  initMiniCalendar();
-  fetchTasks();
-  
-  // Analytics
-  initAnalyticsTabs();
+  initPlanner();
+  initGoals();
   fetchAnalytics();
 });

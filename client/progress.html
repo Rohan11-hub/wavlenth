@@ -1,37 +1,29 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Progress — Wavelength</title>
+  <meta name="description" content="Track your goals, plan your schedule, and review your analytics all in one place.">
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/app-shell.css">
   <link rel="stylesheet" href="css/progress.css">
 </head>
 <body class="dashboard-body">
-
   <div class="app-shell">
 
-    <!-- ============================
-         SIDEBAR
-    ============================ -->
-        <aside class="sidebar">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
       <a href="index.html" class="sidebar-logo">Wavelength</a>
-
       <nav class="sidebar-nav">
         <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
           <span class="sidebar-dot"></span> Dashboard
         </a>
-        <a href="ai.html" class="sidebar-link" data-accent="ai">
-          <span class="sidebar-dot"></span> AI Tutor
-        </a>
-        
-        <a href="music.html" class="sidebar-link" data-accent="music">
-          <span class="sidebar-dot"></span> Music
-        </a>
         <a href="subjects.html" class="sidebar-link" data-accent="subjects">
           <span class="sidebar-dot"></span> Subjects
+        </a>
+        <a href="music.html" class="sidebar-link" data-accent="music">
+          <span class="sidebar-dot"></span> Music
         </a>
         <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
           <span class="sidebar-dot"></span> Focus
@@ -39,8 +31,10 @@
         <a href="progress.html" class="sidebar-link active" data-accent="progress">
           <span class="sidebar-dot"></span> Progress
         </a>
+        <a href="ai.html" class="sidebar-link" data-accent="ai">
+          <span class="sidebar-dot"></span> AI Tutor
+        </a>
       </nav>
-
       <div class="sidebar-bottom">
         <a href="settings.html" class="sidebar-link" data-accent="settings">
           <span class="sidebar-dot"></span> Settings
@@ -48,17 +42,12 @@
       </div>
     </aside>
 
-    <!-- ============================
-         MAIN CONTENT
-    ============================ -->
+    <!-- MAIN -->
     <div class="main">
-
-      
-
       <header class="topbar">
         <div>
-          <h1 class="music-title" style="color: var(--accent-progress)">Progress</h1>
-          <p class="music-subtitle">Track your goals, planner, and analytics in one place.</p>
+          <h1 class="progress-page-title">Progress</h1>
+          <p class="progress-page-subtitle">Goals · Planner · Analytics — all in one place.</p>
         </div>
         <button class="theme-toggle" aria-label="Toggle theme">
           <span class="theme-label">DARK</span>
@@ -67,37 +56,274 @@
 
       <main class="app-content">
 
-      <div class="progress-tabs">
-        <button class="progress-tab active" data-tab="overview">Overview</button>
-        <button class="progress-tab" data-tab="planner">Planner</button>
-        <button class="progress-tab" data-tab="goals">Goals</button>
-        <button class="progress-tab" data-tab="analytics">Analytics</button>
-      </div>
+        <!-- TAB NAV -->
+        <nav class="progress-tabs" role="tablist">
+          <button class="progress-tab active" data-tab="overview"   role="tab">Overview</button>
+          <button class="progress-tab"        data-tab="planner"    role="tab">Planner</button>
+          <button class="progress-tab"        data-tab="goals"      role="tab">Goals</button>
+          <button class="progress-tab"        data-tab="analytics"  role="tab">Analytics</button>
+        </nav>
 
-        <!-- =================== OVERVIEW TAB =================== -->
-        <div id="tab-overview" class="progress-tab-content active">
-          <section class="stats-grid" id="overviewStatsGrid">
-            <!-- Populated via JS -->
+        <!-- ==================== OVERVIEW ==================== -->
+        <div id="tab-overview" class="progress-pane active">
+
+          <section class="progress-stat-grid" id="overviewStats">
+            <div class="progress-stat-card">
+              <span class="progress-stat-icon">🔥</span>
+              <span class="progress-stat-value" id="ovStreak">—</span>
+              <span class="progress-stat-label">Study Streak</span>
+            </div>
+            <div class="progress-stat-card">
+              <span class="progress-stat-icon">⏱</span>
+              <span class="progress-stat-value" id="ovHours">—</span>
+              <span class="progress-stat-label">Focus hrs this week</span>
+            </div>
+            <div class="progress-stat-card">
+              <span class="progress-stat-icon">🎯</span>
+              <span class="progress-stat-value" id="ovGoals">—</span>
+              <span class="progress-stat-label">Active Goals</span>
+            </div>
+            <div class="progress-stat-card">
+              <span class="progress-stat-icon">✅</span>
+              <span class="progress-stat-value" id="ovTasks">—</span>
+              <span class="progress-stat-label">Tasks Today</span>
+            </div>
           </section>
-          <section class="section-block">
-            <h2 class="section-heading">Today's Focus</h2>
-            <div id="overviewFocusArea">Loading...</div>
+
+          <div class="overview-grid">
+            <section class="panel overview-panel">
+              <h2 class="section-heading">Today's Tasks</h2>
+              <ul class="ov-task-list" id="ovTaskList">
+                <li class="ov-empty">Loading...</li>
+              </ul>
+              <a href="#" class="ov-link" onclick="switchTab('planner'); return false;">View Planner →</a>
+            </section>
+
+            <section class="panel overview-panel">
+              <h2 class="section-heading">Active Goals</h2>
+              <ul class="ov-goal-list" id="ovGoalList">
+                <li class="ov-empty">Loading...</li>
+              </ul>
+              <a href="#" class="ov-link" onclick="switchTab('goals'); return false;">View Goals →</a>
+            </section>
+
+            <section class="panel overview-panel">
+              <h2 class="section-heading">Upcoming Deadlines</h2>
+              <ul class="ov-deadline-list" id="ovDeadlineList">
+                <li class="ov-empty">Loading...</li>
+              </ul>
+            </section>
+
+            <section class="panel overview-panel">
+              <h2 class="section-heading">Weekly Study</h2>
+              <div class="ov-study-stats" id="ovStudyStats">
+                <div class="ov-study-item">
+                  <span class="ov-study-value" id="ovWeekHours">—</span>
+                  <span class="ov-study-key">study hours</span>
+                </div>
+                <div class="ov-study-item">
+                  <span class="ov-study-value" id="ovWeekPomodoros">—</span>
+                  <span class="ov-study-key">pomodoros</span>
+                </div>
+                <div class="ov-study-item">
+                  <span class="ov-study-value" id="ovDaysActive">—</span>
+                  <span class="ov-study-key">active days</span>
+                </div>
+              </div>
+              <a href="#" class="ov-link" onclick="switchTab('analytics'); return false;">View Analytics →</a>
+            </section>
+          </div>
+        </div>
+
+        <!-- ==================== PLANNER ==================== -->
+        <div id="tab-planner" class="progress-pane" style="display:none">
+
+          <div class="planner-layout">
+            <!-- Mini calendar -->
+            <aside class="planner-cal-aside">
+              <div class="mini-cal" id="miniCal">
+                <div class="mini-cal-header">
+                  <button class="mini-cal-nav" id="calPrev">‹</button>
+                  <span class="mini-cal-month" id="calMonthLabel"></span>
+                  <button class="mini-cal-nav" id="calNext">›</button>
+                </div>
+                <div class="mini-cal-grid" id="calGrid"></div>
+              </div>
+              <div class="planner-selected-date-label" id="plannerDateLabel">Today</div>
+            </aside>
+
+            <!-- Tasks panel -->
+            <div class="planner-tasks-col">
+              <div class="planner-tasks-header">
+                <h2 class="section-heading">Tasks for <span id="plannerDateHeading">today</span></h2>
+                <button class="btn-primary" id="addTaskBtn">+ Add Task</button>
+              </div>
+
+              <div class="planner-filters">
+                <button class="filter-pill active" data-filter="all">All</button>
+                <button class="filter-pill" data-filter="task">Tasks</button>
+                <button class="filter-pill" data-filter="assignment">Assignments</button>
+                <button class="filter-pill" data-filter="exam">Exams</button>
+                <button class="filter-pill" data-filter="revision">Revision</button>
+              </div>
+
+              <ul class="task-list" id="plannerTaskList">
+                <li class="task-empty">No tasks for this date.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Add / Edit Task modal -->
+          <div class="modal-overlay hidden" id="taskModal">
+            <div class="modal">
+              <button class="modal-close" id="taskModalClose">✕</button>
+              <h2 class="modal-title" id="taskModalTitle">Add Task</h2>
+              <form id="taskForm">
+                <input type="hidden" id="taskId">
+                <label class="form-label">Title</label>
+                <input class="form-input" type="text" id="taskTitle" placeholder="Task title" required>
+                <label class="form-label">Type</label>
+                <select class="form-input" id="taskType">
+                  <option value="task">Task</option>
+                  <option value="assignment">Assignment</option>
+                  <option value="exam">Exam</option>
+                  <option value="revision">Revision</option>
+                  <option value="event">Event</option>
+                </select>
+                <label class="form-label">Due Date</label>
+                <input class="form-input" type="date" id="taskDueDate">
+                <label class="form-label">Notes</label>
+                <textarea class="form-input" id="taskNotes" rows="3" placeholder="Optional notes…"></textarea>
+                <div class="modal-actions">
+                  <button class="btn-primary" type="submit">Save</button>
+                  <button class="btn-outline" type="button" id="taskModalCancel">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== GOALS ==================== -->
+        <div id="tab-goals" class="progress-pane" style="display:none">
+
+          <div class="goals-header-row">
+            <h2 class="section-heading">Your Goals</h2>
+            <button class="btn-primary" id="addGoalBtn">+ New Goal</button>
+          </div>
+
+          <div class="goals-summary-row">
+            <div class="goals-summary-item">
+              <span class="goals-summary-value" id="activeGoalsCount">0</span>
+              <span class="goals-summary-label">Active</span>
+            </div>
+            <div class="goals-summary-item">
+              <span class="goals-summary-value" id="completedGoalsCount">0</span>
+              <span class="goals-summary-label">Completed</span>
+            </div>
+            <div class="goals-summary-item">
+              <span class="goals-summary-value" id="overallGoalsPercent">0%</span>
+              <span class="goals-summary-label">Avg Progress</span>
+            </div>
+          </div>
+
+          <div class="goals-filter-row">
+            <button class="filter-pill active" data-gfilter="all">All</button>
+            <button class="filter-pill" data-gfilter="active">Active</button>
+            <button class="filter-pill" data-gfilter="completed">Completed</button>
+          </div>
+
+          <div class="goals-grid" id="goalsGrid">
+            <p class="goals-empty">Loading goals…</p>
+          </div>
+
+          <!-- Add / Edit Goal Modal -->
+          <div class="modal-overlay hidden" id="goalModal">
+            <div class="modal">
+              <button class="modal-close" id="goalModalClose">✕</button>
+              <h2 class="modal-title" id="goalModalTitle">New Goal</h2>
+              <form id="goalForm">
+                <input type="hidden" id="goalId">
+                <label class="form-label">Title</label>
+                <input class="form-input" type="text" id="goalTitle" placeholder="Goal title" required>
+                <label class="form-label">Category</label>
+                <select class="form-input" id="goalCategory">
+                  <option value="academic">Academic</option>
+                  <option value="fitness">Fitness</option>
+                  <option value="personal">Personal</option>
+                  <option value="career">Career</option>
+                  <option value="other">Other</option>
+                </select>
+                <label class="form-label">Target Date</label>
+                <input class="form-input" type="date" id="goalTargetDate">
+                <label class="form-label">Priority</label>
+                <select class="form-input" id="goalPriority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+                <label class="form-label">Initial Progress (%)</label>
+                <input class="form-input" type="number" id="goalProgress" min="0" max="100" value="0">
+                <div class="modal-actions">
+                  <button class="btn-primary" type="submit">Save Goal</button>
+                  <button class="btn-outline" type="button" id="goalModalCancel">Cancel</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== ANALYTICS ==================== -->
+        <div id="tab-analytics" class="progress-pane" style="display:none">
+
+          <div class="analytics-stat-row" id="analyticsStatRow">
+            <div class="analytics-stat-card">
+              <span class="analytics-stat-icon">📚</span>
+              <span class="analytics-stat-value" id="aWeekHours">—</span>
+              <span class="analytics-stat-label">Study Hrs</span>
+              <span class="analytics-stat-sub">this week</span>
+            </div>
+            <div class="analytics-stat-card">
+              <span class="analytics-stat-icon">🍅</span>
+              <span class="analytics-stat-value" id="aPomodoros">—</span>
+              <span class="analytics-stat-label">Pomodoros</span>
+              <span class="analytics-stat-sub">this week</span>
+            </div>
+            <div class="analytics-stat-card">
+              <span class="analytics-stat-icon">✅</span>
+              <span class="analytics-stat-value" id="aTasksDone">—</span>
+              <span class="analytics-stat-label">Tasks Done</span>
+              <span class="analytics-stat-sub">this week</span>
+            </div>
+            <div class="analytics-stat-card">
+              <span class="analytics-stat-icon">📅</span>
+              <span class="analytics-stat-value" id="aDaysActive">—</span>
+              <span class="analytics-stat-label">Active Days</span>
+              <span class="analytics-stat-sub">this week</span>
+            </div>
+            <div class="analytics-stat-card">
+              <span class="analytics-stat-icon">⚡</span>
+              <span class="analytics-stat-value" id="aProductivity">—</span>
+              <span class="analytics-stat-label">Productivity</span>
+              <span class="analytics-stat-sub">score</span>
+            </div>
+          </div>
+
+          <div class="analytics-charts-row">
+            <section class="panel analytics-chart-panel">
+              <h2 class="section-heading">Daily Study Hours</h2>
+              <div class="chart-wrap"><canvas id="studyHoursChart"></canvas></div>
+            </section>
+            <section class="panel analytics-chart-panel">
+              <h2 class="section-heading">Daily Pomodoros</h2>
+              <div class="chart-wrap"><canvas id="pomodoroChart"></canvas></div>
+            </section>
+          </div>
+
+          <section class="panel analytics-trend-panel">
+            <h2 class="section-heading">Weekly Summary</h2>
+            <p class="analytics-trend-text" id="analyticsTrend">Loading…</p>
+            <p class="analytics-completion-text">Goal completion rate: <strong id="analyticsCompletion">—</strong></p>
           </section>
-        </div>
-
-        <!-- =================== PLANNER TAB =================== -->
-        <div id="tab-planner" class="progress-tab-content" style="display: none;">
-          
-        </div>
-
-        <!-- =================== GOALS TAB =================== -->
-        <div id="tab-goals" class="progress-tab-content" style="display: none;">
-          
-        </div>
-
-        <!-- =================== ANALYTICS TAB =================== -->
-        <div id="tab-analytics" class="progress-tab-content" style="display: none;">
-          
         </div>
 
       </main>
@@ -107,11 +333,7 @@
   <script src="js/global.js"></script>
   <script src="js/theme.js"></script>
   <script src="js/auth.js"></script>
-  <!-- Third-party Chart library for Analytics -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <!-- Modals and external logic from the original pages need to be appended -->
   <script src="js/progress.js"></script>
-
-
 </body>
 </html>
