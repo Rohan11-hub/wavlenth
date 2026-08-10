@@ -135,19 +135,9 @@
   color: var(--accent-dashboard);
 }
 
-.sidebar-link[data-accent="planner"]:hover,
-.sidebar-link[data-accent="planner"].active {
-  color: var(--accent-planner);
-}
-
-.sidebar-link[data-accent="goals"]:hover,
-.sidebar-link[data-accent="goals"].active {
-  color: var(--accent-goals);
-}
-
-.sidebar-link[data-accent="analytics"]:hover,
-.sidebar-link[data-accent="analytics"].active {
-  color: var(--accent-analytics);
+.sidebar-link[data-accent="progress"]:hover,
+.sidebar-link[data-accent="progress"].active {
+  color: var(--accent-progress);
 }
 
 .sidebar-link[data-accent="settings"]:hover,
@@ -160,7 +150,7 @@
 }
 
 .sidebar-logout:hover {
-  color: #--accent-music;
+  color: var(--accent-music);
 }
 
 /* ---------- Main content ---------- */

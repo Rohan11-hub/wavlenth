@@ -282,7 +282,7 @@
 }
 
 .task-delete-btn:hover {
-  color: #--accent-music;
+  color: var(--accent-music);
   background: var(--card-hover);
 }
 

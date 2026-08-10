@@ -41,9 +41,7 @@
 .action-card[data-accent="music"]:hover { border-color: var(--accent-music); }
 .action-card[data-accent="subjects"]:hover { border-color: var(--accent-subjects); }
 .action-card[data-accent="focus"]:hover { border-color: var(--accent-focus); }
-.action-card[data-accent="planner"]:hover { border-color: var(--accent-planner); }
-.action-card[data-accent="goals"]:hover { border-color: var(--accent-goals); }
-.action-card[data-accent="analytics"]:hover { border-color: var(--accent-analytics); }
+.action-card[data-accent="progress"]:hover { border-color: var(--accent-progress); }
 
 .action-icon {
   font-size: 1.75rem;
