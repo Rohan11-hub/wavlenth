@@ -89,11 +89,12 @@ function populateSettingsUI(user) {
 
   if (themeSelect) themeSelect.value = currentTheme;
   if (themeSubLabel) themeSubLabel.textContent = `${currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1)} mode`;
+  localStorage.setItem('wavelength_theme', currentTheme);
   if (typeof applyTheme === 'function') {
     applyTheme(currentTheme);
   }
 
-  const userAccent = user.accent || '#00674F';
+  const userAccent = user.accent || '#E11D74';
   applyAccentColor(userAccent, false);
 
   // Notifications — read from nested settings.notifications
@@ -195,6 +196,13 @@ function getSwitch(id) {
 // ── ACCENT COLOR PICKER ──────────────────────────────────────
 function applyAccentColor(hex, triggerAutoSave = true) {
   document.documentElement.style.setProperty('--accent-primary', hex);
+  localStorage.setItem('wavelength_accent', hex);
+  try {
+    const profile = JSON.parse(localStorage.getItem('wavelength_profile') || localStorage.getItem('wavelength_user') || '{}');
+    profile.accent = hex;
+    localStorage.setItem('wavelength_profile', JSON.stringify(profile));
+    localStorage.setItem('wavelength_user', JSON.stringify(profile));
+  } catch { }
 
   document.querySelectorAll('.accent-chip').forEach(chip => {
     if (chip.getAttribute('data-color').toLowerCase() === hex.toLowerCase()) {
@@ -228,7 +236,7 @@ async function saveSettingsToBackend() {
 
   const themeSelect = document.getElementById('themeSelect');
   const activeChip = document.querySelector('.accent-chip.active');
-  const accent = activeChip ? activeChip.getAttribute('data-color') : '#00674F';
+  const accent = activeChip ? activeChip.getAttribute('data-color') : '#E11D74';
 
   const payload = {
     theme: themeSelect ? themeSelect.value : 'dark',
@@ -282,6 +290,7 @@ function bindAutoSaveTriggers() {
       const subLabel = document.getElementById('themeSubLabel');
       if (subLabel) subLabel.textContent = `${val.charAt(0).toUpperCase() + val.slice(1)} mode`;
       if (typeof applyTheme === 'function') applyTheme(val);
+      localStorage.setItem('wavelength_theme', val);
       saveSettingsToBackend();
     });
   }

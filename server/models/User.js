@@ -53,7 +53,7 @@ const userSchema = new mongoose.Schema(
     },
     accent: {
       type: String,
-      default: '#00674F',
+      default: '#E11D74',
     },
 
     // ── Settings ────────────────────────────────────────────

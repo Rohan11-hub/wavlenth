@@ -5,6 +5,35 @@
 ============================================ */
 
 const THEME_KEY = 'wavelength_theme';
+const ACCENT_KEY = 'wavelength_accent';
+const DEFAULT_ACCENT = '#E11D74';
+const PRIMARY_ACCENT_PAGES = new Set(['settings.html', 'dashboard.html', 'subject.html', 'topic.html']);
+
+function shouldApplyPrimaryAccent() {
+  const page = window.location.pathname.split('/').pop() || 'index.html';
+  return PRIMARY_ACCENT_PAGES.has(page);
+}
+
+function getStoredAccent() {
+  const saved = localStorage.getItem(ACCENT_KEY);
+  if (/^#[0-9a-f]{6}$/i.test(saved || '')) return saved;
+
+  try {
+    const profile = JSON.parse(localStorage.getItem('wavelength_profile') || localStorage.getItem('wavelength_user') || '{}');
+    return /^#[0-9a-f]{6}$/i.test(profile.accent || '') ? profile.accent : DEFAULT_ACCENT;
+  } catch {
+    return DEFAULT_ACCENT;
+  }
+}
+
+function applyAccentTheme(accent = DEFAULT_ACCENT) {
+  if (!shouldApplyPrimaryAccent()) {
+    document.documentElement.style.removeProperty('--accent-primary');
+    return;
+  }
+  const value = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;
+  document.documentElement.style.setProperty('--accent-primary', value);
+}
 
 // ============================
 // APPLY THEME
@@ -58,9 +87,11 @@ function initTheme() {
   // loads in <head> order after body starts, so we apply on parse here
   // and re-confirm on DOMContentLoaded for the icon + button binding).
   applyTheme(getInitialTheme());
+  applyAccentTheme(getStoredAccent());
 
   document.addEventListener('DOMContentLoaded', () => {
     applyTheme(getInitialTheme()); // ensure icon syncs once DOM is ready
+    applyAccentTheme(getStoredAccent());
     const toggleBtn = document.querySelector('.theme-toggle');
     if (toggleBtn) {
       toggleBtn.addEventListener('click', toggleTheme);
