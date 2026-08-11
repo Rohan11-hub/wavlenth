@@ -35,7 +35,7 @@ function renderRows(rows) {
     <div class="leaderboard-row ${row.rank <= 3 ? 'is-top-three' : ''}">
       <span class="leaderboard-rank">${row.rank <= 3 ? ['🥇', '🥈', '🥉'][row.rank - 1] : row.rank}</span>
       <span class="leaderboard-user"><strong>${leaderboardEscape(row.displayName || row.username)}</strong><small>@${leaderboardEscape(row.username)}</small></span>
-      <strong>${formatXP(row.xp)} XP</strong><span>Level ${row.level}</span><span>🔥 ${row.streak}</span>
+      <strong class="leaderboard-xp">${formatXP(row.xp)} XP</strong><span class="leaderboard-level">Level ${row.level}</span><span>🔥 ${row.streak}</span>
     </div>
   `).join('');
 }
@@ -47,7 +47,10 @@ function renderCurrentUser(currentUser, visibleRows) {
     return;
   }
   card.classList.remove('hidden');
-  card.innerHTML = `<span class="current-user-label">YOUR RANK</span><strong>#${currentUser.rank}</strong><span>${leaderboardEscape(currentUser.displayName || currentUser.username)}</span><small>${formatXP(currentUser.xp)} XP · Level ${currentUser.level} · ${currentUser.streak} day streak</small><em>${currentUser.nextLevelXP} XP until Level ${currentUser.level + 1}</em>`;
+  const progress = currentUser.xpToNextLevel > 0
+    ? Math.min(100, Math.max(0, ((currentUser.totalXP - (currentUser.nextLevelXP - currentUser.xpToNextLevel)) / currentUser.xpToNextLevel) * 100))
+    : 100;
+  card.innerHTML = `<span class="current-user-label">YOUR RANK</span><strong>#${currentUser.rank}</strong><span>${leaderboardEscape(currentUser.displayName || currentUser.username)}</span><small>${formatXP(currentUser.totalXP)} XP · Level ${currentUser.level} · ${currentUser.streak} day streak</small><em>${currentUser.xpToNextLevel} XP until Level ${currentUser.level + 1}</em><div class="xp-progress"><span style="width: ${progress}%"></span></div>`;
 }
 
 async function loadLeaderboard(period = leaderboardState.period) {

@@ -161,6 +161,7 @@ userSchema.methods.updateStreak = function () {
     // diffDays === 0 → same day, no change
   }
   this.lastStudyDate = new Date();
+  return this.streak;
 };
 
 module.exports = mongoose.model('User', userSchema);

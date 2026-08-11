@@ -6,11 +6,23 @@ const xpTransactionSchema = new mongoose.Schema(
     amount: { type: Number, required: true, min: 0 },
     eventType: {
       type: String,
-      enum: ['FOCUS_SESSION_COMPLETED', 'PLANNER_TASK_COMPLETED', 'GOAL_COMPLETED'],
+      enum: [
+        'SUBTOPIC_COMPLETED',
+        'EXERCISE_COMPLETED',
+        'PERFECT_EXERCISE',
+        'FLASHCARD_SET_COMPLETED',
+        'VIDEO_COMPLETED',
+        'FOCUS_SESSION_COMPLETED',
+        'GOAL_COMPLETED',
+        'DAILY_STUDY_STREAK',
+        'SEVEN_DAY_STREAK',
+        'THIRTY_DAY_STREAK',
+        'PLANNER_TASK_COMPLETED',
+      ],
       required: true,
     },
-    referenceId: { type: mongoose.Schema.Types.ObjectId, required: true },
-    metadata: { type: mongoose.Schema.Types.Mixed, default: undefined },
+    referenceId: { type: mongoose.Schema.Types.Mixed, required: true },
+    metadata: { type: mongoose.Schema.Types.Mixed, default: {} },
   },
   { timestamps: true }
 );

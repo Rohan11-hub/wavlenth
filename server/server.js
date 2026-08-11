@@ -28,6 +28,7 @@ const focusRoutes = require('./routes/focus');
 const aiRoutes = require('./routes/ai');
 const dashboardRoutes = require('./routes/dashboard');
 const leaderboardRoutes = require('./routes/leaderboard');
+const xpRoutes = require('./routes/xp');
 
 // ── Connect to database ──────────────────────────────────────
 connectDB();
@@ -113,6 +114,7 @@ app.use('/api/focus', focusRoutes);
 app.use('/api/ai', aiRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
+app.use('/api/xp', xpRoutes);
 
 // ── Serve frontend assets when deployed from the repo root ──
 const clientBuildPath = path.join(__dirname, '..', 'client');

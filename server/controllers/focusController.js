@@ -2,7 +2,7 @@
 
 const FocusSession = require('../models/FocusSession');
 const User = require('../models/User');
-const { awardXP } = require('../services/xpService');
+const { awardXP, awardStreakXP } = require('../services/xpService');
 
 // ── GET /api/focus/sessions ──────────────────────────────────
 exports.getSessions = async (req, res, next) => {
@@ -52,6 +52,9 @@ exports.endSession = async (req, res, next) => {
       Math.max(0, Number(pomodorosCompleted) || 0),
       Math.max(1, durationPomodoros)
     );
+    if (session.pomodorosCompleted < 1) {
+      return res.status(400).json({ success: false, message: 'Complete at least one 25-minute focus cycle to earn XP.' });
+    }
     session.breaks = breaks || 0;
     session.notes = notes || '';
     session.completed = true;
@@ -59,11 +62,13 @@ exports.endSession = async (req, res, next) => {
 
     // Update user streak
     const user = await User.findById(req.user._id);
-    user.updateStreak();
+    const currentStreak = user.updateStreak();
     await user.save();
     const reward = await awardXP(req.user._id, 'FOCUS_SESSION_COMPLETED', session._id, {
       pomodorosCompleted: session.pomodorosCompleted,
+      label: 'Completed Focus Session',
     });
+    await awardStreakXP(req.user._id, currentStreak, endedAt);
 
     res.status(200).json({ success: true, session, reward: { amount: reward.amount } });
   } catch (err) {
