@@ -1,6 +1,7 @@
 // controllers/goalController.js
 
 const Goal = require('../models/Goal');
+const { awardXP } = require('../services/xpService');
 
 // ── GET /api/goals ───────────────────────────────────────────
 exports.getGoals = async (req, res, next) => {
@@ -43,15 +44,24 @@ exports.getGoal = async (req, res, next) => {
 // ── PATCH /api/goals/:id ─────────────────────────────────────
 exports.updateGoal = async (req, res, next) => {
   try {
-    const goal = await Goal.findOneAndUpdate(
-      { _id: req.params.id, user: req.user._id },
-      req.body,
-      { new: true, runValidators: true }
-    );
+    const existingGoal = await Goal.findOne({ _id: req.params.id, user: req.user._id });
+    if (!existingGoal) {
+      return res.status(404).json({ success: false, message: 'Goal not found.' });
+    }
+    const wasCompleted = existingGoal.completed;
+    const allowedUpdates = ['title', 'description', 'category', 'targetDate', 'milestones', 'progress', 'completed', 'priority'];
+    allowedUpdates.forEach((field) => {
+      if (req.body[field] !== undefined) existingGoal[field] = req.body[field];
+    });
+    if (existingGoal.completed && !existingGoal.completedAt) existingGoal.completedAt = new Date();
+    const goal = await existingGoal.save();
     if (!goal) {
       return res.status(404).json({ success: false, message: 'Goal not found.' });
     }
-    res.status(200).json({ success: true, goal });
+    const reward = !wasCompleted && goal.completed
+      ? await awardXP(req.user._id, 'GOAL_COMPLETED', goal._id)
+      : { amount: 0 };
+    res.status(200).json({ success: true, goal, reward: { amount: reward.amount } });
   } catch (err) {
     next(err);
   }
@@ -105,9 +115,13 @@ exports.updateMilestone = async (req, res, next) => {
     }
     if (req.body.title) milestone.title = req.body.title;
 
+    const wasCompleted = goal.completed;
     goal.recalculateProgress();
     await goal.save();
-    res.status(200).json({ success: true, goal });
+    const reward = !wasCompleted && goal.completed
+      ? await awardXP(req.user._id, 'GOAL_COMPLETED', goal._id)
+      : { amount: 0 };
+    res.status(200).json({ success: true, goal, reward: { amount: reward.amount } });
   } catch (err) {
     next(err);
   }

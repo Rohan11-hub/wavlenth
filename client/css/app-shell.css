@@ -115,6 +115,11 @@
   color: var(--accent-ai);
 }
 
+.sidebar-link[data-accent="leaderboard"]:hover,
+.sidebar-link[data-accent="leaderboard"].active {
+  color: #d8b44c;
+}
+
 .sidebar-link[data-accent="music"]:hover,
 .sidebar-link[data-accent="music"].active {
   color: var(--accent-music);

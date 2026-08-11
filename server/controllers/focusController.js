@@ -2,6 +2,7 @@
 
 const FocusSession = require('../models/FocusSession');
 const User = require('../models/User');
+const { awardXP } = require('../services/xpService');
 
 // ── GET /api/focus/sessions ──────────────────────────────────
 exports.getSessions = async (req, res, next) => {
@@ -40,10 +41,17 @@ exports.endSession = async (req, res, next) => {
     if (!session) {
       return res.status(404).json({ success: false, message: 'Session not found.' });
     }
+    if (session.completed) {
+      return res.status(400).json({ success: false, message: 'Session has already been completed.' });
+    }
 
     session.endedAt = endedAt;
     session.durationMinutes = Math.round((endedAt - session.startedAt) / 60000);
-    session.pomodorosCompleted = pomodorosCompleted || 0;
+    const durationPomodoros = Math.floor(session.durationMinutes / 25);
+    session.pomodorosCompleted = Math.min(
+      Math.max(0, Number(pomodorosCompleted) || 0),
+      Math.max(1, durationPomodoros)
+    );
     session.breaks = breaks || 0;
     session.notes = notes || '';
     session.completed = true;
@@ -52,10 +60,12 @@ exports.endSession = async (req, res, next) => {
     // Update user streak
     const user = await User.findById(req.user._id);
     user.updateStreak();
-    user.xp += session.pomodorosCompleted * 10;
     await user.save();
+    const reward = await awardXP(req.user._id, 'FOCUS_SESSION_COMPLETED', session._id, {
+      pomodorosCompleted: session.pomodorosCompleted,
+    });
 
-    res.status(200).json({ success: true, session });
+    res.status(200).json({ success: true, session, reward: { amount: reward.amount } });
   } catch (err) {
     next(err);
   }
