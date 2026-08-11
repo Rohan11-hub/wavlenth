@@ -33,6 +33,8 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
   }
   const value = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;
   document.documentElement.style.setProperty('--accent-primary', value);
+  document.documentElement.style.setProperty('--accent-dashboard', value);
+  document.documentElement.style.setProperty('--accent-settings', value);
 }
 
 // ============================

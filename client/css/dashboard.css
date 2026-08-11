@@ -154,7 +154,7 @@
 }
 
 .continue-card[data-accent="ai"] .continue-bar-fill { background: var(--accent-ai); }
-.continue-card[data-accent="dashboard"] .continue-bar-fill { background: var(--accent-dashboard); }
+.continue-card[data-accent="dashboard"] .continue-bar-fill { background: var(--accent-primary); }
 .continue-card[data-accent="subjects"] .continue-bar-fill { background: var(--accent-subjects); }
 
 .continue-btn {
