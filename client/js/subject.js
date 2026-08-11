@@ -47,7 +47,9 @@ class SubjectPage {
         document.getElementById('subjectContent').style.display = 'block';
 
         const data = this.subjectData;
-        const color = data.color || '#84A98C';
+        const themeAccent = getComputedStyle(document.documentElement)
+            .getPropertyValue('--accent-primary').trim();
+        const color = themeAccent || data.color || '#84A98C';
 
         // Update page title
         document.title = `${data.name} — Wavelength`;

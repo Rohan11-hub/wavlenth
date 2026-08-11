@@ -59,7 +59,9 @@ class TopicPage {
 
         const subject = this.subjectData;
         const topic = this.topicData;
-        const color = subject.color || '#84A98C';
+        const themeAccent = getComputedStyle(document.documentElement)
+            .getPropertyValue('--accent-primary').trim();
+        const color = themeAccent || subject.color || '#84A98C';
 
         // Update page title
         document.title = `${topic.name} — ${subject.name} — Wavelength`;
@@ -108,7 +110,7 @@ class TopicPage {
 
     themeColors(color) {
         // Update CSS variable for this page
-        document.documentElement.style.setProperty('--subjects', color);
+        document.documentElement.style.setProperty('--accent-primary', color);
 
         // Theme tab buttons
         const tabBtns = document.querySelectorAll('.tab-btn');
