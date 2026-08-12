@@ -7,6 +7,8 @@
 // ── API BASE (comes from auth.js which loads first) ──────────
 
 // ── TAB SWITCHING ────────────────────────────────────────────
+let plannerInitialized = false;
+
 function switchTab(tabName) {
   document.querySelectorAll('.progress-tab').forEach(t => t.classList.remove('active'));
   document.querySelectorAll('.progress-pane').forEach(p => { p.style.display = 'none'; p.classList.remove('active'); });
@@ -15,6 +17,17 @@ function switchTab(tabName) {
   const pane = document.getElementById(`tab-${tabName}`);
   if (btn) btn.classList.add('active');
   if (pane) { pane.style.display = 'block'; pane.classList.add('active'); }
+
+  // When planner is opened from overview (or any tab), make sure it's initialized
+  if (tabName === 'planner') {
+    if (!plannerInitialized) {
+      initPlanner();
+      plannerInitialized = true;
+    } else {
+      renderMiniCal();
+      renderTasks();
+    }
+  }
 }
 
 function initTabs() {
@@ -648,6 +661,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTabs();
   fetchOverview();
   initPlanner();
+  plannerInitialized = true; // Mark done so switchTab doesn't double-init
   initGoals();
   fetchAnalytics();
 });

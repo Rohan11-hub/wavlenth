@@ -1,0 +1,37 @@
+﻿{
+  "id": "rock-focus",
+  "name": "Rock Energy",
+  "desc": "Driving rock riffs to keep your energy high while grinding.",
+  "genre": "Rock",
+  "category": "High Energy",
+  "moods": ["coding","problemSolving"],
+  "coverA": "#ff3333",
+  "coverB": "#000000",
+  "tracks": [
+    { "id": "SPOTIFY_TRACK_ID_01", "title": "Track 01", "artist": "Artist 01" },
+    { "id": "SPOTIFY_TRACK_ID_02", "title": "Track 02", "artist": "Artist 02" },
+    { "id": "SPOTIFY_TRACK_ID_03", "title": "Track 03", "artist": "Artist 03" },
+    { "id": "SPOTIFY_TRACK_ID_04", "title": "Track 04", "artist": "Artist 04" },
+    { "id": "SPOTIFY_TRACK_ID_05", "title": "Track 05", "artist": "Artist 05" },
+    { "id": "SPOTIFY_TRACK_ID_06", "title": "Track 06", "artist": "Artist 06" },
+    { "id": "SPOTIFY_TRACK_ID_07", "title": "Track 07", "artist": "Artist 07" },
+    { "id": "SPOTIFY_TRACK_ID_08", "title": "Track 08", "artist": "Artist 08" },
+    { "id": "SPOTIFY_TRACK_ID_09", "title": "Track 09", "artist": "Artist 09" },
+    { "id": "SPOTIFY_TRACK_ID_10", "title": "Track 10", "artist": "Artist 10" },
+    { "id": "SPOTIFY_TRACK_ID_11", "title": "Track 11", "artist": "Artist 11" },
+    { "id": "SPOTIFY_TRACK_ID_12", "title": "Track 12", "artist": "Artist 12" },
+    { "id": "SPOTIFY_TRACK_ID_13", "title": "Track 13", "artist": "Artist 13" },
+    { "id": "SPOTIFY_TRACK_ID_14", "title": "Track 14", "artist": "Artist 14" },
+    { "id": "SPOTIFY_TRACK_ID_15", "title": "Track 15", "artist": "Artist 15" },
+    { "id": "SPOTIFY_TRACK_ID_16", "title": "Track 16", "artist": "Artist 16" },
+    { "id": "SPOTIFY_TRACK_ID_17", "title": "Track 17", "artist": "Artist 17" },
+    { "id": "SPOTIFY_TRACK_ID_18", "title": "Track 18", "artist": "Artist 18" },
+    { "id": "SPOTIFY_TRACK_ID_19", "title": "Track 19", "artist": "Artist 19" },
+    { "id": "SPOTIFY_TRACK_ID_20", "title": "Track 20", "artist": "Artist 20" }
+  ],
+  "tiers": {
+    "25": [0, 1, 2, 3, 4, 5],
+    "45": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "60": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]
+  }
+}

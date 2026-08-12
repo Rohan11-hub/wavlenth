@@ -1,0 +1,275 @@
+/* ============================================
+   WAVELENGTH — PLAYLIST PAGE STYLES
+   New file — does NOT modify music.css
+   Accent: --accent-music (#ff3333)
+============================================ */
+
+/* ── Back link ───────────────────────────────────────────────── */
+.playlist-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--accent-music);
+  opacity: 0.8;
+  margin-bottom: 6px;
+  transition: opacity var(--transition);
+}
+.playlist-back-link:hover { opacity: 1; }
+
+/* ── Page title ──────────────────────────────────────────────── */
+.playlist-page-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.playlist-page-desc {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── Outer container ─────────────────────────────────────────── */
+.playlist-page-container {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+/* ── Duration tier grid ──────────────────────────────────────── */
+.playlist-tier-section .section-heading {
+  color: var(--accent-music);
+  margin-bottom: 8px;
+}
+
+.playlist-tier-grid {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.tier-btn {
+  flex: 1;
+  min-width: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 20px 16px;
+  background: var(--card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.tier-btn:hover {
+  border-color: var(--accent-music);
+  transform: translateY(-2px);
+}
+
+.tier-btn.active {
+  border-color: var(--accent-music);
+  background: rgba(255, 51, 51, 0.08);
+}
+
+.tier-icon {
+  font-size: 1.6rem;
+}
+
+.tier-label {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.tier-sub {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ── Now playing section ─────────────────────────────────────── */
+.playlist-now-playing .section-heading {
+  color: var(--accent-music);
+  margin-bottom: 12px;
+}
+
+.playlist-embed-wrap {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.playlist-embed-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.playlist-now-track-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 600;
+  color: var(--text);
+}
+
+.playlist-now-track-artist {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.playlist-spotify-embed {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.playlist-embed-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 32px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: var(--radius);
+  border: 2px dashed var(--border);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+}
+
+.embed-placeholder-icon {
+  font-size: 2rem;
+  opacity: 0.3;
+}
+
+/* ── Track list ──────────────────────────────────────────────── */
+.playlist-tracks-section .section-heading {
+  color: var(--accent-music);
+}
+
+.playlist-tracks-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.playlist-track-count {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+}
+
+.playlist-track-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.playlist-track-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+}
+
+.playlist-track-item:hover {
+  border-color: var(--accent-music);
+  background: var(--card-hover);
+  transform: translateX(4px);
+}
+
+.playlist-track-item.active {
+  border-color: var(--accent-music);
+  background: rgba(255, 51, 51, 0.08);
+}
+
+.track-num {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  min-width: 24px;
+  text-align: right;
+}
+
+.track-play-icon {
+  font-size: 0.85rem;
+  color: var(--accent-music);
+  min-width: 16px;
+  display: none;
+}
+
+.playlist-track-item.active .track-play-icon { display: block; }
+.playlist-track-item.active .track-num { display: none; }
+
+.track-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.track-title {
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-artist {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.track-has-preview {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  color: var(--accent-music);
+  opacity: 0.7;
+  letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+
+.playlist-track-loading {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  padding: 24px 0;
+  text-align: center;
+}
+
+.playlist-track-placeholder {
+  font-family: var(--font-mono);
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  padding: 16px;
+  background: rgba(255, 51, 51, 0.06);
+  border: 1px dashed rgba(255, 51, 51, 0.2);
+  border-radius: var(--radius-sm);
+  text-align: center;
+}
