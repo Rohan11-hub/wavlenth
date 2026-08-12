@@ -293,52 +293,46 @@ async function onSessionComplete() {
     incrementLocalSessionStats();    // instant UI update
     await apiEndSession();           // persist to backend + refreshes stats
     playNotificationSound('focus');
-    showToast('🍅 Focus session complete! Take a break.');
+    (typeof wlShowToast === 'function' ? wlShowToast : showToast)('🍅 Focus session complete! Take a break.');
   } else {
     breaksThisSession++;
     playNotificationSound('break');
-    showToast('☕ Break over! Back to focus.');
+    (typeof wlShowToast === 'function' ? wlShowToast : showToast)('☕ Break over! Back to focus.');
   }
 
   resetTimer();
 }
 
 /* ============================================================
-   NOTIFICATION SOUND (soft beep via Web Audio)
+   NOTIFICATION SOUND — delegates to global wlPlayAlarm if available
+   Falls back to local Web Audio implementation.
    ============================================================ */
 function playNotificationSound(type) {
+  // Use the global function from global.js if available
+  if (typeof wlPlayAlarm === 'function') {
+    wlPlayAlarm(type);
+    return;
+  }
+  // Local fallback
   try {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const t = ctx.currentTime;
-    
-    // Apple "Radial" inspired alarm pattern
     const pattern = [
-      { f: 880, d: 0 },       // A5
-      { f: 987.77, d: 0.1 },  // B5
-      { f: 1108.73, d: 0.2 }, // C#6
-      { f: 1318.51, d: 0.3 }  // E6
+      { f: 880, d: 0 }, { f: 987.77, d: 0.1 }, { f: 1108.73, d: 0.2 }, { f: 1318.51, d: 0.3 }
     ];
-    
-    // Play the pattern 4 times
     for (let i = 0; i < 4; i++) {
       const offset = i * 1.2;
-      
       pattern.forEach(note => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
-        
         osc.connect(gain);
         gain.connect(ctx.destination);
-        
-        osc.type = 'sine'; // Clean bell-like tone
+        osc.type = 'sine';
         osc.frequency.value = note.f;
-        
         const startTime = t + offset + note.d;
-        
         gain.gain.setValueAtTime(0, startTime);
         gain.gain.linearRampToValueAtTime(0.3, startTime + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.01, startTime + 0.4);
-        
         osc.start(startTime);
         osc.stop(startTime + 0.5);
       });
