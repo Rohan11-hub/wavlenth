@@ -1,6 +1,15 @@
 const XPTransaction = require('../models/XPTransaction');
 const User = require('../models/User');
-const { calculateLevel, getXPForNextLevel, xpForNextLevel } = require('../services/xpService');
+const {
+  calculateLevel,
+  getXPForNextLevel,
+  xpForNextLevel,
+  awardAcademicXP,
+  getXPBySubject,
+  getXPBySubjectUnits,
+  getXPByExercise,
+  getXPForContent,
+} = require('../services/xpService');
 
 exports.getSummary = async (req, res, next) => {
   try {

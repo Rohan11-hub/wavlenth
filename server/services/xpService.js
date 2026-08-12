@@ -1,5 +1,6 @@
 const XPTransaction = require('../models/XPTransaction');
 const User = require('../models/User');
+const { getContentById, buildAcademicContext } = require('./contentService');
 
 const XP_REWARDS = Object.freeze({
   SUBTOPIC_COMPLETED: 50,
@@ -72,6 +73,7 @@ async function awardXP(userId, eventType, referenceId, metadata = {}) {
       metadata: {
         label: getTransactionLabel(eventType, metadata),
         ...(metadata.pomodorosCompleted !== undefined && { pomodorosCompleted: metadata.pomodorosCompleted }),
+        ...(metadata.contentContext && { contentContext: metadata.contentContext }),
       },
     });
     user.xp = Math.max(0, user.xp || 0) + amount;
@@ -83,6 +85,118 @@ async function awardXP(userId, eventType, referenceId, metadata = {}) {
     throw error;
   }
 }
+
+async function awardAcademicXP(userId, contentId, eventType, metadata = {}) {
+  const content = getContentById(contentId);
+  if (!content) return { awarded: false, amount: 0, reason: 'content_not_found' };
+  if (!['SUBTOPIC_COMPLETED', 'EXERCISE_COMPLETED', 'PERFECT_EXERCISE', 'FLASHCARD_SET_COMPLETED', 'VIDEO_COMPLETED'].includes(eventType)) {
+    return { awarded: false, amount: 0, reason: 'invalid_event_type' };
+  }
+  if (eventType === 'PERFECT_EXERCISE' && Number(metadata.score) !== 100) {
+    return { awarded: false, amount: 0, reason: 'perfect_score_required' };
+  }
+  if (eventType === 'EXERCISE_COMPLETED' && metadata.completed !== true) {
+    return { awarded: false, amount: 0, reason: 'exercise_not_verified' };
+  }
+  if (eventType === 'SUBTOPIC_COMPLETED' && metadata.completed !== true) {
+    return { awarded: false, amount: 0, reason: 'subtopic_not_verified' };
+  }
+
+  return awardXP(userId, eventType, contentId, {
+    label: getTransactionLabel(eventType, metadata),
+    contentContext: buildAcademicContext(content),
+    score: metadata.score,
+  });
+}
+
+const getXPBySubject = async (userId) => {
+  const results = await XPTransaction.aggregate([
+    { $match: { user: userId, 'metadata.contentContext.subject.code': { $exists: true } } },
+    {
+      $group: {
+        _id: '$metadata.contentContext.subject.code',
+        subjectName: { $first: '$metadata.contentContext.subject.name' },
+        xp: { $sum: '$amount' },
+      },
+    },
+    { $sort: { xp: -1, subjectName: 1 } },
+  ]);
+  return results.map((item) => ({ subjectCode: item._id, subjectName: item.subjectName, xp: item.xp }));
+};
+
+const getXPBySubjectUnits = async (userId, subjectCode) => {
+  const results = await XPTransaction.aggregate([
+    { $match: { user: userId, 'metadata.contentContext.subject.code': subjectCode } },
+    {
+      $group: {
+        _id: '$metadata.contentContext.unit.code',
+        unitName: { $first: '$metadata.contentContext.unit.name' },
+        xp: { $sum: '$amount' },
+      },
+    },
+    { $sort: { _id: 1 } },
+  ]);
+  return results.map((item) => ({ unitCode: item._id, unitName: item.unitName, xp: item.xp }));
+};
+
+const getXPByExercise = async (userId, subjectCode, unitCode) => {
+  const results = await XPTransaction.aggregate([
+    {
+      $match: {
+        user: userId,
+        'metadata.contentContext.subject.code': subjectCode,
+        'metadata.contentContext.unit.code': unitCode,
+      },
+    },
+    {
+      $group: {
+        _id: '$metadata.contentContext.exercise.code',
+        exerciseName: { $first: '$metadata.contentContext.exercise.name' },
+        xp: { $sum: '$amount' },
+      },
+    },
+    { $sort: { _id: 1 } },
+  ]);
+  return results.map((item) => ({ exerciseCode: item._id, exerciseName: item.exerciseName, xp: item.xp }));
+};
+
+const getXPForContent = async (userId, contentId) => {
+  const content = getContentById(contentId);
+  if (!content) return null;
+  const transactions = await XPTransaction.find({ user: userId, referenceId: contentId }).lean();
+  const xp = transactions.reduce((sum, record) => sum + (record.amount || 0), 0);
+  const activities = transactions.map((record) => ({
+    eventType: record.eventType,
+    amount: record.amount,
+    createdAt: record.createdAt,
+    label: record.metadata?.label || record.eventType,
+  }));
+  return {
+    contentContext: buildAcademicContext(content),
+    totalXP: xp,
+    activities,
+    completedEvents: transactions.reduce((acc, record) => {
+      acc[record.eventType] = true;
+      return acc;
+    }, {}),
+  };
+};
+
+module.exports = {
+  awardXP,
+  awardStreakXP,
+  awardAcademicXP,
+  calculateLevel,
+  getXPForLevel,
+  getXPForNextLevel,
+  xpForNextLevel,
+  getXPBySubject,
+  getXPBySubjectUnits,
+  getXPByExercise,
+  getXPForContent,
+  XP_REWARDS,
+  LEVEL_THRESHOLDS,
+};
 
 module.exports = {
   awardXP,

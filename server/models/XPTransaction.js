@@ -21,8 +21,15 @@ const xpTransactionSchema = new mongoose.Schema(
       ],
       required: true,
     },
-    referenceId: { type: mongoose.Schema.Types.Mixed, required: true },
-    metadata: { type: mongoose.Schema.Types.Mixed, default: {} },
+    referenceId: { type: String, required: true },
+    metadata: {
+      type: {
+        label: { type: String, default: '' },
+        contentContext: { type: mongoose.Schema.Types.Mixed },
+        pomodorosCompleted: { type: Number },
+      },
+      default: {},
+    },
   },
   { timestamps: true }
 );
