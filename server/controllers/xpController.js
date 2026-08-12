@@ -46,9 +46,77 @@ exports.getHistory = async (req, res, next) => {
         amount: transaction.amount,
         eventType: transaction.eventType,
         label: transaction.metadata?.label || transaction.eventType,
+        contentContext: transaction.metadata?.contentContext,
         createdAt: transaction.createdAt,
       })),
     });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.awardAcademicXP = async (req, res, next) => {
+  try {
+    const { contentId, eventType, metadata } = req.body;
+    
+    if (!contentId || !eventType) {
+      return res.status(400).json({ success: false, message: 'contentId and eventType are required' });
+    }
+
+    const result = await awardAcademicXP(req.user._id, contentId, eventType, metadata || {});
+    
+    if (!result.awarded) {
+      if (result.duplicate) {
+        return res.status(200).json({ success: true, awarded: false, message: 'XP already awarded for this activity' });
+      }
+      return res.status(400).json({ success: false, awarded: false, message: result.reason || 'Failed to award XP' });
+    }
+
+    res.json({ success: true, awarded: true, amount: result.amount });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getSubjects = async (req, res, next) => {
+  try {
+    const subjects = await getXPBySubject(req.user._id);
+    res.json({ success: true, subjects });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getSubjectUnits = async (req, res, next) => {
+  try {
+    const { subjectCode } = req.params;
+    const units = await getXPBySubjectUnits(req.user._id, subjectCode);
+    res.json({ success: true, units });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getUnitExercises = async (req, res, next) => {
+  try {
+    const { subjectCode, unitCode } = req.params;
+    const exercises = await getXPByExercise(req.user._id, subjectCode, unitCode);
+    res.json({ success: true, exercises });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getContentXP = async (req, res, next) => {
+  try {
+    const { contentId } = req.params;
+    const contentData = await getXPForContent(req.user._id, contentId);
+    
+    if (!contentData) {
+      return res.status(404).json({ success: false, message: 'Content not found' });
+    }
+    
+    res.json({ success: true, content: contentData });
   } catch (err) {
     next(err);
   }

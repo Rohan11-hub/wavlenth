@@ -197,14 +197,3 @@ module.exports = {
   XP_REWARDS,
   LEVEL_THRESHOLDS,
 };
-
-module.exports = {
-  awardXP,
-  awardStreakXP,
-  calculateLevel,
-  getXPForLevel,
-  getXPForNextLevel,
-  xpForNextLevel,
-  XP_REWARDS,
-  LEVEL_THRESHOLDS,
-};
