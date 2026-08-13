@@ -104,11 +104,16 @@ function playTrack(index, trackId) {
     placeholder.style.display = 'flex';
     placeholder.innerHTML = `
       <span class="embed-placeholder-icon">⚠️</span>
-      <span>This track has a placeholder Spotify ID.<br>Replace <strong>${trackId}</strong> with a real Spotify track ID in the JSON file.</span>`;
+      <span>This track has a placeholder Spotify ID.<br>Replace <strong>${trackId}</strong> with a real Spotify track or playlist ID.</span>`;
   } else {
     placeholder.style.display = 'none';
     iframe.style.display      = 'block';
-    iframe.src = `https://open.spotify.com/embed/track/${trackId}?utm_source=generator&theme=0`;
+    // Detect if the ID belongs to a track or playlist.
+    // Spotify track IDs are 22 chars; playlist IDs are also 22 chars.
+    // We check if a "type" is stored alongside the ID in the track object.
+    const trackObj = tracks[index];
+    const embedType = (trackObj?.type === 'playlist') ? 'playlist' : 'track';
+    iframe.src = `https://open.spotify.com/embed/${embedType}/${trackId}?utm_source=generator&theme=0`;
   }
 
   // Highlight active track in list

@@ -8,6 +8,7 @@
 
 // ── TAB SWITCHING ────────────────────────────────────────────
 let plannerInitialized = false;
+let overviewLoaded     = false;
 
 function switchTab(tabName) {
   document.querySelectorAll('.progress-tab').forEach(t => t.classList.remove('active'));
@@ -18,7 +19,7 @@ function switchTab(tabName) {
   if (btn) btn.classList.add('active');
   if (pane) { pane.style.display = 'block'; pane.classList.add('active'); }
 
-  // When planner is opened from overview (or any tab), make sure it's initialized
+  // When planner is opened from overview, make sure it's initialized
   if (tabName === 'planner') {
     if (!plannerInitialized) {
       initPlanner();
@@ -27,6 +28,12 @@ function switchTab(tabName) {
       renderMiniCal();
       renderTasks();
     }
+  }
+
+  // When overview is re-activated, sync today's task list from plannerState
+  // so tasks added in the Planner tab immediately appear here
+  if (tabName === 'overview' && overviewLoaded) {
+    syncOverviewTasks();
   }
 }
 
@@ -53,6 +60,7 @@ async function fetchOverview() {
 }
 
 function renderOverview(d) {
+  overviewLoaded = true;
   // Stats
   const set = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
   set('ovStreak',      `${d.streak?.current || 0} 🔥`);
@@ -63,17 +71,11 @@ function renderOverview(d) {
   set('ovWeekPomodoros', d.analytics?.weeklyPomodoros || 0);
   set('ovDaysActive',  d.analytics?.daysActive || 0);
 
-  // Today's tasks
+  // Today's tasks — render from dashboard data initially
   const taskList = document.getElementById('ovTaskList');
   if (taskList) {
     const tasks = d.planner?.todaysTasks || [];
-    if (tasks.length === 0) {
-      taskList.innerHTML = '<li class="ov-empty">No tasks for today 🎉</li>';
-    } else {
-      taskList.innerHTML = tasks.map(t =>
-        `<li>${t.completed ? '✅' : '⬜'} <span>${t.title}</span></li>`
-      ).join('');
-    }
+    renderOverviewTaskList(taskList, tasks);
   }
 
   // Active goals
@@ -102,6 +104,36 @@ function renderOverview(d) {
       }).join('');
     }
   }
+}
+
+/* Render the overview task list from any task array */
+function renderOverviewTaskList(taskListEl, tasks) {
+  if (!taskListEl) return;
+  if (!tasks || tasks.length === 0) {
+    taskListEl.innerHTML = '<li class="ov-empty">No tasks for today 🎉</li>';
+  } else {
+    taskListEl.innerHTML = tasks.map(t =>
+      `<li>${t.completed ? '✅' : '⬜'} <span>${t.title}</span></li>`
+    ).join('');
+  }
+}
+
+/* Sync the overview task list from plannerState (called on tab switch) */
+function syncOverviewTasks() {
+  const taskListEl = document.getElementById('ovTaskList');
+  if (!taskListEl) return;
+
+  // Filter plannerState tasks for today
+  const todayStr = formatDateStr(new Date());
+  const todayTasks = plannerState.tasks.filter(t => {
+    return (t.dueDate || '').split('T')[0] === todayStr;
+  });
+
+  renderOverviewTaskList(taskListEl, todayTasks);
+
+  // Also update the task count badge
+  const countEl = document.getElementById('ovTasks');
+  if (countEl) countEl.textContent = todayTasks.filter(t => !t.completed).length;
 }
 
 // ── PLANNER ──────────────────────────────────────────────────
@@ -242,25 +274,24 @@ function renderTasks() {
 
   if (filtered.length === 0) {
     list.innerHTML = '<li class="task-empty">No tasks for this date.</li>';
-    return;
+  } else {
+    list.innerHTML = filtered.map(t => {
+      const typeClass = ['exam', 'assignment', 'revision'].includes(t.type) ? t.type : '';
+      return `
+        <li class="task-item ${t.completed ? 'completed' : ''}" data-id="${t._id}">
+          <div class="task-check" data-id="${t._id}" title="Toggle complete"></div>
+          <div class="task-info">
+            <div class="task-title">${t.title}</div>
+            <div class="task-meta">${t.notes || ''}</div>
+          </div>
+          ${t.type ? `<span class="task-type-badge ${typeClass}">${t.type}</span>` : ''}
+          <div class="task-actions">
+            <button class="task-action-btn edit-task-btn" data-id="${t._id}" title="Edit">✏️</button>
+            <button class="task-action-btn delete delete-task-btn" data-id="${t._id}" title="Delete">🗑</button>
+          </div>
+        </li>`;
+    }).join('');
   }
-
-  list.innerHTML = filtered.map(t => {
-    const typeClass = ['exam', 'assignment', 'revision'].includes(t.type) ? t.type : '';
-    return `
-      <li class="task-item ${t.completed ? 'completed' : ''}" data-id="${t._id}">
-        <div class="task-check" data-id="${t._id}" title="Toggle complete"></div>
-        <div class="task-info">
-          <div class="task-title">${t.title}</div>
-          <div class="task-meta">${t.notes || ''}</div>
-        </div>
-        ${t.type ? `<span class="task-type-badge ${typeClass}">${t.type}</span>` : ''}
-        <div class="task-actions">
-          <button class="task-action-btn edit-task-btn" data-id="${t._id}" title="Edit">✏️</button>
-          <button class="task-action-btn delete delete-task-btn" data-id="${t._id}" title="Delete">🗑</button>
-        </div>
-      </li>`;
-  }).join('');
 
   // Bind events
   list.querySelectorAll('.task-check').forEach(check => {
@@ -275,6 +306,9 @@ function renderTasks() {
   list.querySelectorAll('.delete-task-btn').forEach(btn => {
     btn.addEventListener('click', () => deleteTask(btn.dataset.id));
   });
+
+  // Keep overview in sync — always reflect latest task state
+  if (overviewLoaded) syncOverviewTasks();
 }
 
 function openTaskModal(task) {

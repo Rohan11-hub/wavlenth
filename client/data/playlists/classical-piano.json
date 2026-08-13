@@ -1,4 +1,4 @@
-﻿{
+{
   "id": "classical-piano",
   "name": "Soft Piano & Classical",
   "desc": "Gentle classical pieces for calm, focused reading and writing.",
@@ -12,9 +12,10 @@
   "coverB": "#8B5CF6",
   "tracks": [
     {
-      "id": "https://open.spotify.com/playlist/37i9dQZF1CL5IXUSkFvpPV?utm_source=generator&theme=0&si=6d06b8dbd50b495f",
-      "title": "Track 01",
-      "artist": "Artist 01"
+      "id": "37i9dQZF1CL5IXUSkFvpPV",
+      "type": "playlist",
+      "title": "Classical Focus",
+      "artist": "Spotify"
     },
     { "id": "SPOTIFY_TRACK_ID_02", "title": "Track 02", "artist": "Artist 02" },
     { "id": "SPOTIFY_TRACK_ID_03", "title": "Track 03", "artist": "Artist 03" },
