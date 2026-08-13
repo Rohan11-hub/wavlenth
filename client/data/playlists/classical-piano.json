@@ -12,10 +12,9 @@
   "coverB": "#8B5CF6",
   "tracks": [
     {
-      "id": "37i9dQZF1CL5IXUSkFvpPV",
-      "type": "playlist",
-      "title": "Classical Focus",
-      "artist": "Spotify"
+      "id": "37i9dQZF1DX2PNWJXR3GKX",
+      "title": "River Flows In You",
+      "artist": "Yiruma"
     },
     { "id": "SPOTIFY_TRACK_ID_02", "title": "Track 02", "artist": "Artist 02" },
     { "id": "SPOTIFY_TRACK_ID_03", "title": "Track 03", "artist": "Artist 03" },
