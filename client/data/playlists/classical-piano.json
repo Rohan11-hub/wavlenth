@@ -16,25 +16,101 @@
       "title": "River Flows In You",
       "artist": "Yiruma"
     },
-    { "id": "SPOTIFY_TRACK_ID_02", "title": "Track 02", "artist": "Artist 02" },
-    { "id": "SPOTIFY_TRACK_ID_03", "title": "Track 03", "artist": "Artist 03" },
-    { "id": "SPOTIFY_TRACK_ID_04", "title": "Track 04", "artist": "Artist 04" },
-    { "id": "SPOTIFY_TRACK_ID_05", "title": "Track 05", "artist": "Artist 05" },
-    { "id": "SPOTIFY_TRACK_ID_06", "title": "Track 06", "artist": "Artist 06" },
-    { "id": "SPOTIFY_TRACK_ID_07", "title": "Track 07", "artist": "Artist 07" },
-    { "id": "SPOTIFY_TRACK_ID_08", "title": "Track 08", "artist": "Artist 08" },
-    { "id": "SPOTIFY_TRACK_ID_09", "title": "Track 09", "artist": "Artist 09" },
-    { "id": "SPOTIFY_TRACK_ID_10", "title": "Track 10", "artist": "Artist 10" },
-    { "id": "SPOTIFY_TRACK_ID_11", "title": "Track 11", "artist": "Artist 11" },
-    { "id": "SPOTIFY_TRACK_ID_12", "title": "Track 12", "artist": "Artist 12" },
-    { "id": "SPOTIFY_TRACK_ID_13", "title": "Track 13", "artist": "Artist 13" },
-    { "id": "SPOTIFY_TRACK_ID_14", "title": "Track 14", "artist": "Artist 14" },
-    { "id": "SPOTIFY_TRACK_ID_15", "title": "Track 15", "artist": "Artist 15" },
-    { "id": "SPOTIFY_TRACK_ID_16", "title": "Track 16", "artist": "Artist 16" },
-    { "id": "SPOTIFY_TRACK_ID_17", "title": "Track 17", "artist": "Artist 17" },
-    { "id": "SPOTIFY_TRACK_ID_18", "title": "Track 18", "artist": "Artist 18" },
-    { "id": "SPOTIFY_TRACK_ID_19", "title": "Track 19", "artist": "Artist 19" },
-    { "id": "SPOTIFY_TRACK_ID_20", "title": "Track 20", "artist": "Artist 20" }
+    {
+      "id": "3weNRklVDqb4Rr5MhKBR3D",
+      "title": "Nuvole Bianche",
+      "artist": "Ludovico Einaudi"
+    },
+    {
+      "id": "14rZjW3RioG7WesZhYESso",
+      "title": "Comptine d'un autre été l'après-midi",
+      "artist": "Yan Tiersen"
+    },
+    { 
+      "id": "0VLascXUZ2Ze2u5kUD5J1f", 
+    "title": "I Giorni",
+    "artist": "Ludovico Einaudi" 
+    },
+    { 
+      "id": "4qto2kJITIHyE086P4WtkU",
+      "title": "Kiss the Rain", 
+      "artist": "Yiruma" 
+    },
+    { 
+      "id": "1uaGSDFsLdReQgg8p7Obwh",
+      "title": "Avril 14th", 
+      "artist": "Aphex Twin" 
+    },
+    { 
+      "id": "2XYEu7Deyz20WeL6Py3XLc",
+      "title": "Glassworks: Opening", 
+      "artist": "Philip Glass" 
+    },
+    { 
+      "id": "2ffwBvpsQhgXyU7zBUOhwP", 
+      "title": "Written On The Sky", 
+      "artist": "Max Richter" 
+    },
+    { 
+      "id": "3uuXITRf0o9WApETIMyjhj", 
+      "title": "Divenire", 
+      "artist": "Ludovico Einaudi" 
+    },
+    { 
+      "id": "0PlD5j3EX8hZjNfH52YSpF", 
+      "title": "Passing By", 
+      "artist": "Yiruma" 
+    },
+    { 
+      "id": "2gHbwIiB4qLxX2CGOttFWm", 
+      "title": "Clair de Lune", 
+      "artist": "Claude Debussy" 
+    },
+    { 
+      "id": "5NGtFXVpXSvwunEIGeviY3", 
+      "title": "Gymnopedie No. 1", 
+      "artist": "Erik Satie" 
+    },
+    { 
+      "id": "3ilnnpmMMpp863r2X0EHQK", 
+      "title": "Moonlight Sonata 1st Movement", 
+      "artist": "Ludwig van Beethoven" 
+    },
+    { 
+      "id": "1DfGPEHxTYeaJpiNA4xUb5", 
+      "title": "Für Elise", 
+      "artist": "Ludwig van Beethoven" 
+    },
+    { 
+      "id": "0XANeQ91j6QPtradyszGSC", 
+      "title": "Rêverie", 
+      "artist": "Claude Debussy" 
+    },
+    { 
+      "id": "2L5WJA8XcCnczIVhujMNcZ", 
+      "title": "Air on G String", 
+      "artist": "J.S Bach" 
+    },
+    { 
+      "id": "70C4NyhjD5OZUMzvWZ3njJ", 
+      "title": "Piano Man", 
+      "artist": "Billy Joel" 
+    },
+    { 
+      "id": "1Xf4sNtMKc1xiUhuIPAUg2", 
+      "title": "Prelude in the Mirror, Op 28 No.4", 
+      "artist": "Frederic Chopin" 
+    },
+    { 
+      "id": "5WqQsbo40ZJU514i4qaS7Y", 
+      "title": "The Swan", 
+      "artist": " Camille Saint-Saëns" 
+    },
+    { 
+      "id": "4820SC1xnUaabzzYQTDkP2", 
+      "title": "Gnossienne No. 1", 
+      "artist": "Erik Satie" 
+    }
   ],
   "tiers": {
     "25": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
