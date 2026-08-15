@@ -26,10 +26,8 @@
   --accent-ai: #5B7CFA;
   --accent-subjects: #00674F;
   --accent-focus: #C026D3;
-  --accent-planner: #C08081;
-  --accent-goals: #C76D3A;
-  --accent-analytics: #0891B2;
   --accent-progress: #cc5500;
+  --accent-leaderboard: #e11d74;
 
   /* Primary accent (landing page uses gold — ties to Dashboard) */
   --accent-primary: var(--accent-dashboard);
