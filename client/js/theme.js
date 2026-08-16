@@ -7,7 +7,7 @@
 const THEME_KEY = 'wavelength_theme';
 const ACCENT_KEY = 'wavelength_accent';
 const DEFAULT_ACCENT = '#E11D74';
-const PRIMARY_ACCENT_PAGES = new Set(['settings.html', 'dashboard.html', 'subject.html', 'topic.html']);
+const PRIMARY_ACCENT_PAGES = new Set(['settings.html', 'dashboard.html', 'subjects.html', 'subject.html', 'topic.html']);
 
 function shouldApplyPrimaryAccent() {
   const page = window.location.pathname.split('/').pop() || 'index.html';
@@ -71,7 +71,7 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
     document.documentElement.style.removeProperty('--accent-primary');
     return;
   }
-  document.documentElement.style.setProperty('--accent-primary', value);
+  document.documentElement.style.setProperty('--accent-primary', currentPageAccent);
 }
 
 // ============================

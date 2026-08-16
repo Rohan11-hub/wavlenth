@@ -294,7 +294,7 @@ input:focus-visible {
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: var(--accent-music);
+    background: var(--text);
     transform: translate(-50%, -50%);
     transition: background var(--transition);
   }
