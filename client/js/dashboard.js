@@ -27,10 +27,10 @@ function setLoadingState() {
   const continueGrid = document.querySelector('.continue-grid');
   if (continueGrid) {
     continueGrid.innerHTML = `
-      <div class="continue-card" data-accent="goals">
+      <div class="continue-card" data-accent="progress">
         <span class="continue-subject">Loading</span>
-        <span class="continue-topic">Fetching your latest goals…</span>
-        <a href="goals.html" class="continue-btn">View Goals</a>
+        <span class="continue-topic">Fetching your latest progress…</span>
+        <a href="progress.html" class="continue-btn">View Progress</a>
       </div>
     `;
   }
@@ -144,10 +144,10 @@ function renderGoalsPreview(goals) {
   const active = goals?.active || [];
   if (active.length === 0) {
     continueGrid.innerHTML = `
-      <div class="continue-card" data-accent="goals">
-        <span class="continue-subject">No goals yet</span>
-        <span class="continue-topic">Create your first goal to start building momentum.</span>
-        <a href="goals.html" class="continue-btn">Create Goal</a>
+      <div class="continue-card" data-accent="progress">
+        <span class="continue-subject">No progress yet</span>
+        <span class="continue-topic">Start studying to build momentum.</span>
+        <a href="progress.html" class="continue-btn">Check Progress</a>
       </div>
     `;
     return;
@@ -165,14 +165,14 @@ function renderGoalsPreview(goals) {
       ? `Due ${new Date(goal.targetDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`
       : 'No deadline';
     return `
-      <div class="continue-card" data-accent="goals">
-        <span class="continue-subject">${goal.category?.charAt(0).toUpperCase() + (goal.category?.slice(1) || '') || 'Goal'}</span>
+      <div class="continue-card" data-accent="progress">
+        <span class="continue-subject">${goal.category?.charAt(0).toUpperCase() + (goal.category?.slice(1) || '') || 'Progress'}</span>
         <span class="continue-topic">${goal.title}</span>
         <div class="continue-bar">
           <div class="continue-bar-fill" style="width: ${goal.progress || 0}%; background: ${color};"></div>
         </div>
         <span style="font-size: 0.75rem; color: var(--muted); margin-bottom: 4px;">${deadlineText} · ${goal.progress || 0}%</span>
-        <a href="goals.html" class="continue-btn">View Goal</a>
+        <a href="progress.html" class="continue-btn">View Progress</a>
       </div>
     `;
   }).join('');
