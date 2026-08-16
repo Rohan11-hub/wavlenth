@@ -15,15 +15,15 @@ const MAX_RECENT = 3;
 
 /* ============================================================
    APPLY PER-CARD ACCENT COLORS
-   Each card carries its color in data-color — this
-   maps it onto the --card-accent custom property that
-   subjects.css uses for the border, bar, and button.
+   --card-accent is now driven by --accent-primary (the
+   per-page accent the user picks in Settings), so we no
+   longer override it with each card's individual color.
+   The data-color attribute is kept for recent-subject
+   history but is not applied visually.
    ============================================================ */
 function applyCardAccents() {
-  document.querySelectorAll('.subject-card').forEach(card => {
-    const color = card.dataset.color;
-    if (color) card.style.setProperty('--card-accent', color);
-  });
+  // No override needed: subjects.css sets --card-accent to
+  // var(--accent-primary) which theme.js keeps in sync.
 }
 
 /* ============================================================
@@ -63,7 +63,7 @@ function getRecentSubjects() {
 
 function saveRecentSubject(name, color) {
   let recent = getRecentSubjects().filter(s => s.name !== name);
-  recent.unshift({ name, color });
+  recent.unshift({ name, color }); // color kept for future use
   recent = recent.slice(0, MAX_RECENT);
   localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
 }
@@ -86,7 +86,8 @@ function renderRecentSubjects() {
   recent.forEach(subject => {
     const chip = document.createElement('span');
     chip.className = 'recent-chip';
-    chip.style.setProperty('--chip-accent', subject.color);
+    // Don't override --chip-accent so it inherits
+    // --accent-primary (the page accent from Settings)
     chip.textContent = subject.name;
     list.appendChild(chip);
   });
