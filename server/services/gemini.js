@@ -1,6 +1,6 @@
 const { GoogleGenAI } = require('@google/genai');
 
-const MODEL = 'gemini-flash-latest';
+const MODEL = 'gemini-2.0-flash';
 const SUBJECT_GUIDANCE = {
   Mathematics: 'Use step-by-step problem solving, hints, worked examples, and ask the student to attempt the next step.',
   Physics: 'Define variables and units, explain physical principles and equations, and explain why an answer is correct.',
@@ -47,6 +47,7 @@ const chatWithGemini = async ({ message, subject, topic, history = [], progressC
     if (!text) throw new Error('No response from provider.');
     return text.trim();
   } catch (error) {
+    console.error('[Gemini] API call failed:', error?.message || error);
     const providerError = new Error('Wavelength AI is temporarily unavailable.');
     providerError.statusCode = error.status === 429 || error.statusCode === 429 ? 429 : 502;
     throw providerError;
