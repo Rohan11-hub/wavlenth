@@ -158,16 +158,136 @@ MAIN CONTENT
               </div>
             </div>
 
-            <!-- Accent Color Option -->
+            <!-- Global Accent Color Option -->
             <div class="preference-card accent-preference-card">
               <div class="preference-info">
                 <span class="preference-icon">🎨</span>
                 <div>
-                  <p class="preference-label">Accent Colour</p>
-                  <p class="preference-sub">Personalize your application primary color</p>
+                  <p class="preference-label">Dashboard & Settings Accent</p>
+                  <p class="preference-sub">Global color for Dashboard & Settings</p>
                 </div>
               </div>
-              <div class="accent-picker-grid" id="accentPickerGrid">
+              <div class="accent-picker-grid" data-page="global">
+                <button class="accent-chip" data-color="#E11D74" data-name="Rose Pink" style="background: #E11D74;" title="Leaderboard Pink"></button>
+                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold" style="background: #D4AF37;" title="Wavelength Gold"></button>
+                <button class="accent-chip" data-color="#00674F" data-name="Deep Teal" style="background: #00674F;" title="Subject Teal"></button>
+                <button class="accent-chip" data-color="#2F80ED" data-name="Cobalt Blue" style="background: #2F80ED;" title="AI Blue"></button>
+                <button class="accent-chip" data-color="#ff3333" data-name="Music Red" style="background: #ff3333;" title="Music Red"></button>
+                <button class="accent-chip" data-color="#D97706" data-name="Amber" style="background: #D97706;" title="Progress Orange"></button>
+                <button class="accent-chip" data-color="#7C3AED" data-name="Violet" style="background: #7C3AED;" title="Focus Purple"></button>
+              </div>
+            </div>
+
+            <!-- AI Accent Color Option -->
+            <div class="preference-card accent-preference-card">
+              <div class="preference-info">
+                <span class="preference-icon">🤖</span>
+                <div>
+                  <p class="preference-label">AI Accent Colour</p>
+                  <p class="preference-sub">Personalize Wavelength AI</p>
+                </div>
+              </div>
+              <div class="accent-picker-grid" data-page="ai">
+                <button class="accent-chip" data-color="#E11D74" data-name="Rose Pink" style="background: #E11D74;" title="Rose Pink"></button>
+                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold" style="background: #D4AF37;" title="Wavelength Gold"></button>
+                <button class="accent-chip" data-color="#00674F" data-name="Deep Teal" style="background: #00674F;" title="Deep Teal"></button>
+                <button class="accent-chip" data-color="#2F80ED" data-name="Cobalt Blue" style="background: #2F80ED;" title="Cobalt Blue"></button>
+                <button class="accent-chip" data-color="#ff3333" data-name="Music Red" style="background: #ff3333;" title="Music Red"></button>
+                <button class="accent-chip" data-color="#D97706" data-name="Amber" style="background: #D97706;" title="Amber"></button>
+                <button class="accent-chip" data-color="#7C3AED" data-name="Violet" style="background: #7C3AED;" title="Violet"></button>
+              </div>
+            </div>
+
+            <!-- Music Accent Color Option -->
+            <div class="preference-card accent-preference-card">
+              <div class="preference-info">
+                <span class="preference-icon">🎵</span>
+                <div>
+                  <p class="preference-label">Music Accent Colour</p>
+                  <p class="preference-sub">Personalize Music</p>
+                </div>
+              </div>
+              <div class="accent-picker-grid" data-page="music">
+                <button class="accent-chip" data-color="#E11D74" data-name="Rose Pink" style="background: #E11D74;" title="Rose Pink"></button>
+                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold" style="background: #D4AF37;" title="Wavelength Gold"></button>
+                <button class="accent-chip" data-color="#00674F" data-name="Deep Teal" style="background: #00674F;" title="Deep Teal"></button>
+                <button class="accent-chip" data-color="#2F80ED" data-name="Cobalt Blue" style="background: #2F80ED;" title="Cobalt Blue"></button>
+                <button class="accent-chip" data-color="#ff3333" data-name="Music Red" style="background: #ff3333;" title="Music Red"></button>
+                <button class="accent-chip" data-color="#D97706" data-name="Amber" style="background: #D97706;" title="Amber"></button>
+                <button class="accent-chip" data-color="#7C3AED" data-name="Violet" style="background: #7C3AED;" title="Violet"></button>
+              </div>
+            </div>
+
+            <!-- Subjects Accent Color Option -->
+            <div class="preference-card accent-preference-card">
+              <div class="preference-info">
+                <span class="preference-icon">📚</span>
+                <div>
+                  <p class="preference-label">Subjects Accent Colour</p>
+                  <p class="preference-sub">Personalize Subjects</p>
+                </div>
+              </div>
+              <div class="accent-picker-grid" data-page="subjects">
+                <button class="accent-chip" data-color="#E11D74" data-name="Rose Pink" style="background: #E11D74;" title="Rose Pink"></button>
+                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold" style="background: #D4AF37;" title="Wavelength Gold"></button>
+                <button class="accent-chip" data-color="#00674F" data-name="Deep Teal" style="background: #00674F;" title="Deep Teal"></button>
+                <button class="accent-chip" data-color="#2F80ED" data-name="Cobalt Blue" style="background: #2F80ED;" title="Cobalt Blue"></button>
+                <button class="accent-chip" data-color="#ff3333" data-name="Music Red" style="background: #ff3333;" title="Music Red"></button>
+                <button class="accent-chip" data-color="#D97706" data-name="Amber" style="background: #D97706;" title="Amber"></button>
+                <button class="accent-chip" data-color="#7C3AED" data-name="Violet" style="background: #7C3AED;" title="Violet"></button>
+              </div>
+            </div>
+
+            <!-- Focus Accent Color Option -->
+            <div class="preference-card accent-preference-card">
+              <div class="preference-info">
+                <span class="preference-icon">⏱</span>
+                <div>
+                  <p class="preference-label">Focus Accent Colour</p>
+                  <p class="preference-sub">Personalize Focus (Pomodoro)</p>
+                </div>
+              </div>
+              <div class="accent-picker-grid" data-page="focus">
+                <button class="accent-chip" data-color="#E11D74" data-name="Rose Pink" style="background: #E11D74;" title="Rose Pink"></button>
+                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold" style="background: #D4AF37;" title="Wavelength Gold"></button>
+                <button class="accent-chip" data-color="#00674F" data-name="Deep Teal" style="background: #00674F;" title="Deep Teal"></button>
+                <button class="accent-chip" data-color="#2F80ED" data-name="Cobalt Blue" style="background: #2F80ED;" title="Cobalt Blue"></button>
+                <button class="accent-chip" data-color="#ff3333" data-name="Music Red" style="background: #ff3333;" title="Music Red"></button>
+                <button class="accent-chip" data-color="#D97706" data-name="Amber" style="background: #D97706;" title="Amber"></button>
+                <button class="accent-chip" data-color="#7C3AED" data-name="Violet" style="background: #7C3AED;" title="Violet"></button>
+              </div>
+            </div>
+
+            <!-- Progress Accent Color Option -->
+            <div class="preference-card accent-preference-card">
+              <div class="preference-info">
+                <span class="preference-icon">📈</span>
+                <div>
+                  <p class="preference-label">Progress Accent Colour</p>
+                  <p class="preference-sub">Personalize Progress</p>
+                </div>
+              </div>
+              <div class="accent-picker-grid" data-page="progress">
+                <button class="accent-chip" data-color="#E11D74" data-name="Rose Pink" style="background: #E11D74;" title="Rose Pink"></button>
+                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold" style="background: #D4AF37;" title="Wavelength Gold"></button>
+                <button class="accent-chip" data-color="#00674F" data-name="Deep Teal" style="background: #00674F;" title="Deep Teal"></button>
+                <button class="accent-chip" data-color="#2F80ED" data-name="Cobalt Blue" style="background: #2F80ED;" title="Cobalt Blue"></button>
+                <button class="accent-chip" data-color="#ff3333" data-name="Music Red" style="background: #ff3333;" title="Music Red"></button>
+                <button class="accent-chip" data-color="#D97706" data-name="Amber" style="background: #D97706;" title="Amber"></button>
+                <button class="accent-chip" data-color="#7C3AED" data-name="Violet" style="background: #7C3AED;" title="Violet"></button>
+              </div>
+            </div>
+
+            <!-- Leaderboard Accent Color Option -->
+            <div class="preference-card accent-preference-card">
+              <div class="preference-info">
+                <span class="preference-icon">🏆</span>
+                <div>
+                  <p class="preference-label">Leaderboard Accent Colour</p>
+                  <p class="preference-sub">Personalize Leaderboard</p>
+                </div>
+              </div>
+              <div class="accent-picker-grid" data-page="leaderboard">
                 <button class="accent-chip" data-color="#E11D74" data-name="Rose Pink" style="background: #E11D74;" title="Rose Pink"></button>
                 <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold" style="background: #D4AF37;" title="Wavelength Gold"></button>
                 <button class="accent-chip" data-color="#00674F" data-name="Deep Teal" style="background: #00674F;" title="Deep Teal"></button>

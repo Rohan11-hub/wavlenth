@@ -29,12 +29,42 @@ function getStoredAccent() {
 function applyAccentTheme(accent = DEFAULT_ACCENT) {
   const value = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;
   
-  // Always set the user's preferred accent so we can use it for global elements like the cursor
-  document.documentElement.style.setProperty('--accent-preferred', value);
-
-  // Dashboard and Settings in the sidebar should always use the user's preferred accent
+  // Dashboard and Settings in the sidebar should always use the user's preferred global accent
   document.documentElement.style.setProperty('--accent-dashboard', value);
   document.documentElement.style.setProperty('--accent-settings', value);
+
+  // Load per-page accents
+  let pageAccents = {};
+  try {
+    pageAccents = JSON.parse(localStorage.getItem('wavelength_page_accents')) || {};
+  } catch {}
+
+  // Apply per-page accents if they exist
+  const features = ['ai', 'music', 'subjects', 'focus', 'progress', 'leaderboard'];
+  features.forEach(feature => {
+    if (pageAccents[feature] && /^#[0-9a-f]{6}$/i.test(pageAccents[feature])) {
+      document.documentElement.style.setProperty(`--accent-${feature}`, pageAccents[feature]);
+    }
+  });
+
+  // Determine current page to set --accent-preferred (used for the custom cursor)
+  const page = window.location.pathname.split('/').pop() || 'index.html';
+  let currentPageAccent = value; // Default to global accent
+  
+  features.forEach(feature => {
+    if (page === `${feature}.html` || (feature === 'focus' && page === 'pomodoro.html') || (feature === 'subjects' && (page === 'subject.html' || page === 'topic.html'))) {
+      if (pageAccents[feature] && /^#[0-9a-f]{6}$/i.test(pageAccents[feature])) {
+        currentPageAccent = pageAccents[feature];
+      } else {
+        // Use the computed CSS variable if the user hasn't overridden it
+        const computed = getComputedStyle(document.documentElement).getPropertyValue(`--accent-${feature}`).trim();
+        if (computed) currentPageAccent = computed;
+      }
+    }
+  });
+
+  // Always set the preferred accent so we can use it for global elements like the cursor
+  document.documentElement.style.setProperty('--accent-preferred', currentPageAccent);
 
   // Primary accent (which overrides global theme elements) only applies to specific pages
   if (!shouldApplyPrimaryAccent()) {

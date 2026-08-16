@@ -194,23 +194,49 @@ function getSwitch(id) {
 }
 
 // ── ACCENT COLOR PICKER ──────────────────────────────────────
-function applyAccentColor(hex, triggerAutoSave = true) {
-  document.documentElement.style.setProperty('--accent-primary', hex);
-  localStorage.setItem('wavelength_accent', hex);
+function getPageAccents() {
   try {
-    const profile = JSON.parse(localStorage.getItem('wavelength_profile') || localStorage.getItem('wavelength_user') || '{}');
-    profile.accent = hex;
-    localStorage.setItem('wavelength_profile', JSON.stringify(profile));
-    localStorage.setItem('wavelength_user', JSON.stringify(profile));
-  } catch { }
+    return JSON.parse(localStorage.getItem('wavelength_page_accents')) || {};
+  } catch {
+    return {};
+  }
+}
 
-  document.querySelectorAll('.accent-chip').forEach(chip => {
-    if (chip.getAttribute('data-color').toLowerCase() === hex.toLowerCase()) {
-      chip.classList.add('active');
-    } else {
-      chip.classList.remove('active');
-    }
-  });
+function applyAccentColor(hex, triggerAutoSave = true, page = 'global') {
+  if (page === 'global') {
+    document.documentElement.style.setProperty('--accent-primary', hex);
+    localStorage.setItem('wavelength_accent', hex);
+    try {
+      const profile = JSON.parse(localStorage.getItem('wavelength_profile') || localStorage.getItem('wavelength_user') || '{}');
+      profile.accent = hex;
+      localStorage.setItem('wavelength_profile', JSON.stringify(profile));
+      localStorage.setItem('wavelength_user', JSON.stringify(profile));
+    } catch { }
+  } else {
+    const pageAccents = getPageAccents();
+    pageAccents[page] = hex;
+    localStorage.setItem('wavelength_page_accents', JSON.stringify(pageAccents));
+  }
+
+  const grid = document.querySelector(`.accent-picker-grid[data-page="${page}"]`);
+  if (grid) {
+    grid.querySelectorAll('.accent-chip').forEach(chip => {
+      if (chip.getAttribute('data-color').toLowerCase() === hex.toLowerCase()) {
+        chip.classList.add('active');
+      } else {
+        chip.classList.remove('active');
+      }
+    });
+  } else if (page === 'global') {
+    // Fallback if data-page="global" is missing (e.g. older html)
+    document.querySelectorAll('.accent-chip').forEach(chip => {
+      if (chip.getAttribute('data-color').toLowerCase() === hex.toLowerCase()) {
+        chip.classList.add('active');
+      } else {
+        chip.classList.remove('active');
+      }
+    });
+  }
 
   if (triggerAutoSave) {
     saveSettingsToBackend();
@@ -218,10 +244,32 @@ function applyAccentColor(hex, triggerAutoSave = true) {
 }
 
 function initAccentPicker() {
+  const globalAccent = localStorage.getItem('wavelength_accent') || '#E11D74';
+  
+  // Set active chips for global
+  applyAccentColor(globalAccent, false, 'global');
+
+  // Set active chips for each page
+  const pageAccents = getPageAccents();
+  ['ai', 'music', 'subjects', 'focus', 'progress', 'leaderboard'].forEach(p => {
+    if (pageAccents[p]) {
+      applyAccentColor(pageAccents[p], false, p);
+    }
+  });
+
   document.querySelectorAll('.accent-chip').forEach(chip => {
     chip.addEventListener('click', () => {
       const color = chip.getAttribute('data-color');
-      applyAccentColor(color, true);
+      const grid = chip.closest('.accent-picker-grid');
+      const page = grid ? grid.getAttribute('data-page') || 'global' : 'global';
+      applyAccentColor(color, true, page);
+      
+      // Live preview global change globally in settings
+      if (page === 'global') {
+        if (typeof applyAccentTheme === 'function') {
+           applyAccentTheme(color);
+        }
+      }
     });
   });
 }
@@ -235,7 +283,7 @@ async function saveSettingsToBackend() {
   showSaveStatus('saving');
 
   const themeSelect = document.getElementById('themeSelect');
-  const activeChip = document.querySelector('.accent-chip.active');
+  const activeChip = document.querySelector('.accent-picker-grid[data-page="global"] .accent-chip.active');
   const accent = activeChip ? activeChip.getAttribute('data-color') : '#E11D74';
 
   const payload = {
