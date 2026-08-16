@@ -276,4 +276,37 @@ function renderMiniPlayer(state) {
     const s = getMiniPlayerState();
     if (s) renderMiniPlayer(s);
   };
-}
+}
+
+// ============================
+// SIDEBAR TOGGLE
+// ============================
+function initSidebarToggle() {
+  const sidebar = document.querySelector('.sidebar');
+  if (!sidebar) return; // Only on app pages
+
+  const toggleBtn = document.createElement('button');
+  toggleBtn.className = 'sidebar-toggle';
+  toggleBtn.setAttribute('aria-label', 'Toggle Sidebar');
+  // Simple chevron SVG
+  toggleBtn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>`;
+  
+  // Create a wrapper or just append to sidebar
+  sidebar.appendChild(toggleBtn);
+
+  // Load saved state
+  if (localStorage.getItem('wavelength_sidebar_collapsed') === 'true') {
+    document.body.classList.add('sidebar-collapsed');
+  }
+
+  toggleBtn.addEventListener('click', () => {
+    document.body.classList.toggle('sidebar-collapsed');
+    const isCollapsed = document.body.classList.contains('sidebar-collapsed');
+    localStorage.setItem('wavelength_sidebar_collapsed', isCollapsed);
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initSidebarToggle();
+  // Any other global inits can go here
+});
