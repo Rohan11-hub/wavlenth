@@ -278,7 +278,7 @@ input:focus-visible {
     width: 30px;
     height: 30px;
     border-radius: 50%;
-    border: 2px solid var(--accent-primary);
+    border: 2px solid var(--accent-preferred, var(--accent-primary));
     pointer-events: none;
     z-index: 9999;
     transform: translate(-50%, -50%);

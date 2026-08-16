@@ -27,14 +27,21 @@ function getStoredAccent() {
 }
 
 function applyAccentTheme(accent = DEFAULT_ACCENT) {
+  const value = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;
+  
+  // Always set the user's preferred accent so we can use it for global elements like the cursor
+  document.documentElement.style.setProperty('--accent-preferred', value);
+
+  // Dashboard and Settings in the sidebar should always use the user's preferred accent
+  document.documentElement.style.setProperty('--accent-dashboard', value);
+  document.documentElement.style.setProperty('--accent-settings', value);
+
+  // Primary accent (which overrides global theme elements) only applies to specific pages
   if (!shouldApplyPrimaryAccent()) {
     document.documentElement.style.removeProperty('--accent-primary');
     return;
   }
-  const value = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;
   document.documentElement.style.setProperty('--accent-primary', value);
-  document.documentElement.style.setProperty('--accent-dashboard', value);
-  document.documentElement.style.setProperty('--accent-settings', value);
 }
 
 // ============================
