@@ -272,6 +272,43 @@ function initAccentPicker() {
       }
     });
   });
+
+  // ── RESET ALL ACCENTS TO DEFAULT ─────────────────────────────
+  const PAGE_DEFAULTS = {
+    global:      '#D4AF37',
+    ai:          '#2F80ED',
+    music:       '#ff3333',
+    subjects:    '#00674F',
+    focus:       '#7C3AED',
+    progress:    '#D97706',
+    leaderboard: '#E11D74',
+  };
+
+  const resetBtn = document.getElementById('btnResetAccents');
+  if (resetBtn) {
+    resetBtn.addEventListener('click', () => {
+      // Clear per-page accents from storage
+      localStorage.removeItem('wavelength_page_accents');
+      // Reset global to Wavelength Gold
+      localStorage.setItem('wavelength_accent', PAGE_DEFAULTS.global);
+
+      // Re-apply each picker to show the default selection
+      Object.entries(PAGE_DEFAULTS).forEach(([page, hex]) => {
+        applyAccentColor(hex, false, page);
+      });
+
+      // Live-apply the global default
+      if (typeof applyAccentTheme === 'function') {
+        applyAccentTheme(PAGE_DEFAULTS.global);
+      }
+
+      saveSettingsToBackend();
+
+      // Visual feedback
+      resetBtn.textContent = '✓ Defaults restored!';
+      setTimeout(() => { resetBtn.textContent = 'Set accents to default'; }, 2000);
+    });
+  }
 }
 
 // ── AUTO-SAVE SETTINGS TO BACKEND ─────────────────────────────
