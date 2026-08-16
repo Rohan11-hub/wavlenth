@@ -819,6 +819,26 @@ ACCENT COLOR PICKER
   transform: scale(1.1);
 }
 
+.reset-accents-btn {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 16px;
+  margin-top: 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.reset-accents-btn:hover {
+  background: var(--border);
+  color: var(--accent-primary);
+}
+
 .accent-chip.is-default {
   position: relative;
 }
