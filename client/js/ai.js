@@ -301,15 +301,84 @@ function createTypingIndicator() {
 }
 
 function formatMessageContent(content) {
-  // Escape HTML, then format markdown-style bold and newlines
-  const escaped = content
+  // Step 1: Escape HTML to prevent XSS
+  let html = content
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
 
-  return escaped
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
-    .replace(/\n/g, '<br>');
+  // Step 2: Code blocks (```...```) — must come BEFORE other replacements
+  html = html.replace(/```([\s\S]*?)```/g, (_, code) =>
+    `<pre class="ai-code-block"><code>${code.trim()}</code></pre>`
+  );
+
+  // Step 3: Process line by line for headings and lists
+  const lines = html.split('\n');
+  const output = [];
+  let inList = false;
+  let listType = null;
+
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+
+    // Headings
+    if (/^######\s/.test(line)) { closeList(); output.push(`<h6 class="ai-h6">${line.slice(7)}</h6>`); continue; }
+    if (/^#####\s/.test(line))  { closeList(); output.push(`<h5 class="ai-h5">${line.slice(6)}</h5>`); continue; }
+    if (/^####\s/.test(line))   { closeList(); output.push(`<h4 class="ai-h4">${line.slice(5)}</h4>`); continue; }
+    if (/^###\s/.test(line))    { closeList(); output.push(`<h3 class="ai-h3">${line.slice(4)}</h3>`); continue; }
+    if (/^##\s/.test(line))     { closeList(); output.push(`<h2 class="ai-h2">${line.slice(3)}</h2>`); continue; }
+    if (/^#\s/.test(line))      { closeList(); output.push(`<h1 class="ai-h1">${line.slice(2)}</h1>`); continue; }
+
+    // Horizontal rule
+    if (/^---+$/.test(line.trim())) { closeList(); output.push('<hr class="ai-hr">'); continue; }
+
+    // Unordered list
+    const ulMatch = line.match(/^[-*]\s+(.*)/);
+    if (ulMatch) {
+      if (!inList || listType !== 'ul') { closeList(); output.push('<ul class="ai-ul">'); inList = true; listType = 'ul'; }
+      output.push(`<li>${inlineFormat(ulMatch[1])}</li>`);
+      continue;
+    }
+
+    // Ordered list
+    const olMatch = line.match(/^\d+\.\s+(.*)/);
+    if (olMatch) {
+      if (!inList || listType !== 'ol') { closeList(); output.push('<ol class="ai-ol">'); inList = true; listType = 'ol'; }
+      output.push(`<li>${inlineFormat(olMatch[1])}</li>`);
+      continue;
+    }
+
+    // Close list on non-list line
+    closeList();
+
+    // Blank line → paragraph break
+    if (line.trim() === '') {
+      output.push('<br>');
+    } else {
+      output.push(`<span class="ai-line">${inlineFormat(line)}</span><br>`);
+    }
+  }
+
+  closeList();
+  return output.join('');
+
+  function closeList() {
+    if (inList) {
+      output.push(listType === 'ul' ? '</ul>' : '</ol>');
+      inList = false;
+      listType = null;
+    }
+  }
+}
+
+// Inline markdown: bold, italic, inline code
+function inlineFormat(text) {
+  return text
+    .replace(/\*\*\*(.+?)\*\*\*/g, '<strong><em>$1</em></strong>')
+    .replace(/\*\*(.+?)\*\*/g,     '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g,         '<em>$1</em>')
+    .replace(/_(.+?)_/g,           '<em>$1</em>')
+    .replace(/`([^`]+)`/g,         '<code class="ai-inline-code">$1</code>');
 }
 
 function renderAllMath() {
