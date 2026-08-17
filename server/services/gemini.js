@@ -1,6 +1,7 @@
 const { GoogleGenAI } = require('@google/genai');
 
-const MODEL = 'gemini-3.7-flash';
+const MODEL = 'gemini-2.5-flash';
+const FALLBACK_MODEL = 'gemini-3.7-flash';
 const SUBJECT_GUIDANCE = {
   Mathematics: 'Use step-by-step problem solving, hints, worked examples, and ask the student to attempt the next step.',
   Physics: 'Define variables and units, explain physical principles and equations, and explain why an answer is correct.',
@@ -53,10 +54,10 @@ const chatWithGemini = async ({ message, subject, topic, history = [], progressC
     const isApiErrorStr = typeof error.message === 'string' && error.message.includes('503');
     
     if (isTempError || isApiErrorStr) {
-      console.log('[Gemini] Attempting fallback model: gemini-3.5-flash');
+      console.log(`[Gemini] Attempting fallback model: ${FALLBACK_MODEL}`);
       try {
         const fallbackResult = await ai.models.generateContent({
-          model: 'gemini-3.5-flash',
+          model: FALLBACK_MODEL,
           contents: [...history, { role: 'user', parts: [{ text: message }] }],
           config: {
             systemInstruction: `${SYSTEM_INSTRUCTION}\n\n${context || 'No subject, topic, or progress context was supplied.'}`,
