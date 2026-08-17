@@ -18,7 +18,7 @@
   },
   "content_scripts": [
     {
-      "matches": ["*://localhost:*/*", "https://wvl-try.vercel.app/*"],
+      "matches": ["*://localhost:*/*", "https://wvl-try.vercel.app/*", "https://wvl-try.onrender.com/*"],
       "js": ["content.js"]
     }
   ],

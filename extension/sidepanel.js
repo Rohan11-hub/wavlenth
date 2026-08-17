@@ -31,13 +31,16 @@ function updatePlayer(state) {
   playerState.style.display = 'flex';
   plName.textContent = state.playlistName || 'Wavelength Music';
 
-  // Check if we are embedding a playlist or a track
+  // Check if we are embedding a playlist or a trackset
   let embedUrl = '';
   if (state.spotifyPlaylistId) {
-    // Embed the full playlist so it auto-advances
+    // Native Spotify playlist
     embedUrl = `https://open.spotify.com/embed/playlist/${state.spotifyPlaylistId}?utm_source=generator&theme=0`;
+  } else if (state.allTrackIds) {
+    // Comma-separated trackset - allows full auto-advance throughout the web
+    embedUrl = `https://open.spotify.com/embed/trackset/${encodeURIComponent(state.playlistName)}/${state.allTrackIds}?utm_source=generator&theme=0`;
   } else {
-    // Fallback to track if no playlist ID is provided
+    // Fallback to track if no list is provided at all
     const embedType = state.type === 'playlist' ? 'playlist' : 'track';
     embedUrl = `https://open.spotify.com/embed/${embedType}/${state.trackId}?utm_source=generator&theme=0`;
   }

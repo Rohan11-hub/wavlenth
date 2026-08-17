@@ -122,11 +122,12 @@ function playTrack(index, trackId) {
   });
 
   // Persist to localStorage for mini-player
-  saveMiniPlayerState(track, trackId, playlistId, playlistData?.name || '');
+  const allTrackIds = tracks.map(t => t.id).join(',');
+  saveMiniPlayerState(track, trackId, playlistId, playlistData?.name || '', allTrackIds);
 }
 
 /* ── Mini-player state persistence ──────────────────────── */
-function saveMiniPlayerState(track, trackId, pid, playlistName) {
+function saveMiniPlayerState(track, trackId, pid, playlistName, allTrackIds = '') {
   const state = {
     trackId,
     trackTitle:  track.title,
@@ -136,6 +137,7 @@ function saveMiniPlayerState(track, trackId, pid, playlistName) {
     playlistUrl: `playlist.html?id=${pid}`,
     isPlaceholder: trackId.startsWith('SPOTIFY_TRACK_ID_'),
     spotifyPlaylistId: playlistData?.spotifyPlaylistId || null,
+    allTrackIds: allTrackIds || trackId,
     updatedAt: Date.now(),
   };
 
