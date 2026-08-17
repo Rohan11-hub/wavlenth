@@ -40,7 +40,6 @@ const chatWithGemini = async ({ message, subject, topic, history = [], progressC
       config: {
         systemInstruction: `${SYSTEM_INSTRUCTION}\n\n${context || 'No subject, topic, or progress context was supplied.'}`,
         temperature: 0.7,
-        maxOutputTokens: 1024,
       },
     });
     const text = result.text;
@@ -62,7 +61,6 @@ const chatWithGemini = async ({ message, subject, topic, history = [], progressC
           config: {
             systemInstruction: `${SYSTEM_INSTRUCTION}\n\n${context || 'No subject, topic, or progress context was supplied.'}`,
             temperature: 0.7,
-            maxOutputTokens: 1024,
           },
         });
         if (fallbackResult.text) return fallbackResult.text.trim();
