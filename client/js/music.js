@@ -31,6 +31,7 @@ const PLAYLIST_IDS = [
   'indian-classical',
   'white-girl-music',
   'throwback-hits',
+  'rnb-vibes',
 ];
 
 // Metadata for display cards (loaded before JSON fully loads)
@@ -45,6 +46,7 @@ const PLAYLIST_META = {
   'indian-classical':    { name: 'Indian Calm',            desc: 'Soothe your mind with soft sitar, flute, and fusion instrumentals.',      genre: 'Indian',                 category: 'Relax',       moods: ['reading', 'relaxing'],                songs: 20, duration: '1h 10m', coverA: '#F97316', coverB: '#FACC15' },
   'white-girl-music':    { name: 'White Girl Music Hits 💅', desc: 'Taylor Swift, Olivia Rodrigo, Sabrina Carpenter, and pop bop favorites.', genre: 'White Girl Music',      category: 'Revision',    moods: ['memorising', 'writing', 'relaxing'],   songs: 20, duration: '1h 10m', coverA: '#EC4899', coverB: '#DC2626' },
   'throwback-hits':      { name: 'Throwback Notebook',     desc: 'Nostalgic hits and goldies from previous decades.',                       genre: 'Throwbacks',             category: 'Late Night',  moods: ['memorising', 'relaxing'],             songs: 20, duration: '1h 10m', coverA: '#6F4E37', coverB: '#EAB308' },
+  'rnb-vibes':           { name: 'R&B Vibes',              desc: 'Late-night R&B and alternative vibes — smooth, moody, and effortlessly cool.', genre: 'R&B',             category: 'Late Night',  moods: ['relaxing', 'writing'],                songs: 20, duration: '1h 20m', coverA: '#8B2FC9', coverB: '#1A1A2E' },
 };
 
 const PLAYLISTS = PLAYLIST_IDS.map(id => ({ id, ...PLAYLIST_META[id] }));

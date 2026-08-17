@@ -1,0 +1,37 @@
+{
+  "id": "rnb-vibes",
+  "name": "R&B Vibes",
+  "desc": "Late-night R&B and alternative vibes — smooth, moody, and effortlessly cool.",
+  "genre": "R&B",
+  "category": "Late Night",
+  "moods": ["relaxing", "writing"],
+  "coverA": "#8B2FC9",
+  "coverB": "#1A1A2E",
+  "tracks": [
+    { "id": "7FiWs0y5TIGzT4BxQ4vP2b", "title": "Nights",               "artist": "Frank Ocean" },
+    { "id": "303v294025a1V2fS5t89z9", "title": "What You Need",         "artist": "Don Toliver" },
+    { "id": "0Y4vXl9pYm6bL3Q2G1V4vR", "title": "Persian Rugs",         "artist": "PARTYNEXTDOOR" },
+    { "id": "4P90Fj19ABvi2Fpdm6G7yP", "title": "Often",                 "artist": "The Weeknd" },
+    { "id": "4iJyoG1A8eWvZ7799LUtjC", "title": "Snooze",                "artist": "SZA" },
+    { "id": "1t20q9pA86PqS3D5949YwP", "title": "Come and See Me",       "artist": "PARTYNEXTDOOR ft. Drake" },
+    { "id": "7418vXQ9yLgK3L92G2V4vR", "title": "The Hills",             "artist": "The Weeknd" },
+    { "id": "78418vXQ9yLgK3L92G2V4vR","title": "No Idea",               "artist": "Don Toliver" },
+    { "id": "07418vXQ9yLgK3L92G2V4vR","title": "Love Galore",           "artist": "SZA ft. Travis Scott" },
+    { "id": "5fEB6ZmVkg63GZg9qO86jh", "title": "Break from Toronto",    "artist": "PARTYNEXTDOOR" },
+    { "id": "18418vXQ9yLgK3L92G2V4vR","title": "Swangin' on Westheimer","artist": "Don Toliver" },
+    { "id": "28418vXQ9yLgK3L92G2V4vR","title": "Recognize",             "artist": "PARTYNEXTDOOR ft. Drake" },
+    { "id": "24518vXQ9yLgK3L92G2V4vR","title": "After Hours",           "artist": "The Weeknd" },
+    { "id": "34518vXQ9yLgK3L92G2V4vR","title": "Chest Pain (I Love)",   "artist": "Malcolm Todd" },
+    { "id": "44518vXQ9yLgK3L92G2V4vR","title": "Roommates",             "artist": "Malcolm Todd" },
+    { "id": "5L2L1338R3GI2PSpS33A3s", "title": "Passionfruit",          "artist": "Drake" },
+    { "id": "54518vXQ9yLgK3L92G2V4vR","title": "Feel No Ways",          "artist": "Drake" },
+    { "id": "5c18jW6WInU82fAtNip220", "title": "Earrings",              "artist": "Malcolm Todd" },
+    { "id": "2LBqCSwhJGcFQeTHMVGwy3", "title": "Die For You",           "artist": "The Weeknd" },
+    { "id": "64518vXQ9yLgK3L92G2V4vR","title": "NOKIA",                 "artist": "Drake" }
+  ],
+  "tiers": {
+    "25": [0, 1, 2, 3, 4, 5],
+    "45": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11],
+    "60": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+  }
+}
