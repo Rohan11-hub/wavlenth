@@ -22,8 +22,8 @@
      page's accent color. Pages should reference these
      tokens directly rather than redefining a local variant. */
   --accent-dashboard: #D4AF37;
-  --accent-music: #ff3333;
-  --accent-ai: #5B7CFA;
+  --accent-music: #2F80ED;
+  --accent-ai: #ff3333;
   --accent-subjects: #00674F;
   --accent-focus: #C026D3;
   --accent-progress: #cc5500;

@@ -184,6 +184,11 @@ function getMiniPlayerState() {
 }
 
 function renderMiniPlayer(state) {
+  if (window.WAVELENGTH_EXTENSION_INSTALLED) {
+    // Chrome Extension is handling playback
+    return;
+  }
+
   // Remove any existing player
   document.getElementById('wlMiniPlayer')?.remove();
 

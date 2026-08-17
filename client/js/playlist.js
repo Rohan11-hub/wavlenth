@@ -135,11 +135,16 @@ function saveMiniPlayerState(track, trackId, pid, playlistName) {
     playlistName,
     playlistUrl: `playlist.html?id=${pid}`,
     isPlaceholder: trackId.startsWith('SPOTIFY_TRACK_ID_'),
+    spotifyPlaylistId: playlistData?.spotifyPlaylistId || null,
     updatedAt: Date.now(),
   };
+
+  // Local fallback persistence
   localStorage.setItem('wl_miniplayer', JSON.stringify(state));
-  // Notify mini-player to refresh (if on same page)
   if (typeof window.wlMiniPlayerRefresh === 'function') window.wlMiniPlayerRefresh();
+
+  // Send event to Chrome Extension (content.js)
+  window.dispatchEvent(new CustomEvent('wavelength-play', { detail: state }));
 }
 
 /* ── Duration tier switching ─────────────────────────────── */

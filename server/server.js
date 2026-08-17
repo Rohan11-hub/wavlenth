@@ -35,6 +35,7 @@ connectDB();
 
 // ── Create app ───────────────────────────────────────────────
 const app = express();
+app.set('trust proxy', 1); // Required for Render/Heroku hosting so rate limiter can read IPs
 
 // ── Security middleware ──────────────────────────────────────
 app.use(helmet());

@@ -276,8 +276,8 @@ function initAccentPicker() {
   // ── RESET ALL ACCENTS TO DEFAULT ─────────────────────────────
   const PAGE_DEFAULTS = {
     global:      '#D4AF37',
-    ai:          '#2F80ED',
-    music:       '#ff3333',
+    ai:          '#ff3333',
+    music:       '#2F80ED',
     subjects:    '#00674F',
     focus:       '#7C3AED',
     progress:    '#D97706',

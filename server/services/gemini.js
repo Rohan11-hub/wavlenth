@@ -47,9 +47,33 @@ const chatWithGemini = async ({ message, subject, topic, history = [], progressC
     if (!text) throw new Error('No response from provider.');
     return text.trim();
   } catch (error) {
-    console.error('[Gemini] API call failed:', error?.message || error);
-    const providerError = new Error('Wavelength AI is temporarily unavailable.');
-    providerError.statusCode = error.status === 429 || error.statusCode === 429 ? 429 : 502;
+    console.warn(`[Gemini] Primary model ${MODEL} failed:`, error?.message || error);
+    
+    // Attempt fallback if it's a 503 (Unavailable) or 429 (Too Many Requests)
+    const isTempError = error.status === 503 || error.statusCode === 503 || error.status === 429 || error.statusCode === 429;
+    const isApiErrorStr = typeof error.message === 'string' && error.message.includes('503');
+    
+    if (isTempError || isApiErrorStr) {
+      console.log('[Gemini] Attempting fallback model: gemini-3.5-flash');
+      try {
+        const fallbackResult = await ai.models.generateContent({
+          model: 'gemini-3.5-flash',
+          contents: [...history, { role: 'user', parts: [{ text: message }] }],
+          config: {
+            systemInstruction: `${SYSTEM_INSTRUCTION}\n\n${context || 'No subject, topic, or progress context was supplied.'}`,
+            temperature: 0.7,
+            maxOutputTokens: 1024,
+          },
+        });
+        if (fallbackResult.text) return fallbackResult.text.trim();
+      } catch (fallbackError) {
+        console.error('[Gemini] Fallback model also failed:', fallbackError?.message || fallbackError);
+      }
+    }
+
+    console.error('[Gemini] All models failed. Returning friendly error to user.');
+    const providerError = new Error('Wavelength AI is temporarily unavailable due to high demand. Please try again in a few minutes.');
+    providerError.statusCode = 502; // Gateway timeout / Bad gateway
     throw providerError;
   }
 };
