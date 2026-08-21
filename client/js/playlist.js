@@ -83,6 +83,45 @@ function renderTracks() {
   });
 }
 
+/* ── Spotify IFrame API Integration ─────────────────────── */
+let embedController = null;
+let queuedTrackUri = null;
+
+window.onSpotifyIframeApiReady = (IFrameAPI) => {
+  const element = document.getElementById('spotifyIframe');
+  const options = {
+    width: '100%',
+    height: '152',
+    uri: ''
+  };
+  const callback = (EmbedController) => {
+    embedController = EmbedController;
+    
+    if (queuedTrackUri) {
+      embedController.loadUri(queuedTrackUri);
+      embedController.play();
+      queuedTrackUri = null;
+    }
+
+    embedController.addListener('playback_update', e => {
+      if (e.data && e.data.position && e.data.duration) {
+        if (e.data.position === e.data.duration && e.data.duration > 0 && !e.data.isPaused) {
+          playNextTrack();
+        }
+      }
+    });
+  };
+  IFrameAPI.createController(element, options, callback);
+};
+
+function playNextTrack() {
+  const tracks = getTracksForTier();
+  if (currentTrackIndex >= 0 && currentTrackIndex < tracks.length - 1) {
+    const nextIndex = currentTrackIndex + 1;
+    playTrack(nextIndex, tracks[nextIndex].id);
+  }
+}
+
 /* ── Play a track ────────────────────────────────────────── */
 function playTrack(index, trackId) {
   currentTrackIndex = index;
@@ -95,25 +134,29 @@ function playTrack(index, trackId) {
   document.getElementById('nowTrackArtist').textContent = track.artist;
 
   // Show/hide Spotify embed or placeholder
-  const iframe      = document.getElementById('spotifyIframe');
+  const iframeContainer = document.getElementById('iframeContainer');
   const placeholder = document.getElementById('embedPlaceholder');
   const isPlaceholder = trackId.startsWith('SPOTIFY_TRACK_ID_');
 
   if (isPlaceholder) {
-    iframe.style.display      = 'none';
+    if (iframeContainer) iframeContainer.style.display = 'none';
     placeholder.style.display = 'flex';
     placeholder.innerHTML = `
       <span class="embed-placeholder-icon">⚠️</span>
       <span>This track has a placeholder Spotify ID.<br>Replace <strong>${trackId}</strong> with a real Spotify track or playlist ID.</span>`;
   } else {
     placeholder.style.display = 'none';
-    iframe.style.display      = 'block';
-    // Detect if the ID belongs to a track or playlist.
-    // Spotify track IDs are 22 chars; playlist IDs are also 22 chars.
-    // We check if a "type" is stored alongside the ID in the track object.
-    const trackObj = tracks[index];
-    const embedType = (trackObj?.type === 'playlist') ? 'playlist' : 'track';
-    iframe.src = `https://open.spotify.com/embed/${embedType}/${trackId}?utm_source=generator&theme=0`;
+    if (iframeContainer) iframeContainer.style.display = 'block';
+    
+    const embedType = (track?.type === 'playlist') ? 'playlist' : 'track';
+    const uri = `spotify:${embedType}:${trackId}`;
+    
+    if (embedController) {
+      embedController.loadUri(uri);
+      embedController.play();
+    } else {
+      queuedTrackUri = uri;
+    }
   }
 
   // Highlight active track in list
@@ -159,7 +202,8 @@ function initTierButtons() {
       currentTrackIndex = -1;
 
       // Reset embed
-      document.getElementById('spotifyIframe').style.display      = 'none';
+      const iframeContainer = document.getElementById('iframeContainer');
+      if (iframeContainer) iframeContainer.style.display = 'none';
       document.getElementById('embedPlaceholder').style.display   = 'flex';
       document.getElementById('embedPlaceholder').innerHTML = `
         <span class="embed-placeholder-icon">▶</span>
