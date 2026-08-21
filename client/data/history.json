@@ -1,0 +1,12 @@
+{
+  "id": "history",
+  "name": "History",
+  "icon": "\ud83d\udcdc",
+  "color": "#00674F",
+  "description": "Historical events, causes, and consequences.",
+  "topics": [],
+  "totalProgress": 0,
+  "totalNotes": 0,
+  "totalFlashcards": 0,
+  "totalQuestions": 0
+}

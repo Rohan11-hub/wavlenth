@@ -1,0 +1,12 @@
+{
+  "id": "geography",
+  "name": "Geography",
+  "icon": "\ud83c\udf0d",
+  "color": "#00674F",
+  "description": "Physical and human geography, environments.",
+  "topics": [],
+  "totalProgress": 0,
+  "totalNotes": 0,
+  "totalFlashcards": 0,
+  "totalQuestions": 0
+}

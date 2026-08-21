@@ -2,35 +2,35 @@
   "subjects": [
     {
       "id": "mathematics",
-      "name": "Mathematics",
+      "name": "Mathematics (Extended)",
       "icon": "\ud83d\udcd0",
       "color": "#00674F",
       "description": "Master numbers, algebra, geometry, and statistics for IGCSE Mathematics."
     },
     {
       "id": "physics",
-      "name": "Physics",
+      "name": "Physics (Supplement)",
       "icon": "\u26a1",
       "color": "#00674F",
       "description": "Explore forces, energy, waves, electricity, and the universe."
     },
     {
       "id": "chemistry",
-      "name": "Chemistry",
+      "name": "Chemistry (Extended)",
       "icon": "\ud83e\uddea",
       "color": "#00674F",
       "description": "Atoms, bonding, reactions, acids, and organic chemistry."
     },
     {
       "id": "biology",
-      "name": "Biology",
+      "name": "Biology (Extended)",
       "icon": "\ud83e\uddec",
       "color": "#00674F",
       "description": "Cells, genetics, ecology, human physiology, and plant biology."
     },
     {
       "id": "english",
-      "name": "English",
+      "name": "English Language 0500",
       "icon": "\ud83d\udcda",
       "color": "#00674F",
       "description": "Literature analysis, language techniques, and writing skills."
@@ -55,6 +55,62 @@
       "icon": "\ud83d\udcbb",
       "color": "#00674F",
       "description": "Programming, data representation, algorithms, and computer systems."
+    },
+    {
+      "id": "ict",
+      "name": "ICT",
+      "icon": "\ud83d\udda5",
+      "color": "#00674F",
+      "description": "Information and Communication Technology."
+    },
+    {
+      "id": "german",
+      "name": "German",
+      "icon": "\ud83c\udde9\ud83c\uddea",
+      "color": "#00674F",
+      "description": "German language, vocabulary, and grammar."
+    },
+    {
+      "id": "spanish",
+      "name": "Spanish",
+      "icon": "\ud83c\uddea\ud83c\uddf8",
+      "color": "#00674F",
+      "description": "Spanish language, vocabulary, and grammar."
+    },
+    {
+      "id": "french",
+      "name": "French",
+      "icon": "\ud83c\uddeb\ud83c\uddf7",
+      "color": "#00674F",
+      "description": "French language, vocabulary, and grammar."
+    },
+    {
+      "id": "history",
+      "name": "History",
+      "icon": "\ud83d\udcdc",
+      "color": "#00674F",
+      "description": "Historical events, causes, and consequences."
+    },
+    {
+      "id": "geography",
+      "name": "Geography",
+      "icon": "\ud83c\udf0d",
+      "color": "#00674F",
+      "description": "Physical and human geography, environments."
+    },
+    {
+      "id": "global-perspectives",
+      "name": "Global Perspectives",
+      "icon": "\ud83c\udf0e",
+      "color": "#00674F",
+      "description": "Investigating and exploring global issues."
+    },
+    {
+      "id": "environmental-management",
+      "name": "Environmental Management",
+      "icon": "\ud83c\udf3f",
+      "color": "#00674F",
+      "description": "Understanding environmental issues and management."
     }
   ]
 }
