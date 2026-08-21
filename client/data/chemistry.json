@@ -1,58 +1,690 @@
 {
   "id": "chemistry",
   "name": "Chemistry (Extended)",
-  "icon": "\ud83e\uddea",
+  "qualification": "Cambridge IGCSE 0620",
+  "icon": "🧪",
   "color": "#00674F",
   "description": "Atoms, bonding, reactions, acids, and organic chemistry.",
-  "topics": [
-    {
-      "id": "atoms",
-      "name": "Atoms & Elements",
-      "description": "Atomic structure, periodic table, and isotopes.",
-      "progress": 0,
-      "notesCount": 10,
-      "flashcardsCount": 20,
-      "questionsCount": 35
-    },
-    {
-      "id": "bonding",
-      "name": "Bonding",
-      "description": "Ionic, covalent, and metallic bonding with structures.",
-      "progress": 0,
-      "notesCount": 11,
-      "flashcardsCount": 22,
-      "questionsCount": 38
-    },
-    {
-      "id": "reactions",
-      "name": "Chemical Reactions",
-      "description": "Rates of reaction, energy changes, and redox.",
-      "progress": 0,
-      "notesCount": 12,
-      "flashcardsCount": 24,
-      "questionsCount": 42
-    },
-    {
-      "id": "acids",
-      "name": "Acids & Bases",
-      "description": "pH scale, neutralisation, and salts.",
-      "progress": 0,
-      "notesCount": 9,
-      "flashcardsCount": 18,
-      "questionsCount": 32
-    },
-    {
-      "id": "organic",
-      "name": "Organic Chemistry",
-      "description": "Hydrocarbons, alcohols, and polymers.",
-      "progress": 0,
-      "notesCount": 10,
-      "flashcardsCount": 20,
-      "questionsCount": 36
-    }
-  ],
   "totalProgress": 0,
-  "totalNotes": 52,
-  "totalFlashcards": 104,
-  "totalQuestions": 183
+  "units": [
+    {
+      "id": "chem-unit-1",
+      "code": "1",
+      "title": "States of Matter",
+      "exercises": [
+        {
+          "id": "chem-1-1",
+          "code": "1.1",
+          "title": "Solids, Liquids and Gases",
+          "subtopics": [
+            { "id": "chem-1-1-1", "code": "1.1 C1", "title": "Distinguishing properties of solids, liquids and gases" },
+            { "id": "chem-1-1-2", "code": "1.1 C2", "title": "Particle structures of solids, liquids and gases" },
+            { "id": "chem-1-1-3", "code": "1.1 C3", "title": "Changes of state: melting, boiling, evaporating, freezing, condensing" },
+            { "id": "chem-1-1-4", "code": "1.1 C4", "title": "Effects of temperature and pressure on gas volume" },
+            { "id": "chem-1-1-5", "code": "1.1 S5", "title": "Kinetic particle theory and heating/cooling curves (Supplement)" },
+            { "id": "chem-1-1-6", "code": "1.1 S6", "title": "Kinetic particle theory: effects of temperature and pressure on gas volume (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-1-2",
+          "code": "1.2",
+          "title": "Diffusion",
+          "subtopics": [
+            { "id": "chem-1-2-1", "code": "1.2 C1", "title": "Diffusion in terms of kinetic particle theory" },
+            { "id": "chem-1-2-2", "code": "1.2 S2", "title": "Effect of relative molecular mass on rate of diffusion (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-2",
+      "code": "2",
+      "title": "Atoms, Elements and Compounds",
+      "exercises": [
+        {
+          "id": "chem-2-1",
+          "code": "2.1",
+          "title": "Elements, Compounds and Mixtures",
+          "subtopics": [
+            { "id": "chem-2-1-1", "code": "2.1 C1", "title": "Differences between elements, compounds and mixtures" }
+          ]
+        },
+        {
+          "id": "chem-2-2",
+          "code": "2.2",
+          "title": "Atomic Structure and the Periodic Table",
+          "subtopics": [
+            { "id": "chem-2-2-1", "code": "2.2 C1", "title": "Structure of the atom: nucleus, protons, neutrons, electrons" },
+            { "id": "chem-2-2-2", "code": "2.2 C2", "title": "Relative charges and masses of proton, neutron, electron" },
+            { "id": "chem-2-2-3", "code": "2.2 C3", "title": "Proton number / atomic number" },
+            { "id": "chem-2-2-4", "code": "2.2 C4", "title": "Mass number / nucleon number" },
+            { "id": "chem-2-2-5", "code": "2.2 C5", "title": "Electronic configuration of elements and ions (Z=1–20)" },
+            { "id": "chem-2-2-6", "code": "2.2 C6", "title": "Noble gases, group number and outer shell electrons, period number and electron shells" }
+          ]
+        },
+        {
+          "id": "chem-2-3",
+          "code": "2.3",
+          "title": "Isotopes",
+          "subtopics": [
+            { "id": "chem-2-3-1", "code": "2.3 C1", "title": "Definition of isotopes" },
+            { "id": "chem-2-3-2", "code": "2.3 C2", "title": "Symbols for atoms and ions" },
+            { "id": "chem-2-3-3", "code": "2.3 S3", "title": "Same chemical properties of isotopes (Supplement)" },
+            { "id": "chem-2-3-4", "code": "2.3 S4", "title": "Calculating relative atomic mass from isotope data (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-2-4",
+          "code": "2.4",
+          "title": "Ions and Ionic Bonds",
+          "subtopics": [
+            { "id": "chem-2-4-1", "code": "2.4 C1", "title": "Formation of cations and anions" },
+            { "id": "chem-2-4-2", "code": "2.4 C2", "title": "Ionic bond definition" },
+            { "id": "chem-2-4-3", "code": "2.4 C3", "title": "Formation of ionic bonds: Group I and Group VII (dot-and-cross)" },
+            { "id": "chem-2-4-4", "code": "2.4 C4", "title": "Properties of ionic compounds: melting points, electrical conductivity" },
+            { "id": "chem-2-4-5", "code": "2.4 S5", "title": "Giant lattice structure of ionic compounds (Supplement)" },
+            { "id": "chem-2-4-6", "code": "2.4 S6", "title": "Ionic bond formation: metallic and non-metallic elements (Supplement)" },
+            { "id": "chem-2-4-7", "code": "2.4 S7", "title": "Explaining ionic properties from structure and bonding (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-2-5",
+          "code": "2.5",
+          "title": "Simple Molecules and Covalent Bonds",
+          "subtopics": [
+            { "id": "chem-2-5-1", "code": "2.5 C1", "title": "Covalent bond definition" },
+            { "id": "chem-2-5-2", "code": "2.5 C2", "title": "Covalent bonds in H₂, Cl₂, H₂O, CH₄, NH₃, HCl (dot-and-cross)" },
+            { "id": "chem-2-5-3", "code": "2.5 C3", "title": "Properties of simple molecular compounds" },
+            { "id": "chem-2-5-4", "code": "2.5 S4", "title": "Covalent bonds in CH₃OH, C₂H₄, O₂, CO₂, N₂ (Supplement)" },
+            { "id": "chem-2-5-5", "code": "2.5 S5", "title": "Explaining simple molecular properties from bonding (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-2-6",
+          "code": "2.6",
+          "title": "Giant Covalent Structures",
+          "subtopics": [
+            { "id": "chem-2-6-1", "code": "2.6 C1", "title": "Giant covalent structures: graphite and diamond" },
+            { "id": "chem-2-6-2", "code": "2.6 C2", "title": "Uses of graphite and diamond related to structure" },
+            { "id": "chem-2-6-3", "code": "2.6 S3", "title": "Giant covalent structure of SiO₂ (Supplement)" },
+            { "id": "chem-2-6-4", "code": "2.6 S4", "title": "Similarity in properties: diamond and SiO₂ (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-2-7",
+          "code": "2.7",
+          "title": "Metallic Bonding",
+          "subtopics": [
+            { "id": "chem-2-7-1", "code": "2.7 S1", "title": "Metallic bonding: positive ions and delocalised electrons (Supplement)" },
+            { "id": "chem-2-7-2", "code": "2.7 S2", "title": "Explaining metallic properties: conductivity, malleability, ductility (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-3",
+      "code": "3",
+      "title": "Stoichiometry",
+      "exercises": [
+        {
+          "id": "chem-3-1",
+          "code": "3.1",
+          "title": "Formulae",
+          "subtopics": [
+            { "id": "chem-3-1-1", "code": "3.1 C1", "title": "Formulae of elements and compounds" },
+            { "id": "chem-3-1-2", "code": "3.1 C2", "title": "Molecular formula definition" },
+            { "id": "chem-3-1-3", "code": "3.1 C3", "title": "Deducing formula from models or diagrams" },
+            { "id": "chem-3-1-4", "code": "3.1 C4", "title": "Word and symbol equations with state symbols" },
+            { "id": "chem-3-1-5", "code": "3.1 S5", "title": "Empirical formula definition (Supplement)" },
+            { "id": "chem-3-1-6", "code": "3.1 S6", "title": "Deducing ionic compound formula from ion charges (Supplement)" },
+            { "id": "chem-3-1-7", "code": "3.1 S7", "title": "Constructing ionic equations (Supplement)" },
+            { "id": "chem-3-1-8", "code": "3.1 S8", "title": "Deducing symbol equations from information (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-3-2",
+          "code": "3.2",
+          "title": "Relative Masses of Atoms and Molecules",
+          "subtopics": [
+            { "id": "chem-3-2-1", "code": "3.2 C1", "title": "Relative atomic mass, Ar" },
+            { "id": "chem-3-2-2", "code": "3.2 C2", "title": "Relative molecular mass, Mr, and relative formula mass" },
+            { "id": "chem-3-2-3", "code": "3.2 C3", "title": "Calculating reacting masses in simple proportions" }
+          ]
+        },
+        {
+          "id": "chem-3-3",
+          "code": "3.3",
+          "title": "The Mole and the Avogadro Constant",
+          "subtopics": [
+            { "id": "chem-3-3-1", "code": "3.3 C1", "title": "Concentration in g/dm³ or mol/dm³" },
+            { "id": "chem-3-3-2", "code": "3.3 S2", "title": "The mole and Avogadro constant (Supplement)" },
+            { "id": "chem-3-3-3", "code": "3.3 S3", "title": "Mole calculations: mass, molar mass, particles (Supplement)" },
+            { "id": "chem-3-3-4", "code": "3.3 S4", "title": "Molar gas volume at r.t.p. (Supplement)" },
+            { "id": "chem-3-3-5", "code": "3.3 S5", "title": "Stoichiometric calculations: reacting masses, limiting reactants, volumes, concentrations (Supplement)" },
+            { "id": "chem-3-3-6", "code": "3.3 S6", "title": "Titration calculations (Supplement)" },
+            { "id": "chem-3-3-7", "code": "3.3 S7", "title": "Empirical and molecular formulae calculations (Supplement)" },
+            { "id": "chem-3-3-8", "code": "3.3 S8", "title": "Percentage yield, composition, purity (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-4",
+      "code": "4",
+      "title": "Electrochemistry",
+      "exercises": [
+        {
+          "id": "chem-4-1",
+          "code": "4.1",
+          "title": "Electrolysis",
+          "subtopics": [
+            { "id": "chem-4-1-1", "code": "4.1 C1", "title": "Definition of electrolysis" },
+            { "id": "chem-4-1-2", "code": "4.1 C2", "title": "Identifying anode, cathode and electrolyte" },
+            { "id": "chem-4-1-3", "code": "4.1 C3", "title": "Electrolysis of molten lead(II) bromide, NaCl(aq), dilute H₂SO₄" },
+            { "id": "chem-4-1-4", "code": "4.1 C4", "title": "Products at cathode (metals/H₂) and anode (non-metals)" },
+            { "id": "chem-4-1-5", "code": "4.1 C5", "title": "Predicting products for binary compounds in molten state" },
+            { "id": "chem-4-1-6", "code": "4.1 C6", "title": "Electroplating to improve appearance and corrosion resistance" },
+            { "id": "chem-4-1-7", "code": "4.1 C7", "title": "Describing electroplating" },
+            { "id": "chem-4-1-8", "code": "4.1 S8", "title": "Charge transfer during electrolysis (Supplement)" },
+            { "id": "chem-4-1-9", "code": "4.1 S9", "title": "Electrolysis of CuSO₄(aq) with inert and copper electrodes (Supplement)" },
+            { "id": "chem-4-1-10", "code": "4.1 S10", "title": "Predicting products for halide compounds in aqueous solution (Supplement)" },
+            { "id": "chem-4-1-11", "code": "4.1 S11", "title": "Ionic half-equations at anode (oxidation) and cathode (reduction) (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-4-2",
+          "code": "4.2",
+          "title": "Hydrogen–Oxygen Fuel Cells",
+          "subtopics": [
+            { "id": "chem-4-2-1", "code": "4.2 C1", "title": "Hydrogen–oxygen fuel cell: produces electricity with water as product" },
+            { "id": "chem-4-2-2", "code": "4.2 S2", "title": "Advantages/disadvantages of fuel cells vs petrol engines (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-5",
+      "code": "5",
+      "title": "Chemical Energetics",
+      "exercises": [
+        {
+          "id": "chem-5-1",
+          "code": "5.1",
+          "title": "Exothermic and Endothermic Reactions",
+          "subtopics": [
+            { "id": "chem-5-1-1", "code": "5.1 C1", "title": "Exothermic reactions: thermal energy to surroundings, temperature increase" },
+            { "id": "chem-5-1-2", "code": "5.1 C2", "title": "Endothermic reactions: thermal energy from surroundings, temperature decrease" },
+            { "id": "chem-5-1-3", "code": "5.1 C3", "title": "Interpreting reaction pathway diagrams" },
+            { "id": "chem-5-1-4", "code": "5.1 S4", "title": "Enthalpy change ΔH: negative (exo) and positive (endo) (Supplement)" },
+            { "id": "chem-5-1-5", "code": "5.1 S5", "title": "Activation energy Ea definition (Supplement)" },
+            { "id": "chem-5-1-6", "code": "5.1 S6", "title": "Drawing and labelling reaction pathway diagrams (Supplement)" },
+            { "id": "chem-5-1-7", "code": "5.1 S7", "title": "Bond breaking (endothermic) and bond making (exothermic) (Supplement)" },
+            { "id": "chem-5-1-8", "code": "5.1 S8", "title": "Calculating enthalpy change using bond energies (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-6",
+      "code": "6",
+      "title": "Chemical Reactions",
+      "exercises": [
+        {
+          "id": "chem-6-1",
+          "code": "6.1",
+          "title": "Physical and Chemical Changes",
+          "subtopics": [
+            { "id": "chem-6-1-1", "code": "6.1 C1", "title": "Identifying and describing differences between physical and chemical changes" }
+          ]
+        },
+        {
+          "id": "chem-6-2",
+          "code": "6.2",
+          "title": "Rate of Reaction",
+          "subtopics": [
+            { "id": "chem-6-2-1", "code": "6.2 C1", "title": "Effects on rate: concentration, pressure, surface area, temperature, catalyst" },
+            { "id": "chem-6-2-2", "code": "6.2 C2", "title": "Catalyst increases rate and is unchanged" },
+            { "id": "chem-6-2-3", "code": "6.2 C3", "title": "Practical methods for investigating rate of reaction" },
+            { "id": "chem-6-2-4", "code": "6.2 C4", "title": "Interpreting rate of reaction graphs" },
+            { "id": "chem-6-2-5", "code": "6.2 S5", "title": "Collision theory (Supplement)" },
+            { "id": "chem-6-2-6", "code": "6.2 S6", "title": "Explaining rate factors using collision theory (Supplement)" },
+            { "id": "chem-6-2-7", "code": "6.2 S7", "title": "Catalyst decreases activation energy Ea (Supplement)" },
+            { "id": "chem-6-2-8", "code": "6.2 S8", "title": "Evaluating practical methods for investigating rate (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-6-3",
+          "code": "6.3",
+          "title": "Reversible Reactions and Equilibrium",
+          "subtopics": [
+            { "id": "chem-6-3-1", "code": "6.3 C1", "title": "Reversible reactions and the ⇌ symbol" },
+            { "id": "chem-6-3-2", "code": "6.3 C2", "title": "Effect of heat on hydrated/anhydrous compounds (CuSO₄, CoCl₂)" },
+            { "id": "chem-6-3-3", "code": "6.3 S3", "title": "Dynamic equilibrium definition (Supplement)" },
+            { "id": "chem-6-3-4", "code": "6.3 S4", "title": "Effect of temperature, pressure, concentration and catalyst on equilibrium (Supplement)" },
+            { "id": "chem-6-3-5", "code": "6.3 S5", "title": "Haber process: equation and conditions (Supplement)" },
+            { "id": "chem-6-3-6", "code": "6.3 S6", "title": "Sources of H₂ and N₂ in the Haber process (Supplement)" },
+            { "id": "chem-6-3-7", "code": "6.3 S7", "title": "Haber process conditions: 450°C, 200 atm, iron catalyst (Supplement)" },
+            { "id": "chem-6-3-8", "code": "6.3 S8", "title": "Contact process: SO₂ to SO₃ equation (Supplement)" },
+            { "id": "chem-6-3-9", "code": "6.3 S9", "title": "Sources of SO₂ and O₂ in the Contact process (Supplement)" },
+            { "id": "chem-6-3-10", "code": "6.3 S10", "title": "Contact process conditions: 450°C, 2 atm, V₂O₅ catalyst (Supplement)" },
+            { "id": "chem-6-3-11", "code": "6.3 S11", "title": "Explaining conditions in Haber and Contact processes (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-6-4",
+          "code": "6.4",
+          "title": "Redox",
+          "subtopics": [
+            { "id": "chem-6-4-1", "code": "6.4 C1", "title": "Roman numerals for oxidation numbers" },
+            { "id": "chem-6-4-2", "code": "6.4 C2", "title": "Redox: simultaneous oxidation and reduction" },
+            { "id": "chem-6-4-3", "code": "6.4 C3", "title": "Oxidation as gain of oxygen; reduction as loss of oxygen" },
+            { "id": "chem-6-4-4", "code": "6.4 C4", "title": "Identifying redox reactions involving gain/loss of oxygen" },
+            { "id": "chem-6-4-5", "code": "6.4 C5", "title": "Identifying oxidation and reduction in redox reactions" },
+            { "id": "chem-6-4-6", "code": "6.4 S6", "title": "Oxidation in terms of electron loss / oxidation number increase (Supplement)" },
+            { "id": "chem-6-4-7", "code": "6.4 S7", "title": "Reduction in terms of electron gain / oxidation number decrease (Supplement)" },
+            { "id": "chem-6-4-8", "code": "6.4 S8", "title": "Redox in terms of electron transfer (Supplement)" },
+            { "id": "chem-6-4-9", "code": "6.4 S9", "title": "Identifying redox by oxidation number changes (Supplement)" },
+            { "id": "chem-6-4-10", "code": "6.4 S10", "title": "Identifying redox by colour changes (KMnO₄, KI) (Supplement)" },
+            { "id": "chem-6-4-11", "code": "6.4 S11", "title": "Oxidising agent definition (Supplement)" },
+            { "id": "chem-6-4-12", "code": "6.4 S12", "title": "Reducing agent definition (Supplement)" },
+            { "id": "chem-6-4-13", "code": "6.4 S13", "title": "Identifying oxidising and reducing agents (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-7",
+      "code": "7",
+      "title": "Acids, Bases and Salts",
+      "exercises": [
+        {
+          "id": "chem-7-1",
+          "code": "7.1",
+          "title": "Characteristic Properties of Acids and Bases",
+          "subtopics": [
+            { "id": "chem-7-1-1", "code": "7.1 C1", "title": "Acids reacting with metals, bases and carbonates" },
+            { "id": "chem-7-1-2", "code": "7.1 C2", "title": "Acids and indicators: litmus, thymolphthalein, methyl orange" },
+            { "id": "chem-7-1-3", "code": "7.1 C3", "title": "Bases as oxides/hydroxides; alkalis as soluble bases" },
+            { "id": "chem-7-1-4", "code": "7.1 C4", "title": "Bases reacting with acids and ammonium salts" },
+            { "id": "chem-7-1-5", "code": "7.1 C5", "title": "Alkalis and indicators: litmus, thymolphthalein, methyl orange" },
+            { "id": "chem-7-1-6", "code": "7.1 C6", "title": "H⁺ ions in acids and OH⁻ ions in alkalis" },
+            { "id": "chem-7-1-7", "code": "7.1 C7", "title": "Comparing hydrogen ion concentration using universal indicator and pH" },
+            { "id": "chem-7-1-8", "code": "7.1 C8", "title": "Neutralisation: H⁺(aq) + OH⁻(aq) → H₂O(l)" },
+            { "id": "chem-7-1-9", "code": "7.1 S9", "title": "Acids as proton donors; bases as proton acceptors (Supplement)" },
+            { "id": "chem-7-1-10", "code": "7.1 S10", "title": "Strong and weak acids (Supplement)" },
+            { "id": "chem-7-1-11", "code": "7.1 S11", "title": "HCl as strong acid (Supplement)" },
+            { "id": "chem-7-1-12", "code": "7.1 S12", "title": "Ethanoic acid as weak acid (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-7-2",
+          "code": "7.2",
+          "title": "Oxides",
+          "subtopics": [
+            { "id": "chem-7-2-1", "code": "7.2 C1", "title": "Classifying oxides as acidic (SO₂, CO₂) or basic (CuO, CaO)" },
+            { "id": "chem-7-2-2", "code": "7.2 S2", "title": "Amphoteric oxides definition (Supplement)" },
+            { "id": "chem-7-2-3", "code": "7.2 S3", "title": "Al₂O₃ and ZnO as amphoteric oxides (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-7-3",
+          "code": "7.3",
+          "title": "Preparation of Salts",
+          "subtopics": [
+            { "id": "chem-7-3-1", "code": "7.3 C1", "title": "Preparing soluble salts: titration, excess metal, excess base, excess carbonate" },
+            { "id": "chem-7-3-2", "code": "7.3 C2", "title": "General solubility rules for salts" },
+            { "id": "chem-7-3-3", "code": "7.3 C3", "title": "Hydrated and anhydrous substances" },
+            { "id": "chem-7-3-4", "code": "7.3 S4", "title": "Preparation of insoluble salts by precipitation (Supplement)" },
+            { "id": "chem-7-3-5", "code": "7.3 S5", "title": "Water of crystallisation: CuSO₄·5H₂O, CoCl₂·6H₂O (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-8",
+      "code": "8",
+      "title": "The Periodic Table",
+      "exercises": [
+        {
+          "id": "chem-8-1",
+          "code": "8.1",
+          "title": "Arrangement of Elements",
+          "subtopics": [
+            { "id": "chem-8-1-1", "code": "8.1 C1", "title": "Periodic Table: periods, groups, proton number order" },
+            { "id": "chem-8-1-2", "code": "8.1 C2", "title": "Metallic to non-metallic character across a period" },
+            { "id": "chem-8-1-3", "code": "8.1 C3", "title": "Group number and charge of ions" },
+            { "id": "chem-8-1-4", "code": "8.1 C4", "title": "Chemical properties of elements in same group" },
+            { "id": "chem-8-1-5", "code": "8.1 C5", "title": "Using Periodic Table position to predict properties" },
+            { "id": "chem-8-1-6", "code": "8.1 S6", "title": "Identifying trends in groups from given data (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-8-2",
+          "code": "8.2",
+          "title": "Group I Properties",
+          "subtopics": [
+            { "id": "chem-8-2-1", "code": "8.2 C1", "title": "Alkali metals (Li, Na, K): trends in melting point, density, reactivity" },
+            { "id": "chem-8-2-2", "code": "8.2 C2", "title": "Predicting properties of other Group I elements" }
+          ]
+        },
+        {
+          "id": "chem-8-3",
+          "code": "8.3",
+          "title": "Group VII Properties",
+          "subtopics": [
+            { "id": "chem-8-3-1", "code": "8.3 C1", "title": "Halogens (Cl, Br, I): trends in density and reactivity" },
+            { "id": "chem-8-3-2", "code": "8.3 C2", "title": "State and appearance of halogens at r.t.p." },
+            { "id": "chem-8-3-3", "code": "8.3 C3", "title": "Displacement reactions of halogens with halide ions" },
+            { "id": "chem-8-3-4", "code": "8.3 C4", "title": "Predicting properties of other Group VII elements" }
+          ]
+        },
+        {
+          "id": "chem-8-4",
+          "code": "8.4",
+          "title": "Transition Elements",
+          "subtopics": [
+            { "id": "chem-8-4-1", "code": "8.4 C1", "title": "Transition elements: high density, high melting points, coloured compounds, catalysts" },
+            { "id": "chem-8-4-2", "code": "8.4 S2", "title": "Variable oxidation numbers: Fe(II) and Fe(III) (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-8-5",
+          "code": "8.5",
+          "title": "Noble Gases",
+          "subtopics": [
+            { "id": "chem-8-5-1", "code": "8.5 C1", "title": "Noble gases: unreactive, monatomic; electronic configuration explanation" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-9",
+      "code": "9",
+      "title": "Metals",
+      "exercises": [
+        {
+          "id": "chem-9-1",
+          "code": "9.1",
+          "title": "Properties of Metals",
+          "subtopics": [
+            { "id": "chem-9-1-1", "code": "9.1 C1", "title": "Physical properties: thermal/electrical conductivity, malleability, ductility, melting points" },
+            { "id": "chem-9-1-2", "code": "9.1 C2", "title": "Chemical properties: reactions with dilute acids, water/steam, oxygen" }
+          ]
+        },
+        {
+          "id": "chem-9-2",
+          "code": "9.2",
+          "title": "Uses of Metals",
+          "subtopics": [
+            { "id": "chem-9-2-1", "code": "9.2 C1", "title": "Uses of aluminium: aircraft, cables, food containers; copper: electrical wiring" }
+          ]
+        },
+        {
+          "id": "chem-9-3",
+          "code": "9.3",
+          "title": "Alloys and Their Properties",
+          "subtopics": [
+            { "id": "chem-9-3-1", "code": "9.3 C1", "title": "Alloys: brass (Cu+Zn), stainless steel (Fe+Cr+Ni+C)" },
+            { "id": "chem-9-3-2", "code": "9.3 C2", "title": "Alloys: harder and stronger than pure metals" },
+            { "id": "chem-9-3-3", "code": "9.3 C3", "title": "Uses of alloys: stainless steel in cutlery" },
+            { "id": "chem-9-3-4", "code": "9.3 C4", "title": "Identifying alloys from structural diagrams" },
+            { "id": "chem-9-3-5", "code": "9.3 S5", "title": "Why alloys are harder: different sized atoms prevent layers sliding (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-9-4",
+          "code": "9.4",
+          "title": "Reactivity Series",
+          "subtopics": [
+            { "id": "chem-9-4-1", "code": "9.4 C1", "title": "Order of reactivity series: K, Na, Ca, Mg, Al, C, Zn, Fe, H, Cu, Ag, Au" },
+            { "id": "chem-9-4-2", "code": "9.4 C2", "title": "Reactions of metals with cold water, steam and dilute HCl" },
+            { "id": "chem-9-4-3", "code": "9.4 C3", "title": "Deducing order of reactivity from experimental results" },
+            { "id": "chem-9-4-4", "code": "9.4 S4", "title": "Relative reactivities: displacement reactions with aqueous ions (Supplement)" },
+            { "id": "chem-9-4-5", "code": "9.4 S5", "title": "Apparent unreactivity of aluminium due to oxide layer (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-9-5",
+          "code": "9.5",
+          "title": "Corrosion of Metals",
+          "subtopics": [
+            { "id": "chem-9-5-1", "code": "9.5 C1", "title": "Rusting: conditions required (iron/steel, oxygen, water)" },
+            { "id": "chem-9-5-2", "code": "9.5 C2", "title": "Barrier methods: painting, greasing, coating with plastic" },
+            { "id": "chem-9-5-3", "code": "9.5 C3", "title": "How barrier methods prevent rusting" },
+            { "id": "chem-9-5-4", "code": "9.5 S4", "title": "Galvanising: barrier method and sacrificial protection (Supplement)" },
+            { "id": "chem-9-5-5", "code": "9.5 S5", "title": "Sacrificial protection in terms of reactivity series and electron loss (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-9-6",
+          "code": "9.6",
+          "title": "Extraction of Metals",
+          "subtopics": [
+            { "id": "chem-9-6-1", "code": "9.6 C1", "title": "Ease of extraction related to reactivity series" },
+            { "id": "chem-9-6-2", "code": "9.6 C2", "title": "Extraction of iron in the blast furnace" },
+            { "id": "chem-9-6-3", "code": "9.6 C3", "title": "Main ore of aluminium (bauxite); extraction by electrolysis" },
+            { "id": "chem-9-6-4", "code": "9.6 S4", "title": "Symbol equations for iron extraction (Supplement)" },
+            { "id": "chem-9-6-5", "code": "9.6 S5", "title": "Extraction of aluminium from bauxite: cryolite, carbon anodes, electrode reactions (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-10",
+      "code": "10",
+      "title": "Chemistry of the Environment",
+      "exercises": [
+        {
+          "id": "chem-10-1",
+          "code": "10.1",
+          "title": "Water",
+          "subtopics": [
+            { "id": "chem-10-1-1", "code": "10.1 C1", "title": "Chemical tests for water: anhydrous CoCl₂ and CuSO₄" },
+            { "id": "chem-10-1-2", "code": "10.1 C2", "title": "Testing purity of water: melting point and boiling point" },
+            { "id": "chem-10-1-3", "code": "10.1 C3", "title": "Distilled water vs tap water in practical chemistry" },
+            { "id": "chem-10-1-4", "code": "10.1 C4", "title": "Substances in water from natural sources" },
+            { "id": "chem-10-1-5", "code": "10.1 C5", "title": "Beneficial substances in water" },
+            { "id": "chem-10-1-6", "code": "10.1 C6", "title": "Potentially harmful substances in water" },
+            { "id": "chem-10-1-7", "code": "10.1 C7", "title": "Treatment of domestic water supply: sedimentation, filtration, carbon, chlorination" }
+          ]
+        },
+        {
+          "id": "chem-10-2",
+          "code": "10.2",
+          "title": "Fertilisers",
+          "subtopics": [
+            { "id": "chem-10-2-1", "code": "10.2 C1", "title": "Ammonium salts and nitrates as fertilisers" },
+            { "id": "chem-10-2-2", "code": "10.2 C2", "title": "NPK fertilisers: nitrogen, phosphorus, potassium" }
+          ]
+        },
+        {
+          "id": "chem-10-3",
+          "code": "10.3",
+          "title": "Air Quality and Climate",
+          "subtopics": [
+            { "id": "chem-10-3-1", "code": "10.3 C1", "title": "Composition of clean, dry air: ~78% N₂, ~21% O₂, remainder noble gases and CO₂" },
+            { "id": "chem-10-3-2", "code": "10.3 C2", "title": "Sources of air pollutants: CO₂, CO, particulates, CH₄, NOₓ, SO₂" },
+            { "id": "chem-10-3-3", "code": "10.3 C3", "title": "Adverse effects of air pollutants" },
+            { "id": "chem-10-3-4", "code": "10.3 C4", "title": "Strategies to reduce climate change and acid rain" },
+            { "id": "chem-10-3-5", "code": "10.3 C5", "title": "Photosynthesis: CO₂ + H₂O → glucose + O₂ (with chlorophyll and light)" },
+            { "id": "chem-10-3-6", "code": "10.3 C6", "title": "Word equation for photosynthesis" },
+            { "id": "chem-10-3-7", "code": "10.3 S7", "title": "Greenhouse effect: CO₂ and CH₄ causing global warming (Supplement)" },
+            { "id": "chem-10-3-8", "code": "10.3 S8", "title": "NOₓ formation in car engines and catalytic converter removal (Supplement)" },
+            { "id": "chem-10-3-9", "code": "10.3 S9", "title": "Symbol equation for photosynthesis (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-11",
+      "code": "11",
+      "title": "Organic Chemistry",
+      "exercises": [
+        {
+          "id": "chem-11-1",
+          "code": "11.1",
+          "title": "Formulae, Functional Groups and Terminology",
+          "subtopics": [
+            { "id": "chem-11-1-1", "code": "11.1 C1", "title": "Drawing and interpreting displayed formulae" },
+            { "id": "chem-11-1-2", "code": "11.1 C2", "title": "General formulae: alkanes, alkenes, alcohols, carboxylic acids" },
+            { "id": "chem-11-1-3", "code": "11.1 C3", "title": "Functional group definition" },
+            { "id": "chem-11-1-4", "code": "11.1 C4", "title": "Homologous series definition" },
+            { "id": "chem-11-1-5", "code": "11.1 C5", "title": "Saturated compounds: all C–C single bonds" },
+            { "id": "chem-11-1-6", "code": "11.1 C6", "title": "Unsaturated compounds: one or more C=C bonds" },
+            { "id": "chem-11-1-7", "code": "11.1 S7", "title": "Structural formula definition (Supplement)" },
+            { "id": "chem-11-1-8", "code": "11.1 S8", "title": "Structural isomers definition and examples (Supplement)" },
+            { "id": "chem-11-1-9", "code": "11.1 S9", "title": "General characteristics of a homologous series (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-11-2",
+          "code": "11.2",
+          "title": "Naming Organic Compounds",
+          "subtopics": [
+            { "id": "chem-11-2-1", "code": "11.2 C1", "title": "Name and draw: methane, ethane, ethene, ethanol, ethanoic acid and reaction products" },
+            { "id": "chem-11-2-2", "code": "11.2 C2", "title": "Identifying compound type from name or formula" },
+            { "id": "chem-11-2-3", "code": "11.2 S3", "title": "Naming and drawing structural/displayed formulae of unbranched compounds up to C4 (Supplement)" },
+            { "id": "chem-11-2-4", "code": "11.2 S4", "title": "Naming and drawing unbranched esters from C1–C4 alcohols and acids (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-11-3",
+          "code": "11.3",
+          "title": "Fuels",
+          "subtopics": [
+            { "id": "chem-11-3-1", "code": "11.3 C1", "title": "Fossil fuels: coal, natural gas, petroleum" },
+            { "id": "chem-11-3-2", "code": "11.3 C2", "title": "Methane as main constituent of natural gas" },
+            { "id": "chem-11-3-3", "code": "11.3 C3", "title": "Hydrocarbons: definition (H and C only)" },
+            { "id": "chem-11-3-4", "code": "11.3 C4", "title": "Petroleum as a mixture of hydrocarbons" },
+            { "id": "chem-11-3-5", "code": "11.3 C5", "title": "Separation of petroleum by fractional distillation" },
+            { "id": "chem-11-3-6", "code": "11.3 C6", "title": "Properties of fractions: chain length, volatility, boiling point, viscosity" },
+            { "id": "chem-11-3-7", "code": "11.3 C7", "title": "Uses of fractions: refinery gas, petrol, naphtha, kerosene, diesel, fuel oil, lubricating oil, bitumen" }
+          ]
+        },
+        {
+          "id": "chem-11-4",
+          "code": "11.4",
+          "title": "Alkanes",
+          "subtopics": [
+            { "id": "chem-11-4-1", "code": "11.4 C1", "title": "Alkanes: single covalent bonds, saturated hydrocarbons" },
+            { "id": "chem-11-4-2", "code": "11.4 C2", "title": "Properties of alkanes: generally unreactive except combustion and substitution" },
+            { "id": "chem-11-4-3", "code": "11.4 S3", "title": "Substitution reaction definition (Supplement)" },
+            { "id": "chem-11-4-4", "code": "11.4 S4", "title": "Substitution of alkanes with Cl₂: photochemical reaction, monosubstitution (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-11-5",
+          "code": "11.5",
+          "title": "Alkenes",
+          "subtopics": [
+            { "id": "chem-11-5-1", "code": "11.5 C1", "title": "Alkenes: C=C double bond, unsaturated hydrocarbons" },
+            { "id": "chem-11-5-2", "code": "11.5 C2", "title": "Cracking: manufacture of alkenes and H₂ from larger alkanes" },
+            { "id": "chem-11-5-3", "code": "11.5 C3", "title": "Reasons for cracking of larger alkane molecules" },
+            { "id": "chem-11-5-4", "code": "11.5 C4", "title": "Test to distinguish saturated/unsaturated hydrocarbons: aqueous bromine" },
+            { "id": "chem-11-5-5", "code": "11.5 S5", "title": "Addition reaction definition (Supplement)" },
+            { "id": "chem-11-5-6", "code": "11.5 S6", "title": "Addition reactions of alkenes: Br₂, H₂ (Ni), steam (acid catalyst) (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-11-6",
+          "code": "11.6",
+          "title": "Alcohols",
+          "subtopics": [
+            { "id": "chem-11-6-1", "code": "11.6 C1", "title": "Manufacture of ethanol: fermentation and catalytic addition of steam to ethene" },
+            { "id": "chem-11-6-2", "code": "11.6 C2", "title": "Combustion of ethanol" },
+            { "id": "chem-11-6-3", "code": "11.6 C3", "title": "Uses of ethanol: solvent and fuel" },
+            { "id": "chem-11-6-4", "code": "11.6 S4", "title": "Advantages and disadvantages of fermentation vs catalytic hydration (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-11-7",
+          "code": "11.7",
+          "title": "Carboxylic Acids",
+          "subtopics": [
+            { "id": "chem-11-7-1", "code": "11.7 C1", "title": "Reactions of ethanoic acid with metals, bases and carbonates" },
+            { "id": "chem-11-7-2", "code": "11.7 S2", "title": "Formation of ethanoic acid by oxidation of ethanol (Supplement)" },
+            { "id": "chem-11-7-3", "code": "11.7 S3", "title": "Esterification: carboxylic acid + alcohol → ester (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-11-8",
+          "code": "11.8",
+          "title": "Polymers",
+          "subtopics": [
+            { "id": "chem-11-8-1", "code": "11.8 C1", "title": "Polymers: large molecules from monomers" },
+            { "id": "chem-11-8-2", "code": "11.8 C2", "title": "Poly(ethene): addition polymerisation from ethene" },
+            { "id": "chem-11-8-3", "code": "11.8 C3", "title": "Plastics made from polymers" },
+            { "id": "chem-11-8-4", "code": "11.8 C4", "title": "Implications of plastic properties for disposal" },
+            { "id": "chem-11-8-5", "code": "11.8 C5", "title": "Environmental challenges: landfill, ocean accumulation, toxic gases from burning" },
+            { "id": "chem-11-8-6", "code": "11.8 S6", "title": "Repeat units and linkages in addition and condensation polymers (Supplement)" },
+            { "id": "chem-11-8-7", "code": "11.8 S7", "title": "Addition polymer structure from alkene and vice versa (Supplement)" },
+            { "id": "chem-11-8-8", "code": "11.8 S8", "title": "Condensation polymer structure: polyamides and polyesters (Supplement)" },
+            { "id": "chem-11-8-9", "code": "11.8 S9", "title": "Differences between addition and condensation polymerisation (Supplement)" },
+            { "id": "chem-11-8-10", "code": "11.8 S10", "title": "Structure of nylon and PET (Supplement)" },
+            { "id": "chem-11-8-11", "code": "11.8 S11", "title": "PET recycling: depolymerisation and re-polymerisation (Supplement)" },
+            { "id": "chem-11-8-12", "code": "11.8 S12", "title": "Proteins as natural polyamides from amino acid monomers (Supplement)" },
+            { "id": "chem-11-8-13", "code": "11.8 S13", "title": "Structure of proteins (Supplement)" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chem-unit-12",
+      "code": "12",
+      "title": "Experimental Techniques and Chemical Analysis",
+      "exercises": [
+        {
+          "id": "chem-12-1",
+          "code": "12.1",
+          "title": "Experimental Design",
+          "subtopics": [
+            { "id": "chem-12-1-1", "code": "12.1 C1", "title": "Apparatus for measuring time, temperature, mass and volume" },
+            { "id": "chem-12-1-2", "code": "12.1 C2", "title": "Advantages and disadvantages of experimental methods and apparatus" },
+            { "id": "chem-12-1-3", "code": "12.1 C3", "title": "Definitions: solvent, solute, solution, saturated solution, residue, filtrate" }
+          ]
+        },
+        {
+          "id": "chem-12-2",
+          "code": "12.2",
+          "title": "Acid–Base Titrations",
+          "subtopics": [
+            { "id": "chem-12-2-1", "code": "12.2 C1", "title": "Acid–base titration: burette, volumetric pipette, indicator" },
+            { "id": "chem-12-2-2", "code": "12.2 C2", "title": "Identifying end-point of a titration using an indicator" }
+          ]
+        },
+        {
+          "id": "chem-12-3",
+          "code": "12.3",
+          "title": "Chromatography",
+          "subtopics": [
+            { "id": "chem-12-3-1", "code": "12.3 C1", "title": "Paper chromatography to separate coloured mixtures" },
+            { "id": "chem-12-3-2", "code": "12.3 C2", "title": "Interpreting chromatograms: identifying unknowns, purity" },
+            { "id": "chem-12-3-3", "code": "12.3 S3", "title": "Chromatography for colourless substances using locating agent (Supplement)" },
+            { "id": "chem-12-3-4", "code": "12.3 S4", "title": "Rf value: calculation and use (Supplement)" }
+          ]
+        },
+        {
+          "id": "chem-12-4",
+          "code": "12.4",
+          "title": "Separation and Purification",
+          "subtopics": [
+            { "id": "chem-12-4-1", "code": "12.4 C1", "title": "Separation methods: solvent, filtration, crystallisation, simple/fractional distillation" },
+            { "id": "chem-12-4-2", "code": "12.4 C2", "title": "Suggesting suitable separation and purification techniques" },
+            { "id": "chem-12-4-3", "code": "12.4 C3", "title": "Identifying substances and assessing purity using melting/boiling points" }
+          ]
+        },
+        {
+          "id": "chem-12-5",
+          "code": "12.5",
+          "title": "Identification of Ions and Gases",
+          "subtopics": [
+            { "id": "chem-12-5-1", "code": "12.5 C1", "title": "Tests for anions: CO₃²⁻, Cl⁻/Br⁻/I⁻, NO₃⁻, SO₄²⁻, SO₃²⁻" },
+            { "id": "chem-12-5-2", "code": "12.5 C2", "title": "Tests for cations using NaOH(aq) and NH₃(aq): Al³⁺, NH₄⁺, Ca²⁺, Cr³⁺, Cu²⁺, Fe²⁺, Fe³⁺, Zn²⁺" },
+            { "id": "chem-12-5-3", "code": "12.5 C3", "title": "Tests for gases: NH₃, CO₂, Cl₂, H₂, O₂, SO₂" },
+            { "id": "chem-12-5-4", "code": "12.5 C4", "title": "Flame tests: Li⁺, Na⁺, K⁺, Ca²⁺, Ba²⁺, Cu²⁺" }
+          ]
+        }
+      ]
+    }
+  ]
 }

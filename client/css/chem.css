@@ -1,0 +1,410 @@
+/* ============================================
+   CHEM.CSS — Wavelength
+   Styles for Chemistry curriculum pages:
+   chem-subject, chem-unit, chem-exercise,
+   chem-subtopic
+============================================ */
+
+/* ── Variables ─────────────────────────────── */
+:root {
+  --chem: #00674F;
+  --chem-dim: #00674F22;
+  --chem-supp: #7C5CBF;
+  --chem-supp-dim: #7C5CBF22;
+}
+
+/* ── Breadcrumb ─────────────────────────────── */
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted, #A3A3A3);
+  margin-bottom: 28px;
+}
+
+.breadcrumb a {
+  color: var(--muted, #A3A3A3);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.breadcrumb a:hover {
+  color: var(--chem);
+}
+
+.breadcrumb-sep {
+  color: var(--border, #3A3A3A);
+  font-size: 14px;
+}
+
+.breadcrumb-current {
+  color: var(--text, #FFFFFF);
+  font-weight: 500;
+}
+
+/* ── Subject Header ─────────────────────────── */
+.chem-subject-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--card, #252525);
+  border: 1px solid var(--chem);
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+}
+
+.chem-subject-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+}
+
+.chem-subject-info h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: var(--text, #FFFFFF);
+  margin-bottom: 4px;
+}
+
+.chem-qualification {
+  font-size: 13px;
+  color: var(--chem);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.chem-description {
+  font-size: 14px;
+  color: var(--muted, #A3A3A3);
+  line-height: 1.5;
+}
+
+/* ── Units Section ──────────────────────────── */
+.chem-units-section {
+  margin-bottom: 32px;
+}
+
+.chem-units-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Unit Card ──────────────────────────────── */
+.chem-unit-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card, #252525);
+  border: 1px solid var(--border, #3A3A3A);
+  border-radius: 16px;
+  padding: 20px 28px;
+  text-decoration: none;
+  color: var(--text, #FFFFFF);
+  transition: all 0.25s ease;
+  gap: 16px;
+}
+
+.chem-unit-card:hover {
+  border-color: var(--chem);
+  background: var(--chem-dim);
+  transform: translateX(4px);
+}
+
+.chem-unit-card-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chem-unit-card-code {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 1px;
+  color: var(--chem);
+  background: var(--chem-dim);
+  border-radius: 10px;
+  padding: 8px 14px;
+  flex-shrink: 0;
+  min-width: 48px;
+  text-align: center;
+}
+
+.chem-unit-card-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text, #FFFFFF);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chem-unit-card-meta {
+  font-size: 12px;
+  color: var(--muted, #A3A3A3);
+  margin-top: 4px;
+}
+
+.chem-unit-card-arrow {
+  font-size: 13px;
+  color: var(--chem);
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: transform 0.2s;
+}
+
+.chem-unit-card:hover .chem-unit-card-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Unit Header (unit page) ────────────────── */
+.chem-unit-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: var(--card, #252525);
+  border: 1px solid var(--chem);
+  border-radius: 20px;
+  padding: 28px 32px;
+  margin-bottom: 28px;
+}
+
+.chem-unit-code-badge {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 2px;
+  color: var(--chem);
+  background: var(--chem-dim);
+  border-radius: 12px;
+  padding: 12px 20px;
+  flex-shrink: 0;
+  min-width: 60px;
+  text-align: center;
+}
+
+.chem-unit-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: var(--text, #FFFFFF);
+  margin-bottom: 4px;
+}
+
+.chem-unit-subtitle {
+  font-size: 13px;
+  color: var(--muted, #A3A3A3);
+}
+
+/* ── Exercises Section ──────────────────────── */
+.chem-exercises-section {
+  margin-bottom: 32px;
+}
+
+.chem-exercises-list,
+.chem-subtopics-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ── Exercise Card ──────────────────────────── */
+.chem-exercise-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card, #252525);
+  border: 1px solid var(--border, #3A3A3A);
+  border-radius: 14px;
+  padding: 18px 24px;
+  text-decoration: none;
+  color: var(--text, #FFFFFF);
+  transition: all 0.25s ease;
+  gap: 16px;
+}
+
+.chem-exercise-card:hover {
+  border-color: var(--chem);
+  background: var(--chem-dim);
+  transform: translateX(4px);
+}
+
+.chem-exercise-card-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chem-exercise-card-code {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--chem);
+  background: var(--chem-dim);
+  border-radius: 8px;
+  padding: 6px 12px;
+  flex-shrink: 0;
+  min-width: 44px;
+  text-align: center;
+}
+
+.chem-exercise-card-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text, #FFFFFF);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chem-exercise-card-meta {
+  font-size: 12px;
+  color: var(--muted, #A3A3A3);
+  margin-top: 3px;
+}
+
+.chem-exercise-card-arrow {
+  font-size: 13px;
+  color: var(--chem);
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: transform 0.2s;
+}
+
+.chem-exercise-card:hover .chem-exercise-card-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Subtopic Card ──────────────────────────── */
+.chem-subtopic-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card, #252525);
+  border: 1px solid var(--border, #3A3A3A);
+  border-radius: 12px;
+  padding: 16px 22px;
+  text-decoration: none;
+  color: var(--text, #FFFFFF);
+  transition: all 0.22s ease;
+  gap: 16px;
+}
+
+.chem-subtopic-card:hover {
+  border-color: var(--chem);
+  background: var(--chem-dim);
+  transform: translateX(4px);
+}
+
+.chem-subtopic-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+  min-width: 0;
+}
+
+.chem-subtopic-card-code {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--chem);
+  background: var(--chem-dim);
+  border-radius: 6px;
+  padding: 4px 10px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.chem-supp-badge {
+  color: var(--chem-supp);
+  background: var(--chem-supp-dim);
+}
+
+.chem-subtopic-card:has(.chem-supp-badge):hover {
+  border-color: var(--chem-supp);
+  background: var(--chem-supp-dim);
+}
+
+.chem-subtopic-card-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text, #FFFFFF);
+  line-height: 1.4;
+}
+
+.chem-subtopic-card-arrow {
+  font-size: 12px;
+  color: var(--chem);
+  font-weight: 600;
+  flex-shrink: 0;
+  white-space: nowrap;
+  transition: transform 0.2s;
+}
+
+.chem-subtopic-card:hover .chem-subtopic-card-arrow {
+  transform: translateX(4px);
+}
+
+/* ── Subtopic Code Label (in header) ───────── */
+.chem-subtopic-code-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+  color: var(--chem);
+  background: var(--chem-dim);
+  border-radius: 6px;
+  padding: 4px 12px;
+  display: inline-block;
+  margin-bottom: 8px;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 768px) {
+  .chem-subject-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .chem-unit-card,
+  .chem-exercise-card,
+  .chem-subtopic-card {
+    flex-wrap: wrap;
+    padding: 16px 18px;
+  }
+
+  .chem-unit-card-title,
+  .chem-exercise-card-title {
+    white-space: normal;
+  }
+
+  .chem-unit-header {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .breadcrumb {
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  .chem-unit-card-code,
+  .chem-exercise-card-code,
+  .chem-subtopic-card-code {
+    display: none;
+  }
+}
