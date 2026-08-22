@@ -185,7 +185,7 @@ body.sidebar-collapsed .sidebar-toggle {
 
 .sidebar-link[data-accent="leaderboard"]:hover,
 .sidebar-link[data-accent="leaderboard"].active {
-  color: #E11D74;
+  color: var(--accent-leaderboard);
 }
 
 .sidebar-link[data-accent="music"]:hover,

@@ -159,127 +159,200 @@ function wlShowToast(message) {
 }
 
 // ============================
-// MINI MUSIC PLAYER
-// Persistent across all app pages.
-// State stored in localStorage key: wl_miniplayer
-// Clicking redirects to playlist.html in same tab.
+// FLOATING MUSIC WIDGET
+// Persistent draggable portrait card across all app pages.
+// Collapses to a circle (←), expands back (→).
+// Real Spotify embed for continued playback.
+// Position saved to localStorage: wl_miniplayer_pos
+// UI state saved to localStorage: wl_miniplayer_ui
 // ============================
-function initMiniPlayer() {
-  // Only show on app pages (not login/signup/index)
-  const appPages = ['dashboard', 'music', 'playlist', 'subjects', 'subject', 'topic',
-                    'pomodoro', 'progress', 'leaderboard', 'settings', 'ai'];
-  const page = window.location.pathname.split('/').pop().replace('.html', '');
-  if (!appPages.includes(page)) return;
 
-  const state = getMiniPlayerState();
-  if (!state) return; // No track ever played
-
-  renderMiniPlayer(state);
-}
+const WL_MP_KEY   = 'wl_miniplayer';
+const WL_MP_POS   = 'wl_miniplayer_pos';
+const WL_MP_UI    = 'wl_miniplayer_ui'; // 'open' | 'collapsed'
 
 function getMiniPlayerState() {
-  try {
-    return JSON.parse(localStorage.getItem('wl_miniplayer') || 'null');
-  } catch { return null; }
+  try { return JSON.parse(localStorage.getItem(WL_MP_KEY) || 'null'); }
+  catch { return null; }
 }
 
-function renderMiniPlayer(state) {
-  if (window.WAVELENGTH_EXTENSION_INSTALLED) {
-    // Chrome Extension is handling playback
-    return;
-  }
+function initMiniPlayer() {
+  const appPages = [
+    'dashboard','music','playlist','subjects','subject','topic',
+    'pomodoro','progress','leaderboard','settings','ai',
+    'chem-subject','chem-unit','chem-exercise','chem-subtopic'
+  ];
+  const page = window.location.pathname.split('/').pop().replace('.html','');
+  if (!appPages.includes(page)) return;
+  const state = getMiniPlayerState();
+  if (!state) return;
+  renderMiniWidget(state);
+}
 
-  // Remove any existing player
-  document.getElementById('wlMiniPlayer')?.remove();
+function renderMiniWidget(state) {
+  document.getElementById('wlFloatPlayer')?.remove();
 
+  const savedPos    = (() => { try { return JSON.parse(localStorage.getItem(WL_MP_POS)||'null'); } catch { return null; } })();
+  const uiState     = localStorage.getItem(WL_MP_UI) || 'open';
   const isPlaceholder = state.isPlaceholder;
 
-  const bar = document.createElement('div');
-  bar.id = 'wlMiniPlayer';
-  bar.setAttribute('role', 'complementary');
-  bar.setAttribute('aria-label', 'Now Playing');
-  bar.style.cssText = `
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 9998;
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    padding: 10px 24px;
-    background: rgba(30, 30, 30, 0.95);
-    border-top: 1px solid rgba(255,51,51,0.25);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    box-shadow: 0 -4px 24px rgba(0,0,0,0.4);
-    cursor: pointer;
-    transition: background 0.2s ease;
-    font-family: var(--font-body, sans-serif);
+  const widget = document.createElement('div');
+  widget.id = 'wlFloatPlayer';
+  const R = savedPos ? savedPos.right  : '24px';
+  const B = savedPos ? savedPos.bottom : '24px';
+  widget.style.cssText = `
+    position:fixed; right:${R}; bottom:${B}; z-index:99990;
+    font-family:var(--font-body,'DM Sans',sans-serif);
+    user-select:none; touch-action:none;
+    transition:width .3s ease,height .3s ease,border-radius .3s ease;
   `;
 
-  bar.innerHTML = `
-    <div style="
-      width: 36px; height: 36px; border-radius: 8px; flex-shrink:0;
-      background: linear-gradient(135deg, #ff3333, #8B5CF6);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 1rem;
-    ">🎵</div>
-    <div style="flex:1; min-width:0; overflow:hidden;">
-      <div id="wlMpTitle" style="
-        font-size: 0.88rem; font-weight: 600; color: #fff;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-      ">${state.trackTitle}</div>
-      <div id="wlMpArtist" style="
-        font-size: 0.75rem; color: #A3A3A3; font-family: monospace;
-        white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        margin-top: 1px;
-      ">${state.trackArtist} · ${state.playlistName}</div>
-    </div>
-    ${!isPlaceholder ? `
-    <div style="flex-shrink:0; pointer-events:none;">
-      <iframe
-        src="https://open.spotify.com/embed/track/${state.trackId}?utm_source=generator&theme=0"
-        width="80" height="40"
-        frameborder="0"
-        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-        style="border-radius:6px; display:block; pointer-events:all;"
-        loading="lazy"
-      ></iframe>
-    </div>` : ''}
-    <div style="
-      flex-shrink:0; font-size: 0.72rem; color: #ff3333; font-family: monospace;
-      letter-spacing: 0.04em; white-space: nowrap;
-    ">Tap to open playlist →</div>
-    <button id="wlMpClose" aria-label="Close mini-player" style="
-      flex-shrink:0; background:none; border:none; cursor:pointer;
-      color:#A3A3A3; font-size:1rem; padding:4px 8px; border-radius:4px;
-      transition: color 0.2s;
-    ">✕</button>
-  `;
+  /* ── Build collapsed circle ── */
+  function buildCollapsed() {
+    widget.style.cssText += `
+      width:68px; height:68px; border-radius:50%; overflow:hidden;
+      background:linear-gradient(135deg,#ff3333 0%,#8B5CF6 100%);
+      box-shadow:0 8px 32px rgba(0,0,0,.55); cursor:grab;
+    `;
+    widget.innerHTML = `
+      <div id="wlFpCircleInner" style="width:100%;height:100%;display:flex;
+        align-items:center;justify-content:center;flex-direction:column;gap:2px;position:relative;">
+        <span style="font-size:1.6rem;line-height:1;">🎵</span>
+        <button id="wlFpExpand" title="Expand" style="
+          position:absolute;bottom:3px;right:3px;
+          width:20px;height:20px;border-radius:50%;
+          background:rgba(0,0,0,.5);border:none;cursor:pointer;
+          color:#fff;font-size:10px;display:flex;align-items:center;justify-content:center;
+        ">→</button>
+      </div>
+    `;
+  }
 
-  // Click bar → go to playlist (but not the close button or the iframe)
-  bar.addEventListener('click', (e) => {
-    if (e.target.closest('#wlMpClose') || e.target.tagName === 'IFRAME') return;
-    window.location.href = state.playlistUrl;
+  /* ── Build open card ── */
+  function buildOpen() {
+    widget.style.width        = '200px';
+    widget.style.height       = 'auto';
+    widget.style.borderRadius = '20px';
+    widget.style.overflow     = 'hidden';
+    widget.style.background   = 'rgba(18,18,18,.97)';
+    widget.style.boxShadow    = '0 12px 48px rgba(0,0,0,.65)';
+    widget.style.border       = '1px solid rgba(255,255,255,.08)';
+    widget.style.cursor       = 'grab';
+    widget.style.backdropFilter = 'blur(24px)';
+    widget.innerHTML = `
+      <div id="wlFpHandle" style="
+        background:linear-gradient(135deg,#ff3333 0%,#8B5CF6 100%);
+        padding:10px 12px 8px;
+        display:flex;align-items:center;justify-content:space-between;cursor:grab;
+      ">
+        <span style="font-size:1rem;">🎵</span>
+        <div style="display:flex;gap:4px;align-items:center;">
+          <button id="wlFpCollapse" title="Collapse" style="
+            background:rgba(0,0,0,.35);border:none;cursor:pointer;
+            color:#fff;width:22px;height:22px;border-radius:50%;
+            font-size:11px;display:flex;align-items:center;justify-content:center;
+          ">←</button>
+          <button id="wlFpClose" title="Close" style="
+            background:rgba(0,0,0,.35);border:none;cursor:pointer;
+            color:#fff;width:22px;height:22px;border-radius:50%;
+            font-size:13px;display:flex;align-items:center;justify-content:center;
+          ">✕</button>
+        </div>
+      </div>
+      <div style="padding:10px 12px 6px;">
+        <div id="wlFpTitle" style="
+          font-size:.8rem;font-weight:700;color:#fff;
+          white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+        ">${state.trackTitle}</div>
+        <div id="wlFpArtist" style="
+          font-size:.68rem;color:#A3A3A3;margin-top:2px;
+          white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:monospace;
+        ">${state.trackArtist} · ${state.playlistName}</div>
+      </div>
+      ${!isPlaceholder ? `
+      <div style="padding:0 10px 8px;">
+        <iframe
+          id="wlFpIframe"
+          src="https://open.spotify.com/embed/track/${state.trackId}?utm_source=generator&theme=0"
+          width="100%" height="80" frameborder="0"
+          allow="autoplay;clipboard-write;encrypted-media;fullscreen;picture-in-picture"
+          style="border-radius:10px;display:block;"
+          loading="lazy"
+        ></iframe>
+      </div>` : `
+      <div style="padding:4px 12px 10px;font-size:.68rem;color:#ff3333;font-family:monospace;text-align:center;">⚠ Placeholder track</div>`}
+      <a href="${state.playlistUrl}" style="
+        display:block;padding:8px 12px;
+        border-top:1px solid rgba(255,255,255,.06);
+        font-size:.68rem;color:#A3A3A3;font-family:monospace;
+        text-align:center;text-decoration:none;letter-spacing:.04em;
+        transition:color .2s;
+      " onmouseover="this.style.color='#fff'" onmouseout="this.style.color='#A3A3A3'">Open playlist →</a>
+    `;
+  }
+
+  /* ── Initial render ── */
+  if (uiState === 'collapsed') buildCollapsed();
+  else buildOpen();
+  document.body.appendChild(widget);
+
+  /* ── Bind buttons ── */
+  function bindBtns() {
+    widget.querySelector('#wlFpCollapse')?.addEventListener('click', e => {
+      e.stopPropagation();
+      localStorage.setItem(WL_MP_UI,'collapsed');
+      buildCollapsed();
+      bindBtns();
+    });
+    widget.querySelector('#wlFpExpand')?.addEventListener('click', e => {
+      e.stopPropagation();
+      localStorage.setItem(WL_MP_UI,'open');
+      buildOpen();
+      bindBtns();
+    });
+    widget.querySelector('#wlFpClose')?.addEventListener('click', e => {
+      e.stopPropagation();
+      widget.remove();
+      localStorage.removeItem(WL_MP_KEY);
+    });
+    widget.querySelector('#wlFpCircleInner')?.addEventListener('click', e => {
+      if (e.target.closest('#wlFpExpand')) return;
+      localStorage.setItem(WL_MP_UI,'open');
+      buildOpen();
+      bindBtns();
+    });
+  }
+  bindBtns();
+
+  /* ── Drag ── */
+  let dragging=false, sx,sy,sr,sb;
+  widget.addEventListener('mousedown', e => {
+    if (e.target.tagName==='IFRAME'||e.target.closest('a')||e.target.closest('button')) return;
+    dragging=true;
+    sx=e.clientX; sy=e.clientY;
+    sr=parseInt(widget.style.right)||24;
+    sb=parseInt(widget.style.bottom)||24;
+    widget.style.cursor='grabbing';
+    widget.style.transition='none';
+  });
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const nr = Math.max(0, Math.min(window.innerWidth-widget.offsetWidth,   sr+(sx-e.clientX)));
+    const nb = Math.max(0, Math.min(window.innerHeight-widget.offsetHeight, sb+(sy-e.clientY)));
+    widget.style.right=nr+'px'; widget.style.bottom=nb+'px';
+  });
+  document.addEventListener('mouseup', () => {
+    if (!dragging) return;
+    dragging=false;
+    widget.style.cursor='grab';
+    widget.style.transition='width .3s ease,height .3s ease,border-radius .3s ease';
+    localStorage.setItem(WL_MP_POS,JSON.stringify({right:widget.style.right,bottom:widget.style.bottom}));
   });
 
-  // Close button
-  bar.querySelector('#wlMpClose')?.addEventListener('click', (e) => {
-    e.stopPropagation();
-    bar.remove();
-    localStorage.removeItem('wl_miniplayer');
-  });
-
-  document.body.appendChild(bar);
-
-  // Add bottom padding to body content so the bar doesn't overlap content
-  document.body.style.paddingBottom = '68px';
-
-  // Expose refresh function for playlist.js to call
+  /* ── Refresh hook for playlist.js ── */
   window.wlMiniPlayerRefresh = () => {
     const s = getMiniPlayerState();
-    if (s) renderMiniPlayer(s);
+    if (s) renderMiniWidget(s);
   };
 }
 

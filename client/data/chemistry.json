@@ -3,7 +3,7 @@
   "name": "Chemistry (Extended)",
   "qualification": "Cambridge IGCSE 0620",
   "icon": "🧪",
-  "color": "#00674F",
+  "color": "var(--accent-primary)",
   "description": "Atoms, bonding, reactions, acids, and organic chemistry.",
   "totalProgress": 0,
   "units": [

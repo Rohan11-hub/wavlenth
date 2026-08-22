@@ -7,7 +7,8 @@
 
 redirectIfLoggedOut();
 
-const CHEM_COLOR = '#00674F';
+const CHEM_COLOR = getComputedStyle(document.documentElement)
+  .getPropertyValue('--accent-primary').trim() || '#00674F';
 
 async function loadChemistry() {
   try {
