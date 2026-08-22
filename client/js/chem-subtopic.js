@@ -29,6 +29,7 @@ async function loadSubtopic() {
     if (!subtopic) throw new Error('Subtopic not found');
 
     renderSubtopic(data, unit, exercise, subtopic);
+    loadSyllabusChecklist('chemistry', unitId, subtopicId);
   } catch (err) {
     console.error('[Chem Subtopic] Failed:', err);
     document.getElementById('loadingState').style.display = 'none';
@@ -123,6 +124,106 @@ function setupAITutor(subtopic, exercise, unit) {
 
   sendBtn.addEventListener('click', sendMessage);
   input.addEventListener('keydown', e => { if (e.key === 'Enter') sendMessage(); });
+}
+
+async function loadSyllabusChecklist(subject, unit, topic) {
+  const token = localStorage.getItem('wl_token');
+  if (!token) return;
+
+  try {
+    const res = await fetch(`/api/syllabus/${subject}/${unit}/${topic}`, {
+      headers: { 'Authorization': `Bearer ${token}` }
+    });
+    const data = await res.json();
+    
+    if (data.success && data.objectives.length > 0) {
+      document.getElementById('syllabusChecklist').style.display = 'block';
+      renderChecklist(data.objectives);
+    }
+  } catch (err) {
+    console.error('Failed to load syllabus checklist:', err);
+  }
+}
+
+function renderChecklist(objectives) {
+  const coreList = document.getElementById('coreList');
+  const suppList = document.getElementById('suppList');
+  const coreContainer = document.getElementById('coreObjectives');
+  const suppContainer = document.getElementById('suppObjectives');
+  
+  coreList.innerHTML = '';
+  suppList.innerHTML = '';
+  
+  let coreCount = 0;
+  let suppCount = 0;
+  let completedCount = 0;
+
+  objectives.forEach(obj => {
+    if (obj.completed) completedCount++;
+    
+    const div = document.createElement('div');
+    div.style.display = 'flex';
+    div.style.alignItems = 'flex-start';
+    div.style.gap = '12px';
+    div.style.cursor = 'pointer';
+    
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.checked = obj.completed;
+    checkbox.style.marginTop = '4px';
+    checkbox.style.cursor = 'pointer';
+    
+    const label = document.createElement('label');
+    label.style.cursor = 'pointer';
+    label.style.fontSize = '0.95rem';
+    label.style.color = obj.completed ? 'var(--text-dim)' : 'var(--text)';
+    label.style.textDecoration = obj.completed ? 'line-through' : 'none';
+    label.innerHTML = `<strong>${obj.objectiveNumber}</strong> ${escapeHtml(obj.objectiveText)}`;
+
+    // Add click handler
+    const toggle = async () => {
+      checkbox.checked = !checkbox.checked; // Optimistic UI
+      obj.completed = checkbox.checked;
+      label.style.color = obj.completed ? 'var(--text-dim)' : 'var(--text)';
+      label.style.textDecoration = obj.completed ? 'line-through' : 'none';
+      
+      // Update progress
+      completedCount = objectives.filter(o => o.completed).length;
+      document.getElementById('syllabusProgress').textContent = `${completedCount} / ${objectives.length} completed`;
+      
+      // API Call
+      const token = localStorage.getItem('wl_token');
+      await fetch('/api/syllabus/progress', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ objectiveId: obj._id })
+      });
+    };
+    
+    div.addEventListener('click', (e) => {
+      if(e.target !== checkbox) toggle();
+    });
+    checkbox.addEventListener('change', toggle);
+    
+    div.appendChild(checkbox);
+    div.appendChild(label);
+    
+    if (obj.section === 'Core') {
+      coreList.appendChild(div);
+      coreCount++;
+    } else {
+      suppList.appendChild(div);
+      suppCount++;
+    }
+  });
+
+  if (coreCount > 0) coreContainer.style.display = 'block';
+  if (suppCount > 0) suppContainer.style.display = 'block';
+  
+  document.getElementById('syllabusProgress').textContent = `${completedCount} / ${objectives.length} completed`;
 }
 
 function escapeHtml(str) {

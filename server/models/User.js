@@ -85,6 +85,7 @@ const userSchema = new mongoose.Schema(
     // ── Study Progress ───────────────────────────────────────
     completedTopics: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Topic' }],
     bookmarkedNotes: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Topic' }],
+    completedObjectives: [{ type: mongoose.Schema.Types.ObjectId, ref: 'SyllabusObjective' }],
 
     // ── Flashcards & Practice ────────────────────────────────
     flashcards: [

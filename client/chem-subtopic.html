@@ -102,8 +102,25 @@
             </div>
           </section>
 
-          <!-- Tab Navigation -->
-          <nav class="tab-nav" id="tabNav">
+          <!-- Syllabus Checklist -->
+          <section id="syllabusChecklist" style="display:none; margin: 24px 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px;">
+            <div style="display:flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h2 style="font-size: 1.1rem; margin: 0; color: var(--text);">CIE Syllabus Checklist</h2>
+              <div id="syllabusProgress" style="font-size: 0.9rem; color: var(--text-dim); font-weight: 500;">0 / 0 completed</div>
+            </div>
+            
+            <div id="coreObjectives" style="display:none; margin-bottom: 20px;">
+              <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--chem); margin-bottom: 12px;">Core</h3>
+              <div id="coreList" style="display:flex; flex-direction: column; gap: 8px;"></div>
+            </div>
+            
+            <div id="suppObjectives" style="display:none;">
+              <h3 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--chem-supp); margin-bottom: 12px;">Supplement</h3>
+              <div id="suppList" style="display:flex; flex-direction: column; gap: 8px;"></div>
+            </div>
+          </section>
+
+          <!-- Tab Navigation -->          <nav class="tab-nav" id="tabNav">
             <button class="tab-btn active" data-tab="notes" id="tab-btn-notes">📖 Notes</button>
             <button class="tab-btn" data-tab="video" id="tab-btn-video">🎥 Video</button>
             <button class="tab-btn" data-tab="flashcards" id="tab-btn-flashcards">🧠 Flashcards</button>

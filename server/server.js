@@ -29,6 +29,8 @@ const aiRoutes = require('./routes/ai');
 const dashboardRoutes = require('./routes/dashboard');
 const leaderboardRoutes = require('./routes/leaderboard');
 const xpRoutes = require('./routes/xp');
+const adminRoutes = require('./routes/admin');
+const syllabusRoutes = require('./routes/syllabus');
 
 // ── Connect to database ──────────────────────────────────────
 connectDB();
@@ -116,6 +118,8 @@ app.use('/api/ai', aiRoutes);
 app.use('/api/dashboard', dashboardRoutes);
 app.use('/api/leaderboard', leaderboardRoutes);
 app.use('/api/xp', xpRoutes);
+app.use('/api/admin', adminRoutes);
+app.use('/api/syllabus', syllabusRoutes);
 
 // ── Serve frontend assets when deployed from the repo root ──
 const clientBuildPath = path.join(__dirname, '..', 'client');
