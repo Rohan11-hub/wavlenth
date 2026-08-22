@@ -8,7 +8,7 @@
 redirectIfLoggedOut();
 
 const CHEM_COLOR = getComputedStyle(document.documentElement)
-  .getPropertyValue('--accent-primary').trim() || '#00674F';
+  .getPropertyValue('--accent-subjects').trim() || '#00674F';
 
 const params = new URLSearchParams(window.location.search);
 const unitId = params.get('unit') || '';
