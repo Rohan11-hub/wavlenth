@@ -28,13 +28,21 @@ const viewTitle = document.getElementById('viewTitle');
 const allViews = document.querySelectorAll('.view-panel');
 
 // API Wrapper
+const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+  ? 'http://localhost:5000/api'
+  : (window.WAVELENGTH_API_URL || 'https://wvl-try.onrender.com/api');
+
 async function apiFetch(path, options = {}) {
   const headers = {
     'Authorization': `Bearer ${token}`,
     'Content-Type': 'application/json',
     ...(options.headers || {})
   };
-  const res = await fetch(path, { ...options, headers });
+  
+  // Ensure path starts with /
+  const endpoint = path.startsWith('/api/') ? path.substring(4) : path;
+  
+  const res = await fetch(`${API_BASE_URL}${endpoint}`, { ...options, headers });
   if (res.status === 401 || res.status === 403) {
     window.location.href = 'admin-login.html';
   }

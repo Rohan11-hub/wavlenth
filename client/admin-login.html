@@ -7,9 +7,6 @@
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
-  <!-- Custom Cursor -->
-  <div class="custom-cursor" id="cursor-dot"></div>
-  <div class="custom-cursor" id="cursor-outline"></div>
   <div style="width:100%; display:flex; justify-content:center; align-items:center; height:100vh;">
     <div class="login-container">
       <h2>Wavelength Admin</h2>
@@ -35,8 +32,12 @@
       const errEl = document.getElementById('adminLoginError');
       errEl.style.display = 'none';
 
+      const API_BASE_URL = (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1' || window.location.protocol === 'file:')
+        ? 'http://localhost:5000/api'
+        : (window.WAVELENGTH_API_URL || 'https://wvl-try.onrender.com/api');
+
       try {
-        const res = await fetch('/api/auth/login', {
+        const res = await fetch(`${API_BASE_URL}/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password })
@@ -61,6 +62,5 @@
     });
   </script>
   <script src="js/theme.js"></script>
-  <script src="js/cursor.js"></script>
 </body>
 </html>
