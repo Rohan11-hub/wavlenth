@@ -13,326 +13,418 @@ document.getElementById('adminLogoutBtn').addEventListener('click', () => {
   window.location.href = 'admin-login.html';
 });
 
+// State
 let currentView = 'dashboard';
+let currentListResource = null;
 let currentEditingId = null;
 
-const apiMap = {
-  objectives: { path: '/api/admin/objectives', label: 'Syllabus Objectives' },
-  notes: { path: '/api/admin/notes', label: 'Notes' },
-  videos: { path: '/api/admin/videos', label: 'Videos' },
-  flashcards: { path: '/api/admin/flashcards', label: 'Flashcards' },
-  exercises: { path: '/api/admin/exercises', label: 'Exercises' },
-};
+// Topic Workspace State
+let activeTopicId = null;
+let activeTopicData = null; // { subjectId, unitId, topicId, ... }
+let activeTwTab = 'objectives';
 
-// --- DOM Nodes ---
+// Elements
 const viewTitle = document.getElementById('viewTitle');
-const btnNew = document.getElementById('btnNew');
-const listView = document.getElementById('listView');
-const formView = document.getElementById('formView');
-const tableHeader = document.getElementById('tableHeader');
-const tableBody = document.getElementById('tableBody');
-const dynamicFields = document.getElementById('dynamicFields');
-const editorForm = document.getElementById('editorForm');
+const allViews = document.querySelectorAll('.view-panel');
 
-// --- Navigation ---
-document.querySelectorAll('.sidebar-link').forEach(link => {
-  link.addEventListener('click', (e) => {
-    e.preventDefault();
-    document.querySelector('.sidebar-link.active').classList.remove('active');
-    link.classList.add('active');
-    currentView = link.dataset.view;
-    
-    if (currentView === 'dashboard') {
-      viewTitle.textContent = 'Dashboard';
-      btnNew.style.display = 'none';
-      listView.style.display = 'block';
-      formView.style.display = 'none';
-      tableHeader.innerHTML = '';
-      tableBody.innerHTML = '<tr><td>Welcome to Wavelength CMS. Select an item from the sidebar.</td></tr>';
-    } else {
-      viewTitle.textContent = apiMap[currentView].label;
-      btnNew.style.display = 'block';
-      showList();
-    }
-  });
-});
-
-btnNew.addEventListener('click', () => {
-  currentEditingId = null;
-  document.getElementById('formTitle').textContent = `Create New ${apiMap[currentView].label}`;
-  editorForm.reset();
-  buildFormFields(currentView);
-  listView.style.display = 'none';
-  formView.style.display = 'block';
-});
-
-document.getElementById('btnCancelForm').addEventListener('click', () => {
-  showList();
-});
-
-// --- API Helpers ---
-async function apiFetch(url, options = {}) {
+// API Wrapper
+async function apiFetch(path, options = {}) {
   const headers = {
     'Authorization': `Bearer ${token}`,
     'Content-Type': 'application/json',
     ...(options.headers || {})
   };
-  const res = await fetch(url, { ...options, headers });
+  const res = await fetch(path, { ...options, headers });
   if (res.status === 401 || res.status === 403) {
     window.location.href = 'admin-login.html';
   }
   return res.json();
 }
 
-// --- List View ---
-async function showList() {
-  listView.style.display = 'block';
-  formView.style.display = 'none';
-  tableHeader.innerHTML = '<th>Loading...</th>';
-  tableBody.innerHTML = '';
-
-  try {
-    const data = await apiFetch(apiMap[currentView].path);
-    if (data.success) {
-      renderTable(data.data);
-    }
-  } catch (err) {
-    console.error(err);
-  }
-}
-
-function renderTable(items) {
-  tableHeader.innerHTML = '';
-  tableBody.innerHTML = '';
-  
-  if (items.length === 0) {
-    tableHeader.innerHTML = '<th>No items found</th>';
-    return;
-  }
-
-  // Build headers based on view
-  let headers = ['Subject', 'Topic'];
-  if (currentView === 'objectives') headers.push('Section', 'Number', 'Objective');
-  if (currentView === 'notes') headers.push('Title', 'Status');
-  if (currentView === 'videos') headers.push('Title', 'Status');
-  if (currentView === 'flashcards') headers.push('Question', 'Status');
-  if (currentView === 'exercises') headers.push('Type', 'Status');
-  headers.push('Actions');
-
-  headers.forEach(h => {
-    const th = document.createElement('th');
-    th.textContent = h;
-    tableHeader.appendChild(th);
+// --- Navigation ---
+window.navTo = (viewId) => {
+  document.querySelectorAll('.sidebar-link').forEach(link => {
+    link.classList.toggle('active', link.dataset.view === viewId);
   });
-
-  items.forEach(item => {
-    const tr = document.createElement('tr');
-    
-    let tds = `<td>${item.subject}</td><td>${item.topic}</td>`;
-    
-    if (currentView === 'objectives') tds += `<td>${item.section}</td><td>${item.objectiveNumber}</td><td>${item.objectiveText.substring(0, 50)}...</td>`;
-    if (currentView === 'notes' || currentView === 'videos') tds += `<td>${item.title}</td><td>${item.status}</td>`;
-    if (currentView === 'flashcards') tds += `<td>${item.question.substring(0, 50)}</td><td>${item.status}</td>`;
-    if (currentView === 'exercises') tds += `<td>${item.questionType}</td><td>${item.status}</td>`;
-    
-    tds += `
-      <td class="action-links">
-        <a onclick="editItem('${item._id}')">Edit</a>
-        <a onclick="deleteItem('${item._id}')" style="color:red;">Delete</a>
-      </td>
-    `;
-    
-    tr.innerHTML = tds;
-    tableBody.appendChild(tr);
-  });
-}
-
-// --- Form Building ---
-function buildFormFields(view, data = {}) {
-  let html = '';
-  const val = (key) => data[key] !== undefined ? data[key] : '';
-
-  if (view === 'objectives') {
-    html += `
-      <div class="form-group">
-        <label>Section (Core / Supplement)</label>
-        <select id="f_section" class="form-control">
-          <option value="Core" ${val('section')==='Core'?'selected':''}>Core</option>
-          <option value="Supplement" ${val('section')==='Supplement'?'selected':''}>Supplement</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Objective Number</label>
-        <input type="number" id="f_num" class="form-control" value="${val('objectiveNumber')}" required>
-      </div>
-      <div class="form-group">
-        <label>Objective Text</label>
-        <input type="text" id="f_text" class="form-control" value="${val('objectiveText')}" required>
-      </div>
-      <div class="form-group">
-        <label>Order</label>
-        <input type="number" id="f_order" class="form-control" value="${val('order')||0}">
-      </div>
-    `;
-  }
   
-  if (view === 'notes' || view === 'videos') {
-    html += `
-      <div class="form-group">
-        <label>Title</label>
-        <input type="text" id="f_title" class="form-control" value="${val('title')}" required>
-      </div>
-    `;
-    if (view === 'notes') {
-      html += `
-        <div class="form-group">
-          <label>Content (Markdown)</label>
-          <textarea id="f_content" class="form-control" required>${val('content')}</textarea>
-        </div>
-      `;
-    }
-    if (view === 'videos') {
-      html += `
-        <div class="form-group">
-          <label>Video URL</label>
-          <input type="url" id="f_url" class="form-control" value="${val('videoURL')}" required>
-        </div>
-        <div class="form-group">
-          <label>Description</label>
-          <textarea id="f_desc" class="form-control">${val('description')}</textarea>
-        </div>
-      `;
-    }
-  }
-
-  if (view === 'flashcards') {
-    html += `
-      <div class="form-group">
-        <label>Question</label>
-        <textarea id="f_q" class="form-control" required>${val('question')}</textarea>
-      </div>
-      <div class="form-group">
-        <label>Answer</label>
-        <textarea id="f_a" class="form-control" required>${val('answer')}</textarea>
-      </div>
-    `;
-  }
-
-  if (view === 'exercises') {
-    html += `
-      <div class="form-group">
-        <label>Question Type</label>
-        <select id="f_type" class="form-control">
-          <option value="Short answer" ${val('questionType')==='Short answer'?'selected':''}>Short answer</option>
-          <option value="Multiple choice" ${val('questionType')==='Multiple choice'?'selected':''}>Multiple choice</option>
-          <option value="True/false" ${val('questionType')==='True/false'?'selected':''}>True/false</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Question</label>
-        <textarea id="f_q" class="form-control" required>${val('question')}</textarea>
-      </div>
-      <div class="form-group">
-        <label>Answer</label>
-        <textarea id="f_a" class="form-control" required>${val('answer')}</textarea>
-      </div>
-      <div class="form-group">
-        <label>Marks</label>
-        <input type="number" id="f_marks" class="form-control" value="${val('marks')||1}">
-      </div>
-    `;
-  }
-
-  if (view !== 'objectives') {
-    html += `
-      <div class="form-group">
-        <label>Status</label>
-        <select id="f_status" class="form-control">
-          <option value="draft" ${val('status')==='draft'?'selected':''}>Draft</option>
-          <option value="published" ${val('status')==='published'?'selected':''}>Published</option>
-        </select>
-      </div>
-    `;
-  }
-
-  dynamicFields.innerHTML = html;
-}
-
-// --- CRUD Actions ---
-window.editItem = async (id) => {
-  currentEditingId = id;
-  // Fetch specific item, but we don't have GET /:id, so fetch all and filter
-  const data = await apiFetch(apiMap[currentView].path);
-  const item = data.data.find(i => i._id === id);
-  if (!item) return;
-
-  document.getElementById('formTitle').textContent = `Edit ${apiMap[currentView].label}`;
+  allViews.forEach(v => v.style.display = 'none');
   
-  document.getElementById('f_subject').value = item.subject;
-  document.getElementById('f_unit').value = item.unit;
-  document.getElementById('f_topic').value = item.topic;
-
-  buildFormFields(currentView, item);
-  
-  listView.style.display = 'none';
-  formView.style.display = 'block';
+  if (viewId === 'dashboard') {
+    viewTitle.textContent = 'Dashboard';
+    document.getElementById('view-dashboard').style.display = 'block';
+    loadDashboardStats();
+  } else if (viewId === 'content') {
+    viewTitle.textContent = 'Content Browser';
+    document.getElementById('view-content').style.display = 'flex';
+    loadContentTree();
+  } else if (viewId === 'users' || viewId === 'analytics' || viewId === 'settings') {
+    viewTitle.textContent = viewId.charAt(0).toUpperCase() + viewId.slice(1);
+    document.getElementById('view-list').style.display = 'block';
+    if (viewId === 'users') loadUsers();
+  } else {
+    // Subjects, Units, Topics lists
+    viewTitle.textContent = viewId.charAt(0).toUpperCase() + viewId.slice(1);
+    currentListResource = viewId;
+    document.getElementById('view-list').style.display = 'block';
+    loadList(viewId);
+  }
 };
 
-window.deleteItem = async (id) => {
-  if (!confirm('Are you sure you want to delete this item?')) return;
-  await apiFetch(`${apiMap[currentView].path}/${id}`, { method: 'DELETE' });
-  showList();
-};
-
-editorForm.addEventListener('submit', async (e) => {
-  e.preventDefault();
-  
-  const payload = {
-    subject: document.getElementById('f_subject').value,
-    unit: document.getElementById('f_unit').value,
-    topic: document.getElementById('f_topic').value,
-  };
-
-  if (currentView === 'objectives') {
-    payload.section = document.getElementById('f_section').value;
-    payload.objectiveNumber = document.getElementById('f_num').value;
-    payload.objectiveText = document.getElementById('f_text').value;
-    payload.order = document.getElementById('f_order').value;
-  }
-  if (currentView === 'notes') {
-    payload.title = document.getElementById('f_title').value;
-    payload.content = document.getElementById('f_content').value;
-    payload.status = document.getElementById('f_status').value;
-  }
-  if (currentView === 'videos') {
-    payload.title = document.getElementById('f_title').value;
-    payload.videoURL = document.getElementById('f_url').value;
-    payload.description = document.getElementById('f_desc').value;
-    payload.status = document.getElementById('f_status').value;
-  }
-  if (currentView === 'flashcards') {
-    payload.question = document.getElementById('f_q').value;
-    payload.answer = document.getElementById('f_a').value;
-    payload.status = document.getElementById('f_status').value;
-  }
-  if (currentView === 'exercises') {
-    payload.questionType = document.getElementById('f_type').value;
-    payload.question = document.getElementById('f_q').value;
-    payload.answer = document.getElementById('f_a').value;
-    payload.marks = document.getElementById('f_marks').value;
-    payload.status = document.getElementById('f_status').value;
-  }
-
-  const url = currentEditingId ? `${apiMap[currentView].path}/${currentEditingId}` : apiMap[currentView].path;
-  const method = currentEditingId ? 'PUT' : 'POST';
-
-  await apiFetch(url, {
-    method,
-    body: JSON.stringify(payload)
+document.querySelectorAll('.sidebar-link').forEach(link => {
+  link.addEventListener('click', (e) => {
+    e.preventDefault();
+    navTo(link.dataset.view);
   });
-
-  showList();
 });
 
-// Run on load if dash isn't selected
-if(currentView !== 'dashboard') showList();
+// --- Dashboard ---
+async function loadDashboardStats() {
+  const res = await apiFetch('/api/admin/stats');
+  if (res.success) {
+    const s = res.data;
+    const html = `
+      <div class="stat-card"><h4>Students</h4><p>${s.users}</p></div>
+      <div class="stat-card"><h4>Subjects</h4><p>${s.subjects}</p></div>
+      <div class="stat-card"><h4>Units</h4><p>${s.units}</p></div>
+      <div class="stat-card"><h4>Topics</h4><p>${s.topics}</p></div>
+      <div class="stat-card"><h4>Objectives</h4><p>${s.objectives}</p></div>
+      <div class="stat-card"><h4>Flashcards</h4><p>${s.flashcards}</p></div>
+      <div class="stat-card"><h4>Exercises</h4><p>${s.exercises}</p></div>
+    `;
+    document.getElementById('dashboardStats').innerHTML = html;
+  }
+}
+
+// --- List View (Subjects, Units, Topics) ---
+async function loadList(resource) {
+  const res = await apiFetch(`/api/admin/${resource}`);
+  const tbody = document.getElementById('listTableBody');
+  const thead = document.getElementById('listTableHeader');
+  
+  document.getElementById('listTitle').textContent = resource.charAt(0).toUpperCase() + resource.slice(1);
+  
+  if (!res.success) return;
+  
+  let headers = [];
+  if (resource === 'subjects') headers = ['Code', 'Name', 'Status', 'Actions'];
+  if (resource === 'units') headers = ['Unit #', 'Title', 'Status', 'Actions'];
+  if (resource === 'topics') headers = ['Topic Code', 'Title', 'Status', 'Actions'];
+  
+  thead.innerHTML = headers.map(h => `<th>${h}</th>`).join('');
+  
+  tbody.innerHTML = res.data.map(item => {
+    let cols = '';
+    if (resource === 'subjects') cols = `<td>${item.code}</td><td>${item.name}</td><td>${item.status}</td>`;
+    if (resource === 'units') cols = `<td>${item.unitNumber}</td><td>${item.title}</td><td>${item.status}</td>`;
+    if (resource === 'topics') cols = `<td>${item.topicCode}</td><td>${item.title}</td><td>${item.status}</td>`;
+    
+    cols += `
+      <td class="action-links">
+        <a onclick="editListItem('${item._id}')">Edit</a>
+        <a onclick="deleteListItem('${item._id}')" style="color:red;">Delete</a>
+      </td>
+    `;
+    return `<tr>${cols}</tr>`;
+  }).join('');
+}
+
+document.getElementById('btnNewItem').addEventListener('click', () => {
+  currentEditingId = null;
+  showGenericForm();
+});
+
+function showGenericForm(data = {}) {
+  document.getElementById('view-list').style.display = 'none';
+  document.getElementById('view-form').style.display = 'block';
+  document.getElementById('bulkImportCard').style.display = 'none';
+  
+  const f = document.getElementById('formFields');
+  const val = (k) => data[k] !== undefined ? data[k] : '';
+  
+  let html = '';
+  if (currentListResource === 'subjects') {
+    html = `
+      <div class="form-group"><label>Name</label><input id="f_name" class="form-control" value="${val('name')}" required></div>
+      <div class="form-group"><label>Code</label><input id="f_code" class="form-control" value="${val('code')}" required></div>
+    `;
+  } else if (currentListResource === 'units') {
+    html = `
+      <div class="form-group"><label>Subject ID</label><input id="f_subId" class="form-control" value="${val('subjectId')}" required></div>
+      <div class="form-group"><label>Unit Number</label><input type="number" id="f_num" class="form-control" value="${val('unitNumber')}" required></div>
+      <div class="form-group"><label>Title</label><input id="f_title" class="form-control" value="${val('title')}" required></div>
+    `;
+  } else if (currentListResource === 'topics') {
+    html = `
+      <div class="form-group"><label>Unit ID</label><input id="f_unitId" class="form-control" value="${val('unitId')}" required></div>
+      <div class="form-group"><label>Topic Code</label><input id="f_code" class="form-control" value="${val('topicCode')}" required></div>
+      <div class="form-group"><label>Title</label><input id="f_title" class="form-control" value="${val('title')}" required></div>
+    `;
+  }
+  
+  html += `
+    <div class="form-group">
+      <label>Status</label>
+      <select id="f_status" class="form-control">
+        <option value="draft" ${val('status')==='draft'?'selected':''}>Draft</option>
+        <option value="published" ${val('status')==='published'?'selected':''}>Published</option>
+      </select>
+    </div>
+  `;
+  f.innerHTML = html;
+}
+
+document.getElementById('genericForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  let payload = { status: document.getElementById('f_status').value };
+  
+  if (currentListResource === 'subjects') {
+    payload.name = document.getElementById('f_name').value;
+    payload.code = document.getElementById('f_code').value;
+  } else if (currentListResource === 'units') {
+    payload.subjectId = document.getElementById('f_subId').value;
+    payload.unitNumber = document.getElementById('f_num').value;
+    payload.title = document.getElementById('f_title').value;
+  } else if (currentListResource === 'topics') {
+    payload.unitId = document.getElementById('f_unitId').value;
+    payload.topicCode = document.getElementById('f_code').value;
+    payload.title = document.getElementById('f_title').value;
+  }
+
+  const url = currentEditingId ? `/api/admin/${currentListResource}/${currentEditingId}` : `/api/admin/${currentListResource}`;
+  const method = currentEditingId ? 'PUT' : 'POST';
+  
+  await apiFetch(url, { method, body: JSON.stringify(payload) });
+  
+  document.getElementById('view-form').style.display = 'none';
+  document.getElementById('view-list').style.display = 'block';
+  loadList(currentListResource);
+});
+
+document.getElementById('btnCancelForm').addEventListener('click', () => {
+  document.getElementById('view-form').style.display = 'none';
+  if (activeTopicId) {
+    document.getElementById('view-content').style.display = 'flex';
+    loadTopicContent();
+  } else {
+    document.getElementById('view-list').style.display = 'block';
+  }
+});
+
+// --- Content Browser Tree ---
+async function loadContentTree() {
+  const res = await apiFetch('/api/admin/tree');
+  if (!res.success) return;
+  
+  let html = '';
+  res.data.forEach(sub => {
+    html += `
+      <div class="tree-item" onclick="toggleNode(this)">
+        <span class="tree-toggle">▶</span>
+        <span class="tree-icon">📚</span> ${sub.name}
+      </div>
+      <div class="tree-node" style="display:none;">
+    `;
+    sub.units.forEach(u => {
+      html += `
+        <div class="tree-item" onclick="toggleNode(this)">
+          <span class="tree-toggle">▶</span>
+          <span class="tree-icon">📁</span> Unit ${u.unitNumber}: ${u.title}
+        </div>
+        <div class="tree-node" style="display:none;">
+      `;
+      u.topics.forEach(t => {
+        html += `
+          <div class="tree-item" onclick="selectTopic('${sub._id}', '${u._id}', '${t._id}', '${sub.name}', 'Unit ${u.unitNumber}', '${t.topicCode}')">
+            <span class="tree-icon">📄</span> ${t.topicCode} ${t.title}
+          </div>
+        `;
+      });
+      html += `</div>`;
+    });
+    html += `</div>`;
+  });
+  
+  document.getElementById('contentTree').innerHTML = html;
+}
+
+window.toggleNode = (el) => {
+  const next = el.nextElementSibling;
+  if (next && next.classList.contains('tree-node')) {
+    const isHidden = next.style.display === 'none';
+    next.style.display = isHidden ? 'block' : 'none';
+    el.querySelector('.tree-toggle').textContent = isHidden ? '▼' : '▶';
+  }
+};
+
+window.selectTopic = (subId, uId, tId, subName, uName, tCode) => {
+  document.querySelectorAll('#contentTree .tree-item').forEach(el => el.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  
+  activeTopicId = tId;
+  activeTopicData = { subjectId: subId, unitId: uId, topicId: tId };
+  
+  document.getElementById('topicWorkspaceEmpty').style.display = 'none';
+  document.getElementById('topicWorkspace').style.display = 'block';
+  
+  document.getElementById('twTitle').textContent = tCode;
+  document.getElementById('twPath').textContent = `${subName} / ${uName} / ${tCode}`;
+  
+  loadTopicContent();
+};
+
+// --- Topic Workspace Tabs ---
+document.querySelectorAll('.admin-tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+    tab.classList.add('active');
+    activeTwTab = tab.dataset.tab;
+    loadTopicContent();
+  });
+});
+
+async function loadTopicContent() {
+  const { subjectId, unitId, topicId } = activeTopicData;
+  const area = document.getElementById('twContentArea');
+  area.innerHTML = 'Loading...';
+  
+  const res = await apiFetch(`/api/admin/${activeTwTab}?subjectId=${subjectId}&unitId=${unitId}&topicId=${topicId}`);
+  if (!res.success) return;
+  
+  let html = `<button class="btn btn-primary" style="margin-bottom:15px;" onclick="showContentForm()">+ Add ${activeTwTab}</button>`;
+  
+  html += '<table class="data-table" style="width:100%;"><thead><tr>';
+  if (activeTwTab === 'objectives') html += '<th>Sec</th><th>#</th><th>Text</th>';
+  if (activeTwTab === 'notes' || activeTwTab === 'videos') html += '<th>Title</th><th>Status</th>';
+  if (activeTwTab === 'flashcards') html += '<th>Question</th><th>Status</th>';
+  if (activeTwTab === 'exercises') html += '<th>Type</th><th>Status</th>';
+  html += '<th>Actions</th></tr></thead><tbody>';
+  
+  res.data.forEach(item => {
+    html += '<tr>';
+    if (activeTwTab === 'objectives') html += `<td>${item.section}</td><td>${item.objectiveNumber}</td><td>${item.objectiveText.substring(0,60)}</td>`;
+    if (activeTwTab === 'notes' || activeTwTab === 'videos') html += `<td>${item.title}</td><td>${item.status}</td>`;
+    if (activeTwTab === 'flashcards') html += `<td>${item.question.substring(0,40)}</td><td>${item.status}</td>`;
+    if (activeTwTab === 'exercises') html += `<td>${item.questionType}</td><td>${item.status}</td>`;
+    
+    html += `
+      <td class="action-links">
+        <a onclick="editContentItem('${item._id}')">Edit</a>
+        <a onclick="deleteContentItem('${item._id}')" style="color:red;">Delete</a>
+      </td>
+    </tr>`;
+  });
+  
+  html += '</tbody></table>';
+  area.innerHTML = html;
+}
+
+window.showContentForm = () => {
+  currentEditingId = null;
+  document.getElementById('view-content').style.display = 'none';
+  document.getElementById('view-form').style.display = 'block';
+  document.getElementById('bulkImportCard').style.display = activeTwTab === 'flashcards' ? 'block' : 'none';
+  document.getElementById('formTitle').textContent = `Create ${activeTwTab}`;
+  
+  buildContentFormFields({});
+};
+
+window.editContentItem = async (id) => {
+  currentEditingId = id;
+  const res = await apiFetch(`/api/admin/${activeTwTab}?topicId=${activeTopicId}`);
+  const item = res.data.find(i => i._id === id);
+  
+  document.getElementById('view-content').style.display = 'none';
+  document.getElementById('view-form').style.display = 'block';
+  document.getElementById('bulkImportCard').style.display = 'none';
+  document.getElementById('formTitle').textContent = `Edit ${activeTwTab}`;
+  
+  buildContentFormFields(item);
+};
+
+window.deleteContentItem = async (id) => {
+  if (!confirm('Delete?')) return;
+  await apiFetch(`/api/admin/${activeTwTab}/${id}`, { method: 'DELETE' });
+  loadTopicContent();
+};
+
+function buildContentFormFields(data) {
+  const f = document.getElementById('formFields');
+  const val = (k) => data[k] !== undefined ? data[k] : '';
+  let html = '';
+  
+  if (activeTwTab === 'objectives') {
+    html = `
+      <div class="form-group"><label>Section</label><select id="fc_sec" class="form-control"><option value="Core" ${val('section')==='Core'?'selected':''}>Core</option><option value="Supplement" ${val('section')==='Supplement'?'selected':''}>Supplement</option></select></div>
+      <div class="form-group"><label>Number</label><input type="number" id="fc_num" class="form-control" value="${val('objectiveNumber')}" required></div>
+      <div class="form-group"><label>Text</label><textarea id="fc_text" class="form-control" required>${val('objectiveText')}</textarea></div>
+    `;
+  }
+  if (activeTwTab === 'notes') {
+    html = `
+      <div class="form-group"><label>Title</label><input id="fc_title" class="form-control" value="${val('title')}" required></div>
+      <div class="form-group"><label>Content (MD)</label><textarea id="fc_content" class="form-control" required>${val('content')}</textarea></div>
+      <div class="form-group"><label>Status</label><select id="fc_status" class="form-control"><option value="draft" ${val('status')==='draft'?'selected':''}>Draft</option><option value="published" ${val('status')==='published'?'selected':''}>Published</option></select></div>
+    `;
+  }
+  if (activeTwTab === 'videos') {
+    html = `
+      <div class="form-group"><label>Title</label><input id="fc_title" class="form-control" value="${val('title')}" required></div>
+      <div class="form-group"><label>URL</label><input type="url" id="fc_url" class="form-control" value="${val('videoURL')}" required></div>
+      <div class="form-group"><label>Status</label><select id="fc_status" class="form-control"><option value="draft" ${val('status')==='draft'?'selected':''}>Draft</option><option value="published" ${val('status')==='published'?'selected':''}>Published</option></select></div>
+    `;
+  }
+  if (activeTwTab === 'flashcards') {
+    html = `
+      <div class="form-group"><label>Question</label><textarea id="fc_q" class="form-control" required>${val('question')}</textarea></div>
+      <div class="form-group"><label>Answer</label><textarea id="fc_a" class="form-control" required>${val('answer')}</textarea></div>
+      <div class="form-group"><label>Status</label><select id="fc_status" class="form-control"><option value="draft" ${val('status')==='draft'?'selected':''}>Draft</option><option value="published" ${val('status')==='published'?'selected':''}>Published</option></select></div>
+    `;
+  }
+  if (activeTwTab === 'exercises') {
+    html = `
+      <div class="form-group"><label>Type</label><select id="fc_type" class="form-control"><option value="Short answer">Short answer</option><option value="Multiple choice">Multiple choice</option></select></div>
+      <div class="form-group"><label>Question</label><textarea id="fc_q" class="form-control" required>${val('question')}</textarea></div>
+      <div class="form-group"><label>Answer</label><textarea id="fc_a" class="form-control" required>${val('answer')}</textarea></div>
+      <div class="form-group"><label>Status</label><select id="fc_status" class="form-control"><option value="draft" ${val('status')==='draft'?'selected':''}>Draft</option><option value="published" ${val('status')==='published'?'selected':''}>Published</option></select></div>
+    `;
+  }
+  
+  f.innerHTML = html;
+  
+  // Hijack the generic form submit for content
+  const oldSubmit = document.getElementById('genericForm').onsubmit;
+  document.getElementById('genericForm').onsubmit = async (e) => {
+    e.preventDefault();
+    let p = { ...activeTopicData };
+    if (activeTwTab === 'objectives') { p.section = document.getElementById('fc_sec').value; p.objectiveNumber = document.getElementById('fc_num').value; p.objectiveText = document.getElementById('fc_text').value; }
+    if (activeTwTab === 'notes') { p.title = document.getElementById('fc_title').value; p.content = document.getElementById('fc_content').value; p.status = document.getElementById('fc_status').value; }
+    if (activeTwTab === 'videos') { p.title = document.getElementById('fc_title').value; p.videoURL = document.getElementById('fc_url').value; p.status = document.getElementById('fc_status').value; }
+    if (activeTwTab === 'flashcards') { p.question = document.getElementById('fc_q').value; p.answer = document.getElementById('fc_a').value; p.status = document.getElementById('fc_status').value; }
+    if (activeTwTab === 'exercises') { p.questionType = document.getElementById('fc_type').value; p.question = document.getElementById('fc_q').value; p.answer = document.getElementById('fc_a').value; p.status = document.getElementById('fc_status').value; }
+    
+    const url = currentEditingId ? `/api/admin/${activeTwTab}/${currentEditingId}` : `/api/admin/${activeTwTab}`;
+    const method = currentEditingId ? 'PUT' : 'POST';
+    await apiFetch(url, { method, body: JSON.stringify(p) });
+    
+    document.getElementById('view-form').style.display = 'none';
+    document.getElementById('view-content').style.display = 'flex';
+    loadTopicContent();
+  };
+}
+
+document.getElementById('btnBulkImport').addEventListener('click', async () => {
+  const text = document.getElementById('bulkFlashcardText').value;
+  if (!text) return;
+  
+  await apiFetch('/api/admin/flashcards/bulk', {
+    method: 'POST',
+    body: JSON.stringify({ ...activeTopicData, rawText: text })
+  });
+  
+  document.getElementById('view-form').style.display = 'none';
+  document.getElementById('view-content').style.display = 'flex';
+  loadTopicContent();
+});
+
+// Load default
+navTo('dashboard');

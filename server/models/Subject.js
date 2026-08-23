@@ -1,5 +1,4 @@
 // models/Subject.js
-
 const mongoose = require('mongoose');
 
 const subjectSchema = new mongoose.Schema(
@@ -10,22 +9,32 @@ const subjectSchema = new mongoose.Schema(
       unique: true,
       trim: true,
     },
+    code: {
+      type: String,
+      required: true,
+      unique: true,
+      trim: true,
+    },
     description: {
       type: String,
       default: '',
     },
     color: {
       type: String,
-      default: '#00674F', // Wavelength subjects green
+      default: '#00674F',
     },
     icon: {
       type: String,
       default: 'book',
     },
-    topics: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Topic' }],
     isActive: {
       type: Boolean,
       default: true,
+    },
+    status: {
+      type: String,
+      enum: ['draft', 'published'],
+      default: 'draft',
     },
     order: {
       type: Number,

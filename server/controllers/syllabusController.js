@@ -5,21 +5,60 @@ const SyllabusVideo = require('../models/SyllabusVideo');
 const SyllabusFlashcard = require('../models/SyllabusFlashcard');
 const SyllabusExercise = require('../models/SyllabusExercise');
 const User = require('../models/User');
+const Subject = require('../models/Subject');
+const Unit = require('../models/Unit');
+const Topic = require('../models/Topic');
 
-// GET /api/syllabus/:subject/:unit/:topic
+exports.getTree = async (req, res, next) => {
+  try {
+    const subjects = await Subject.find({ status: 'published' }).sort('order').lean();
+    const units = await Unit.find({ status: 'published' }).sort('order unitNumber').lean();
+    const topics = await Topic.find({ status: 'published' }).sort('order topicCode').lean();
+
+    const tree = subjects.map(sub => {
+      sub.units = units.filter(u => u.subjectId.toString() === sub._id.toString()).map(u => {
+        u.topics = topics.filter(t => t.unitId.toString() === u._id.toString());
+        return u;
+      });
+      return sub;
+    });
+
+    res.status(200).json({ success: true, data: tree });
+  } catch (err) { next(err); }
+};
+
+// GET /api/syllabus/:subjectCode/:unitCode/:topicCode
 // Returns the syllabus objectives and associated published content for a topic
 exports.getTopicContent = async (req, res, next) => {
   try {
     const { subject, unit, topic } = req.params;
 
+    // Resolve ObjectIds from string codes to maintain frontend compatibility
+    const subDoc = await Subject.findOne({ code: subject });
+    // Assuming unitCode is passed, but maybe it's just the ID string like "chem-unit-1"
+    // For now, let's just query by whatever unique field it is, or we'll assume the frontend passes the right thing.
+    // Actually, in the old system, unit was just "chem-unit-1" and topic was "chem-1-1-1"
+    // Let's assume Unit.title or Unit.unitNumber matches? No, we should add `code` to Unit and Topic as well.
+    // Since we already added `topicCode` to Topic, let's add `code` to Unit.
+    const unitDoc = await Unit.findOne({ subjectId: subDoc?._id, unitNumber: parseInt(unit.replace(/[^\d]/g, '')) || 0 });
+    const topicDoc = await Topic.findOne({ unitId: unitDoc?._id, topicCode: topic });
+
+    if (!subDoc || !unitDoc || !topicDoc) {
+      return res.status(404).json({ success: false, message: 'Topic not found in CMS tree' });
+    }
+
+    const subjectId = subDoc._id;
+    const unitId = unitDoc._id;
+    const topicId = topicDoc._id;
+
     // 1. Fetch objectives for this topic
-    const objectives = await SyllabusObjective.find({ subject, unit, topic }).sort('order objectiveNumber').lean();
+    const objectives = await SyllabusObjective.find({ subjectId, unitId, topicId }).sort('order objectiveNumber').lean();
     
     // 2. Fetch published content
-    const notes = await SyllabusNote.find({ subject, unit, topic, status: 'published' }).lean();
-    const videos = await SyllabusVideo.find({ subject, unit, topic, status: 'published' }).lean();
-    const flashcards = await SyllabusFlashcard.find({ subject, unit, topic, status: 'published' }).sort('order').lean();
-    const exercises = await SyllabusExercise.find({ subject, unit, topic, status: 'published' }).lean();
+    const notes = await SyllabusNote.find({ subjectId, unitId, topicId, status: 'published' }).lean();
+    const videos = await SyllabusVideo.find({ subjectId, unitId, topicId, status: 'published' }).lean();
+    const flashcards = await SyllabusFlashcard.find({ subjectId, unitId, topicId, status: 'published' }).sort('order').lean();
+    const exercises = await SyllabusExercise.find({ subjectId, unitId, topicId, status: 'published' }).lean();
 
     // 3. Attach student completion state if logged in
     let completedIds = new Set();

@@ -3,13 +3,10 @@ const mongoose = require('mongoose');
 
 const syllabusFlashcardSchema = new mongoose.Schema(
   {
-    subject: { type: String, required: true, index: true },
-    unit: { type: String, required: true, index: true },
-    topic: { type: String, required: true, index: true },
-    syllabusObjective: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'SyllabusObjective',
-    },
+    subjectId: { type: mongoose.Schema.Types.ObjectId, ref: 'Subject', required: true, index: true },
+    unitId: { type: mongoose.Schema.Types.ObjectId, ref: 'Unit', required: true, index: true },
+    topicId: { type: mongoose.Schema.Types.ObjectId, ref: 'Topic', required: true, index: true },
+    relatedObjectiveIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'SyllabusObjective' }],
     question: { type: String, required: true },
     answer: { type: String, required: true },
     order: { type: Number, default: 0 },

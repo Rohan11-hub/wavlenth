@@ -3,18 +3,21 @@ const mongoose = require('mongoose');
 
 const syllabusObjectiveSchema = new mongoose.Schema(
   {
-    subject: {
-      type: String,
+    subjectId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Subject',
       required: true,
       index: true,
     },
-    unit: {
-      type: String,
+    unitId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Unit',
       required: true,
       index: true,
     },
-    topic: {
-      type: String,
+    topicId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: 'Topic',
       required: true,
       index: true,
     },
