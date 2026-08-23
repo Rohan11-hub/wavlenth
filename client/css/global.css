@@ -267,7 +267,7 @@ input:focus-visible {
 
 /* ---------- Custom cursor ---------- */
 @media (hover: hover) and (pointer: fine) {
-  * {
+  body:not(.admin-body) * {
     cursor: none;
   }
 
