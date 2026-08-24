@@ -7,23 +7,27 @@
   <link rel="stylesheet" href="css/admin.css">
 </head>
 <body class="admin-body">
-  <div style="width:100%; display:flex; justify-content:center; align-items:center; height:100vh;">
+  <div class="login-wrap">
     <div class="login-container">
-      <h2>Wavelength Admin</h2>
-      <div id="adminLoginError" style="color:red; margin-bottom:10px; font-size:0.9rem; display:none;"></div>
+      <span class="login-brand">WAVELENGTH</span>
+      <span class="login-role">Admin Portal</span>
+
+      <div id="adminLoginError" class="login-error"></div>
+
       <form id="adminLoginForm">
         <div class="form-group">
           <label>Email</label>
-          <input type="email" id="adminEmail" class="form-control" required>
+          <input type="email" id="adminEmail" class="form-control" placeholder="admin@wavelength.com" required>
         </div>
         <div class="form-group">
           <label>Password</label>
-          <input type="password" id="adminPassword" class="form-control" required>
+          <input type="password" id="adminPassword" class="form-control" placeholder="••••••••" required>
         </div>
-        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:10px;">Login</button>
+        <button type="submit" class="btn btn-primary" style="width:100%; margin-top:8px; padding: 13px 20px; font-size: 1rem;">Sign In</button>
       </form>
     </div>
   </div>
+
   <script>
     document.getElementById('adminLoginForm').addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -49,14 +53,14 @@
           localStorage.setItem('wl_user', JSON.stringify(data.user));
           window.location.href = 'admin.html';
         } else if (data.success) {
-          errEl.textContent = 'Access denied. Admins only.';
+          errEl.textContent = 'Access denied. Admin accounts only.';
           errEl.style.display = 'block';
         } else {
-          errEl.textContent = data.message || 'Login failed';
+          errEl.textContent = data.message || 'Invalid credentials';
           errEl.style.display = 'block';
         }
       } catch (err) {
-        errEl.textContent = 'Network error';
+        errEl.textContent = 'Cannot reach server. Make sure the backend is running.';
         errEl.style.display = 'block';
       }
     });

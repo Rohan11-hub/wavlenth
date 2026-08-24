@@ -7,6 +7,10 @@ if (!token || !user || user.role !== 'admin') {
   window.location.href = 'admin-login.html';
 }
 
+// Populate user email in UI
+const userEmail = user?.email || 'admin@wavelength.com';
+document.querySelectorAll('#sidebarUserEmail, #topbarUserEmail').forEach(el => { if (el) el.textContent = userEmail; });
+
 document.getElementById('adminLogoutBtn').addEventListener('click', () => {
   localStorage.removeItem('wl_token');
   localStorage.removeItem('wl_user');

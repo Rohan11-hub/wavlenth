@@ -2,153 +2,160 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Admin CMS - Wavelength</title>
+  <title>Admin CMS — Wavelength</title>
   <link rel="stylesheet" href="css/global.css">
   <link rel="stylesheet" href="css/admin.css">
   <style>
-    /* Content Browser Tree Styles */
-    .tree-node { margin-left: 20px; border-left: 1px solid var(--border); padding-left: 10px; margin-top: 5px; }
-    .tree-item { cursor: pointer; padding: 6px; border-radius: 4px; font-size: 0.95rem; display: flex; align-items: center; }
-    .tree-item:hover { background: var(--card-hover); }
-    .tree-item.active { background: var(--text); color: var(--bg); font-weight: 500; }
-    .tree-icon { margin-right: 8px; font-size: 1.1rem; }
-    .tree-toggle { cursor: pointer; margin-right: 5px; user-select: none; font-size: 0.8rem; width: 12px; display: inline-block; text-align: center; }
-    
-    /* Stats Grid */
-    .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; margin-bottom: 30px; }
-    .stat-card { border: 1px solid var(--border); padding: 20px; border-radius: 6px; background: var(--card); text-align: center; }
-    .stat-card h4 { font-size: 0.85rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px; }
-    .stat-card p { font-size: 2rem; font-weight: 700; margin: 0; }
-
-    /* Tabs */
-    .admin-tabs { display: flex; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
-    .admin-tab { padding: 10px 20px; cursor: pointer; font-weight: 500; color: var(--muted); border-bottom: 2px solid transparent; }
-    .admin-tab:hover { color: var(--text); }
-    .admin-tab.active { color: var(--text); border-bottom-color: var(--text); }
-
-    
-    /* Layout Overrides */
-    .admin-topbar { display: flex; justify-content: space-between; align-items: center; padding: 15px 40px; border-bottom: 1px solid var(--border); }
-    .admin-search { padding: 8px 12px; border: 1px solid var(--border); border-radius: 4px; width: 300px; font-size: 0.9rem; }
+    /* Inline-only overrides that are view-specific */
+    #view-content {
+      display: flex;
+      gap: 0;
+      height: 100%;
+    }
+    .content-tree-panel {
+      width: 280px;
+      min-width: 280px;
+      border-right: 1px solid var(--border);
+      padding: 20px;
+      overflow-y: auto;
+    }
+    .content-workspace-panel {
+      flex: 1;
+      padding: 28px;
+      overflow-y: auto;
+    }
   </style>
 </head>
 <body class="admin-body">
-  
+
   <!-- Sidebar -->
   <aside class="admin-sidebar">
-    <div class="sidebar-header" style="font-size: 1.3rem;">WAVELENGTH<br><span style="font-size: 0.8rem; color: var(--muted);">ADMIN</span></div>
+    <div class="sidebar-header">
+      <span class="sidebar-brand">WAVELENGTH</span>
+      <span class="sidebar-role">Admin CMS</span>
+    </div>
+
     <nav class="sidebar-nav">
+      <div class="sidebar-section-label">Overview</div>
       <a href="#" class="sidebar-link active" data-view="dashboard">Dashboard</a>
+
+      <div class="sidebar-section-label">Content</div>
       <a href="#" class="sidebar-link" data-view="content">Content Browser</a>
       <a href="#" class="sidebar-link" data-view="subjects">Subjects</a>
       <a href="#" class="sidebar-link" data-view="units">Units</a>
       <a href="#" class="sidebar-link" data-view="topics">Topics</a>
+
+      <div class="sidebar-section-label">Platform</div>
       <a href="#" class="sidebar-link" data-view="users">Users</a>
       <a href="#" class="sidebar-link" data-view="analytics">Analytics</a>
       <a href="#" class="sidebar-link" data-view="settings">Settings</a>
     </nav>
-    <div style="padding:20px; border-top:1px solid var(--border); font-size: 0.9rem; text-align: center;">
-      <div style="margin-bottom: 10px; color: var(--muted);">Admin Profile</div>
+
+    <div class="sidebar-footer">
+      <div class="sidebar-user" id="sidebarUserEmail">admin@wavelength.com</div>
       <button id="adminLogoutBtn" class="btn" style="width:100%;">Logout</button>
     </div>
   </aside>
 
-  <!-- Main Content -->
+  <!-- Main -->
   <main class="admin-main">
+
+    <!-- Top Bar -->
     <header class="admin-topbar">
-      <h2 id="viewTitle" style="margin:0; font-size: 1.2rem;">Dashboard</h2>
-      <div style="display: flex; gap: 20px; align-items: center;">
-        <input type="text" id="adminSearchInput" class="admin-search" placeholder="Search across all content...">
-        <div style="font-weight: 500; font-size: 0.9rem;">admin@wavelength.com</div>
+      <h1 id="viewTitle" class="admin-topbar-title">Dashboard</h1>
+      <div class="admin-topbar-right">
+        <input type="text" id="adminSearchInput" class="admin-search" placeholder="Search all content…">
+        <span id="topbarUserEmail" class="admin-user-chip">admin@wavelength.com</span>
       </div>
     </header>
-    
+
+    <!-- Content -->
     <div class="main-content">
-      
-      <!-- Dashboard View -->
-      <div id="view-dashboard" class="view-panel active">
-        <h3>Platform Overview</h3>
+
+      <!-- ─── DASHBOARD ─── -->
+      <div id="view-dashboard" class="view-panel">
         <div class="stats-grid" id="dashboardStats">
-          <!-- Stats loaded here -->
+          <!-- loaded by JS -->
         </div>
-        
-        <h3>Quick Actions</h3>
-        <div style="display: flex; gap: 10px; margin-bottom: 30px; flex-wrap: wrap;">
+
+        <p class="section-subheading">Quick Actions</p>
+        <div class="quick-actions">
           <button class="btn btn-primary" onclick="window.navTo('subjects')">+ Add Subject</button>
           <button class="btn btn-primary" onclick="window.navTo('units')">+ Add Unit</button>
           <button class="btn btn-primary" onclick="window.navTo('topics')">+ Add Topic</button>
-          <button class="btn" onclick="window.navTo('content')">Manage Content Tree</button>
+          <button class="btn" onclick="window.navTo('content')">Content Browser →</button>
         </div>
       </div>
 
-      <!-- Content Browser View -->
-      <div id="view-content" class="view-panel" style="display:none; height: 100%; display: flex; gap: 20px;">
-        <!-- Left: Tree -->
-        <div style="width: 300px; border-right: 1px solid var(--border); padding-right: 20px; overflow-y: auto;">
-          <h3>Content Tree</h3>
-          <div id="contentTree" style="margin-top: 15px;"></div>
+      <!-- ─── CONTENT BROWSER ─── -->
+      <div id="view-content" class="view-panel" style="display:none;">
+        <!-- Left Tree Panel -->
+        <div class="content-tree-panel">
+          <p class="section-subheading">Content Tree</p>
+          <div id="contentTree"></div>
         </div>
-        
-        <!-- Right: Topic Workspace -->
-        <div style="flex: 1; overflow-y: auto;">
+
+        <!-- Right Workspace -->
+        <div class="content-workspace-panel">
           <div id="topicWorkspace" style="display:none;">
-            <h2 id="twTitle" style="margin-bottom: 5px;">Topic</h2>
-            <p id="twPath" style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;"></p>
-            
+            <h2 id="twTitle" style="font-family: var(--font-display); font-size: 1.6rem; margin-bottom: 4px;"></h2>
+            <p id="twPath" style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 24px;"></p>
+
             <div class="admin-tabs" id="twTabs">
-              <div class="admin-tab active" data-tab="objectives">SYLLABUS</div>
-              <div class="admin-tab" data-tab="notes">NOTES</div>
-              <div class="admin-tab" data-tab="videos">VIDEOS</div>
-              <div class="admin-tab" data-tab="flashcards">FLASHCARDS</div>
-              <div class="admin-tab" data-tab="exercises">EXERCISES</div>
+              <div class="admin-tab active" data-tab="objectives">Syllabus</div>
+              <div class="admin-tab" data-tab="notes">Notes</div>
+              <div class="admin-tab" data-tab="videos">Videos</div>
+              <div class="admin-tab" data-tab="flashcards">Flashcards</div>
+              <div class="admin-tab" data-tab="exercises">Exercises</div>
             </div>
-            
-            <div id="twContentArea">
-              <!-- Content rendered here based on active tab -->
-            </div>
+
+            <div id="twContentArea"></div>
           </div>
-          
-          <div id="topicWorkspaceEmpty" style="color: var(--muted); text-align: center; margin-top: 50px;">
-            Select a topic from the left tree to manage its content.
+
+          <div id="topicWorkspaceEmpty" style="color: var(--muted); text-align: center; padding-top: 80px; font-family: var(--font-mono); font-size: 0.9rem;">
+            ← Select a topic from the tree to manage content
           </div>
         </div>
       </div>
 
-      <!-- Generic List View (Subjects, Units, Topics, Users) -->
+      <!-- ─── LIST VIEW (Subjects / Units / Topics / Users) ─── -->
       <div id="view-list" class="view-panel" style="display:none;">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-          <h3 id="listTitle">Items</h3>
+        <div class="list-header">
+          <h2 id="listTitle" style="font-family: var(--font-display); font-size: 1.5rem;">Items</h2>
           <button id="btnNewItem" class="btn btn-primary">+ Create New</button>
         </div>
         <table class="data-table">
-          <thead>
-            <tr id="listTableHeader"></tr>
-          </thead>
+          <thead><tr id="listTableHeader"></tr></thead>
           <tbody id="listTableBody"></tbody>
         </table>
       </div>
-      
-      <!-- Generic Form View -->
+
+      <!-- ─── FORM VIEW ─── -->
       <div id="view-form" class="view-panel" style="display:none;">
-        <h3 id="formTitle">Create Item</h3>
-        <form id="genericForm" class="admin-card">
+        <h2 id="formTitle" style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 24px;">Create Item</h2>
+
+        <form id="genericForm" class="admin-card" style="max-width: 600px;">
           <div id="formFields"></div>
-          <div style="margin-top:20px; display:flex; gap:10px;">
+          <div style="display:flex; gap:10px; margin-top: 24px;">
             <button type="submit" class="btn btn-primary">Save</button>
             <button type="button" class="btn" id="btnCancelForm">Cancel</button>
           </div>
         </form>
-        
-        <!-- Special Flashcard Bulk Import Form -->
-        <div id="bulkImportCard" class="admin-card" style="display:none; margin-top: 20px;">
+
+        <!-- Flashcard Bulk Import -->
+        <div id="bulkImportCard" class="admin-card" style="display:none; max-width: 600px;">
           <h3>Bulk Import Flashcards</h3>
-          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 10px;">Format: <code>Q: What is diffusion?\nA: The net movement...</code></p>
-          <textarea id="bulkFlashcardText" class="form-control" style="height: 150px; font-family: monospace;"></textarea>
-          <button id="btnBulkImport" class="btn btn-primary" style="margin-top: 10px;">Import Flashcards</button>
+          <p style="font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); margin-bottom: 14px;">
+            One card per block. Format:<br>
+            <code>Q: What is diffusion?</code><br>
+            <code>A: The net movement of particles…</code>
+          </p>
+          <textarea id="bulkFlashcardText" class="form-control" style="height: 180px; font-family: var(--font-mono); font-size: 0.88rem;"></textarea>
+          <button id="btnBulkImport" class="btn btn-primary" style="margin-top: 14px;">Import Flashcards</button>
         </div>
       </div>
 
-    </div>
+    </div><!-- /main-content -->
   </main>
 
   <script src="js/theme.js"></script>
