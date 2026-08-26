@@ -39,8 +39,10 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
     pageAccents = JSON.parse(localStorage.getItem('wavelength_page_accents')) || {};
   } catch {}
 
-  // Apply per-page accents if they exist
-  const features = ['ai', 'music', 'subjects', 'focus', 'progress', 'leaderboard'];
+  // Subjects use the fixed neutral #F5F5F5 accent; it is not a user preference.
+  // The remaining page accents may be personalised in Settings.
+  document.documentElement.style.setProperty('--accent-subjects', '#F5F5F5');
+  const features = ['ai', 'music', 'focus', 'progress', 'leaderboard'];
   features.forEach(feature => {
     if (pageAccents[feature] && /^#[0-9a-f]{6}$/i.test(pageAccents[feature])) {
       document.documentElement.style.setProperty(`--accent-${feature}`, pageAccents[feature]);
@@ -52,7 +54,7 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
   let currentPageAccent = value; // Default to global accent
   
   features.forEach(feature => {
-    if (page === `${feature}.html` || (feature === 'focus' && page === 'pomodoro.html') || (feature === 'subjects' && (page === 'subject.html' || page === 'topic.html'))) {
+    if (page === `${feature}.html` || (feature === 'focus' && page === 'pomodoro.html')) {
       if (pageAccents[feature] && /^#[0-9a-f]{6}$/i.test(pageAccents[feature])) {
         currentPageAccent = pageAccents[feature];
       } else {
@@ -62,6 +64,11 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
       }
     }
   });
+
+  // Subject, topic and subjects-list pages always use the fixed neutral accent.
+  if (page === 'subjects.html' || page === 'subject.html' || page === 'topic.html') {
+    currentPageAccent = '#F5F5F5';
+  }
 
   // Always set the preferred accent so we can use it for global elements like the cursor
   document.documentElement.style.setProperty('--accent-preferred', currentPageAccent);

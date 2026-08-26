@@ -251,7 +251,7 @@ function initAccentPicker() {
 
   // Set active chips for each page
   const pageAccents = getPageAccents();
-  ['ai', 'music', 'subjects', 'focus', 'progress', 'leaderboard'].forEach(p => {
+  ['ai', 'music', 'focus', 'progress', 'leaderboard'].forEach(p => {
     if (pageAccents[p]) {
       applyAccentColor(pageAccents[p], false, p);
     }
@@ -278,9 +278,8 @@ function initAccentPicker() {
     global:      '#D4AF37',
     ai:          '#ff3333',
     music:       '#2F80ED',
-    subjects:    '#00674F',
     focus:       '#7C3AED',
-    progress:    '#D97706',
+    progress:    '#00674F',
     leaderboard: '#E11D74',
   };
 
