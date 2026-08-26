@@ -7,10 +7,13 @@ const syllabusExerciseSchema = new mongoose.Schema(
     unitId: { type: mongoose.Schema.Types.ObjectId, ref: 'Unit', required: true, index: true },
     topicId: { type: mongoose.Schema.Types.ObjectId, ref: 'Topic', required: true, index: true },
     relatedObjectiveIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'SyllabusObjective' }],
+    syllabusObjective: { type: mongoose.Schema.Types.ObjectId, ref: 'SyllabusObjective', index: true },
     question: { type: String, required: true },
     answer: { type: String, required: true },
     markScheme: { type: String, default: '' },
     marks: { type: Number, default: 1 },
+    xpReward: { type: Number, default: 20, min: 0, max: 1000 },
+    explanation: { type: String, default: '' },
     difficulty: {
       type: String,
       enum: ['easy', 'medium', 'hard'],

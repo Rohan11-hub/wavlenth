@@ -34,14 +34,14 @@ exports.getTopicContent = async (req, res, next) => {
     const { subject, unit, topic } = req.params;
 
     // Resolve ObjectIds from string codes to maintain frontend compatibility
-    const subDoc = await Subject.findOne({ code: subject });
+    const subDoc = await Subject.findOne({ code: subject, status: 'published' });
     // Assuming unitCode is passed, but maybe it's just the ID string like "chem-unit-1"
     // For now, let's just query by whatever unique field it is, or we'll assume the frontend passes the right thing.
     // Actually, in the old system, unit was just "chem-unit-1" and topic was "chem-1-1-1"
     // Let's assume Unit.title or Unit.unitNumber matches? No, we should add `code` to Unit and Topic as well.
     // Since we already added `topicCode` to Topic, let's add `code` to Unit.
-    const unitDoc = await Unit.findOne({ subjectId: subDoc?._id, unitNumber: parseInt(unit.replace(/[^\d]/g, '')) || 0 });
-    const topicDoc = await Topic.findOne({ unitId: unitDoc?._id, topicCode: topic });
+    const unitDoc = await Unit.findOne({ subjectId: subDoc?._id, unitNumber: parseInt(unit.replace(/[^\d]/g, '')) || 0, status: 'published' });
+    const topicDoc = await Topic.findOne({ unitId: unitDoc?._id, topicCode: topic, status: 'published' });
 
     if (!subDoc || !unitDoc || !topicDoc) {
       return res.status(404).json({ success: false, message: 'Topic not found in CMS tree' });
@@ -52,7 +52,7 @@ exports.getTopicContent = async (req, res, next) => {
     const topicId = topicDoc._id;
 
     // 1. Fetch objectives for this topic
-    const objectives = await SyllabusObjective.find({ subjectId, unitId, topicId }).sort('order objectiveNumber').lean();
+    const objectives = await SyllabusObjective.find({ subjectId, unitId, topicId, status: 'published' }).sort('order objectiveNumber').lean();
     
     // 2. Fetch published content
     const notes = await SyllabusNote.find({ subjectId, unitId, topicId, status: 'published' }).lean();
@@ -70,17 +70,18 @@ exports.getTopicContent = async (req, res, next) => {
       obj.completed = completedIds.has(obj._id.toString());
       
       // Group content by objective (if linked)
-      obj.notes = notes.filter(n => n.syllabusObjective && n.syllabusObjective.toString() === obj._id.toString());
-      obj.videos = videos.filter(v => v.syllabusObjective && v.syllabusObjective.toString() === obj._id.toString());
-      obj.flashcards = flashcards.filter(f => f.syllabusObjective && f.syllabusObjective.toString() === obj._id.toString());
-      obj.exercises = exercises.filter(e => e.syllabusObjective && e.syllabusObjective.toString() === obj._id.toString());
+      const isLinked = (content) => String(content.syllabusObjective || '') === String(obj._id) || (content.relatedObjectiveIds || []).some((id) => String(id) === String(obj._id));
+      obj.notes = notes.filter(isLinked);
+      obj.videos = videos.filter(isLinked);
+      obj.flashcards = flashcards.filter(isLinked);
+      obj.exercises = exercises.filter(isLinked);
     });
 
     // We can also send unlinked content
-    const unlinkedNotes = notes.filter(n => !n.syllabusObjective);
-    const unlinkedVideos = videos.filter(v => !v.syllabusObjective);
-    const unlinkedFlashcards = flashcards.filter(f => !f.syllabusObjective);
-    const unlinkedExercises = exercises.filter(e => !e.syllabusObjective);
+    const unlinkedNotes = notes.filter(n => !n.syllabusObjective && !(n.relatedObjectiveIds || []).length);
+    const unlinkedVideos = videos.filter(v => !v.syllabusObjective && !(v.relatedObjectiveIds || []).length);
+    const unlinkedFlashcards = flashcards.filter(f => !f.syllabusObjective && !(f.relatedObjectiveIds || []).length);
+    const unlinkedExercises = exercises.filter(e => !e.syllabusObjective && !(e.relatedObjectiveIds || []).length);
 
     res.status(200).json({
       success: true,

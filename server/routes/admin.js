@@ -5,7 +5,7 @@ const protect = require('../middleware/auth');
 const admin = require('../middleware/admin');
 
 const {
-  getTree, getStats, getUsers, globalSearch,
+  getTree, getStats, getUsers, getLeaderboard, getAuditLogs, globalSearch,
   createSubject, updateSubject, deleteSubject, getSubjects,
   createUnit, updateUnit, deleteUnit, getUnits,
   createTopic, updateTopic, deleteTopic, getTopics,
@@ -24,6 +24,8 @@ router.use(admin);
 router.get('/tree', getTree);
 router.get('/stats', getStats);
 router.get('/users', getUsers);
+router.get('/leaderboard', getLeaderboard);
+router.get('/audit-logs', getAuditLogs);
 router.get('/search', globalSearch);
 
 // Hierarchy CRUD

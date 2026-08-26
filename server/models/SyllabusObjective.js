@@ -35,6 +35,19 @@ const syllabusObjectiveSchema = new mongoose.Schema(
       required: true,
       trim: true,
     },
+    status: {
+      type: String,
+      enum: ['draft', 'published'],
+      default: 'draft',
+    },
+    // This is deliberately authored by an admin rather than inferred from a
+    // generic subject prompt. It is the boundary for the objective tutor.
+    aiInstructions: {
+      type: String,
+      default: '',
+      trim: true,
+      maxlength: 12000,
+    },
     order: {
       type: Number,
       default: 0,

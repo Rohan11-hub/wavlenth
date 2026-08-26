@@ -7,6 +7,7 @@ const syllabusNoteSchema = new mongoose.Schema(
     unitId: { type: mongoose.Schema.Types.ObjectId, ref: 'Unit', required: true, index: true },
     topicId: { type: mongoose.Schema.Types.ObjectId, ref: 'Topic', required: true, index: true },
     relatedObjectiveIds: [{ type: mongoose.Schema.Types.ObjectId, ref: 'SyllabusObjective' }],
+    syllabusObjective: { type: mongoose.Schema.Types.ObjectId, ref: 'SyllabusObjective', index: true },
     title: { type: String, required: true },
     content: { type: String, required: true }, // Markdown
     status: {

@@ -1,5 +1,6 @@
 const XPTransaction = require('../models/XPTransaction');
 const User = require('../models/User');
+const SyllabusExercise = require('../models/SyllabusExercise');
 const {
   calculateLevel,
   getXPForNextLevel,
@@ -10,6 +11,21 @@ const {
   getXPByExercise,
   getXPForContent,
 } = require('../services/xpService');
+const { awardXP } = require('../services/xpService');
+
+// The browser never supplies XP. The server reads the reward stored by an
+// admin on the published exercise and records a deduplicated transaction.
+exports.submitSyllabusExercise = async (req, res, next) => {
+  try {
+    const { exerciseId, answer } = req.body;
+    const exercise = await SyllabusExercise.findOne({ _id: exerciseId, status: 'published' });
+    if (!exercise) return res.status(404).json({ success: false, message: 'Published exercise not found.' });
+    const normalise = (value) => String(value || '').trim().toLowerCase().replace(/\s+/g, ' ');
+    const correct = normalise(answer) === normalise(exercise.answer);
+    const result = correct ? await awardXP(req.user._id, 'EXERCISE_COMPLETED', String(exercise._id), { amountOverride: exercise.xpReward, label: `Completed exercise: ${exercise.question.slice(0, 80)}` }) : { awarded: false, amount: 0 };
+    res.json({ success: true, correct, xpAwarded: result.awarded ? result.amount : 0, alreadyAwarded: Boolean(result.duplicate), explanation: exercise.explanation || exercise.markScheme || '' });
+  } catch (err) { next(err); }
+};
 
 exports.getSummary = async (req, res, next) => {
   try {

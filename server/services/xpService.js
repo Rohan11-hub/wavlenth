@@ -55,7 +55,7 @@ const awardStreakXP = async (userId, streak, date = new Date()) => {
 };
 
 async function awardXP(userId, eventType, referenceId, metadata = {}) {
-  let amount = XP_REWARDS[eventType];
+  let amount = Number.isFinite(metadata.amountOverride) ? metadata.amountOverride : XP_REWARDS[eventType];
   if (eventType === 'FOCUS_SESSION_COMPLETED') {
     const pomodoros = Math.max(0, Math.min(12, Number(metadata.pomodorosCompleted) || 0));
     amount = pomodoros * XP_REWARDS.FOCUS_SESSION_COMPLETED;
