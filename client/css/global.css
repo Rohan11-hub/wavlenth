@@ -24,9 +24,9 @@
   --accent-dashboard: #D4AF37;
   --accent-music: #2F80ED;
   --accent-ai: #ff3333;
-  --accent-subjects: #00674F;
+  --accent-subjects: #f5f5f5;
   --accent-focus: #C026D3;
-  --accent-progress: #cc5500;
+  --accent-progress: #00674F;
   --accent-leaderboard: #e11d74;
 
   /* Primary accent (landing page uses gold — ties to Dashboard) */
