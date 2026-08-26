@@ -21,12 +21,13 @@
 }
 
 .section-heading {
-  color: var(--accent-primary);
+  color: var(--accent-subjects);
 }
+
 .subject-search {
   width: 100%;
   background: var(--card);
-  border: 1px solid color-mix(in srgb, var(--accent-primary) 30%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent-subjects) 30%, transparent);
   border-radius: 14px;
   padding: 14px 18px;
   font-family: var(--font-body);
@@ -41,8 +42,8 @@
 
 .subject-search:focus {
   outline: none;
-  border-color: var(--accent-primary);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-primary) 15%, transparent);
+  border-color: var(--accent-subjects);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-subjects) 15%, transparent);
 }
 
 /* ---------- Subject grid ---------- */
@@ -53,10 +54,10 @@
 }
 
 .subject-card {
-  --card-accent: var(--accent-primary);
+  --card-accent: var(--accent-subjects);
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--accent-primary);
+  border-left: 3px solid var(--accent-subjects);
   border-radius: 18px;
   padding: var(--space-lg);
   display: flex;
@@ -78,7 +79,7 @@
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+  background: color-mix(in srgb, var(--accent-subjects) 12%, transparent);
   font-size: 1.5rem;
   margin-bottom: 4px;
 }
@@ -158,7 +159,7 @@
   gap: var(--space-sm);
   background: var(--card);
   border: 1px solid var(--border);
-  border-left: 3px solid var(--chip-accent, var(--accent-primary));
+  border-left: 3px solid var(--chip-accent, var(--accent-subjects));
   border-radius: 12px;
   padding: 10px 16px;
   font-family: var(--font-mono);
@@ -169,7 +170,7 @@
 
 .recent-chip:hover {
   transform: translateY(-2px);
-  border-left-color: var(--chip-accent, var(--accent-primary));
+  border-left-color: var(--chip-accent, var(--accent-subjects));
 }
 
 .recent-empty {

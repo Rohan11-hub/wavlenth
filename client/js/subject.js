@@ -48,7 +48,7 @@ class SubjectPage {
 
         const data = this.subjectData;
         const themeAccent = getComputedStyle(document.documentElement)
-            .getPropertyValue('--accent-primary').trim();
+            .getPropertyValue('--accent-subjects').trim();
         const color = themeAccent || data.color || '#00674F'; // deep teal is subjects default
 
         // Update page title

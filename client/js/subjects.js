@@ -15,7 +15,7 @@ const MAX_RECENT = 3;
 
 /* ============================================================
    APPLY PER-CARD ACCENT COLORS
-   --card-accent is now driven by --accent-primary (the
+   --card-accent is now driven by --accent-subjects (the
    per-page accent the user picks in Settings), so we no
    longer override it with each card's individual color.
    The data-color attribute is kept for recent-subject
@@ -23,7 +23,7 @@ const MAX_RECENT = 3;
    ============================================================ */
 function applyCardAccents() {
   // No override needed: subjects.css sets --card-accent to
-  // var(--accent-primary) which theme.js keeps in sync.
+  // var(--accent-subjects) which theme.js keeps in sync.
 }
 
 /* ============================================================
@@ -87,7 +87,7 @@ function renderRecentSubjects() {
     const chip = document.createElement('span');
     chip.className = 'recent-chip';
     // Don't override --chip-accent so it inherits
-    // --accent-primary (the page accent from Settings)
+    // --accent-subjects (the page accent from Settings)
     chip.textContent = subject.name;
     list.appendChild(chip);
   });
