@@ -127,7 +127,7 @@ function setupAITutor(subtopic, exercise, unit) {
 }
 
 async function loadSyllabusChecklist(subject, unit, topic) {
-  const token = localStorage.getItem('wl_token');
+  const token = localStorage.getItem('wavelength_token');
   if (!token) return;
 
   try {
@@ -192,7 +192,7 @@ function renderChecklist(objectives) {
       document.getElementById('syllabusProgress').textContent = `${completedCount} / ${objectives.length} completed`;
       
       // API Call
-      const token = localStorage.getItem('wl_token');
+      const token = localStorage.getItem('wavelength_token');
       await fetch('/api/syllabus/progress', {
         method: 'POST',
         headers: {

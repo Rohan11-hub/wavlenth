@@ -1,5 +1,5 @@
-const token = localStorage.getItem('wavelength_token') || localStorage.getItem('wl_token');
-const user = JSON.parse(localStorage.getItem('wavelength_user') || localStorage.getItem('wl_user') || 'null');
+const token = localStorage.getItem('wavelength_token');
+const user = JSON.parse(localStorage.getItem('wavelength_user') || 'null');
 if (!token || !user || user.role !== 'admin') location.href = 'admin-login.html';
 const API = (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:') ? 'http://localhost:5000/api' : (window.WAVELENGTH_API_URL || 'https://wvl-try.onrender.com/api');
 const app = document.getElementById('app'), title = document.getElementById('viewTitle');
@@ -15,7 +15,7 @@ const select=(name,items,label,value,required=true)=>`<select name="${name}" ${r
 const field=(label,name,value='',type='text',attrs='')=>`<label>${label}${type==='textarea'?`<textarea name="${name}" ${attrs}>${esc(value)}</textarea>`:`<input type="${type}" name="${name}" value="${esc(value)}" ${attrs}>`}</label>`;
 function form(heading,fields){return `<section class="form-card"><h2>${heading}</h2><form id="editorForm" class="editor-form">${fields}<div class="form-actions"><button class="btn btn-primary">Save</button><button class="btn btn-quiet" type="button" onclick="navigate(state.view)">Cancel</button></div></form></section>`;}
 document.getElementById('adminIdentity').textContent=user?.email||'Administrator';
-document.getElementById('adminLogoutBtn').onclick=()=>{['wavelength_token','wavelength_user','wl_token','wl_user','loggedIn'].forEach(k=>localStorage.removeItem(k));location.href='admin-login.html';};
+document.getElementById('adminLogoutBtn').onclick=()=>{['wavelength_token','wavelength_user','wavelength_profile','loggedIn'].forEach(k=>localStorage.removeItem(k));location.href='admin-login.html';};
 document.querySelectorAll('.sidebar-link').forEach(a=>a.onclick=e=>{e.preventDefault();navigate(a.dataset.view);});
 async function navigate(view){state.view=view;document.querySelectorAll('.sidebar-link').forEach(a=>a.classList.toggle('active',a.dataset.view===view));title.textContent=({dashboard:'Dashboard',subjects:'Subjects',units:'Units & topics',objectives:'Syllabus objectives',content:'Content',exercises:'Exercises',students:'Students',leaderboard:'XP & leaderboard',activity:'Activity log',settings:'Settings'})[view];try{if(['subjects','units','objectives','content','exercises'].includes(view))await context();await render();}catch(e){notice(e.message,true);}}
 async function render(){if(state.view==='dashboard')return dashboard();if(state.view==='subjects')return subjects();if(state.view==='units')return units();if(state.view==='objectives')return objectives();if(state.view==='content')return content('notes');if(state.view==='exercises')return content('exercises');if(state.view==='students')return students();if(state.view==='leaderboard')return leaderboard();if(state.view==='settings')return settings();return activity();}

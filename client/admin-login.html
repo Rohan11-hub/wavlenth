@@ -49,8 +49,9 @@
         const data = await res.json();
         
         if (data.success && data.user.role === 'admin') {
-          localStorage.setItem('wl_token', data.token);
-          localStorage.setItem('wl_user', JSON.stringify(data.user));
+          localStorage.setItem('wavelength_token', data.token);
+          localStorage.setItem('wavelength_user', JSON.stringify(data.user));
+          localStorage.setItem('loggedIn', 'true');
           window.location.href = 'admin.html';
         } else if (data.success) {
           errEl.textContent = 'Access denied. Admin accounts only.';
