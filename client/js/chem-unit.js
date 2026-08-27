@@ -1,14 +1,13 @@
 /* ============================================
    CHEM-UNIT.JS — Wavelength
-   Chemistry unit page: shows all exercises
-   within a given unit.
+   Chemistry unit page: lists all topics within
+   a given unit. Clicking a topic goes directly
+   to the topic content page — no intermediate
+   exercise layer.
    URL: chem-unit.html?unit=<unitId>
 ============================================ */
 
 redirectIfLoggedOut();
-
-const CHEM_COLOR = getComputedStyle(document.documentElement)
-  .getPropertyValue('--accent-subjects').trim() || '#00674F';
 
 const params = new URLSearchParams(window.location.search);
 const unitId = params.get('unit') || '';
@@ -43,23 +42,28 @@ function renderUnit(data, unit) {
   document.getElementById('unitTitle').textContent = `Unit ${unit.code} — ${unit.title}`;
   document.getElementById('unitSubtitle').textContent = `${data.name} — ${data.qualification || 'Cambridge IGCSE'}`;
 
-  const exercises = unit.exercises || [];
-  document.getElementById('exerciseCount').textContent = `${exercises.length} exercise${exercises.length !== 1 ? 's' : ''}`;
+  // "exercises" in the JSON are Topics in the Wavelength hierarchy.
+  // We link directly to the topic (chem-subtopic) page, skipping the
+  // intermediate exercise-list step that was the removed layer.
+  const topics = unit.exercises || [];
+  const countEl = document.getElementById('exerciseCount');
+  if (countEl) countEl.textContent = `${topics.length} topic${topics.length !== 1 ? 's' : ''}`;
 
   const list = document.getElementById('exercisesList');
   list.innerHTML = '';
 
-  exercises.forEach(ex => {
-    const subCount = (ex.subtopics || []).length;
+  topics.forEach(topic => {
+    const objectiveCount = (topic.subtopics || []).length;
     const card = document.createElement('a');
     card.className = 'chem-exercise-card';
-    card.href = `chem-exercise.html?unit=${encodeURIComponent(unitId)}&exercise=${encodeURIComponent(ex.id)}`;
+    // Link directly to the topic content page — the exercise (intermediate) page is no longer used.
+    card.href = `chem-subtopic.html?unit=${encodeURIComponent(unitId)}&exercise=${encodeURIComponent(topic.id)}&subtopic=${encodeURIComponent(topic.id)}`;
     card.innerHTML = `
       <div class="chem-exercise-card-left">
-        <div class="chem-exercise-card-code">${ex.code}</div>
+        <div class="chem-exercise-card-code">${topic.code}</div>
         <div class="chem-exercise-card-info">
-          <div class="chem-exercise-card-title">${ex.title}</div>
-          <div class="chem-exercise-card-meta">${subCount} subtopic${subCount !== 1 ? 's' : ''}</div>
+          <div class="chem-exercise-card-title">${topic.title}</div>
+          <div class="chem-exercise-card-meta">${objectiveCount} objective${objectiveCount !== 1 ? 's' : ''}</div>
         </div>
       </div>
       <span class="chem-exercise-card-arrow">Open →</span>
