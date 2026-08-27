@@ -7,10 +7,10 @@
 
 /* ── Variables ─────────────────────────────── */
 :root {
-  --chem: var(--accent-subjects);
-  --chem-dim: color-mix(in srgb, var(--accent-subjects) 12%, transparent);
-  --chem-supp: color-mix(in srgb, var(--accent-subjects) 60%, #8B5CF6 40%);
-  --chem-supp-dim: color-mix(in srgb, var(--accent-subjects) 8%, transparent);
+  --chem: var(--accent-sciences);
+  --chem-dim: color-mix(in srgb, var(--accent-sciences) 12%, transparent);
+  --chem-supp: color-mix(in srgb, var(--accent-sciences) 60%, #8B5CF6 40%);
+  --chem-supp-dim: color-mix(in srgb, var(--accent-sciences) 8%, transparent);
 }
 
 /* ── Breadcrumb ─────────────────────────────── */

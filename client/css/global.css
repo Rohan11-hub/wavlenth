@@ -24,10 +24,22 @@
   --accent-dashboard: #D4AF37;
   --accent-music: #2F80ED;
   --accent-ai: #ff3333;
-  --accent-subjects: #f5f5f5;
+  --accent-subjects: #f5f5f5;   /* Subjects list page — neutral */
   --accent-focus: #C026D3;
   --accent-progress: #00674F;
   --accent-leaderboard: #e11d74;
+
+  /* ── Subject group accent colours ──────────────────────────
+     These are the identity colours for each curriculum group.
+     Use these on subject/topic pages, not --accent-subjects.
+     Do NOT make whole pages these colours — use them for
+     headings, active tabs, buttons, progress bars, highlights. */
+  --accent-sciences:  #E11D74;   /* Chemistry, Physics, Biology    */
+  --accent-maths:     #FF3333;   /* Mathematics                    */
+  --accent-languages: #C026D3;   /* English, German, French, Spanish */
+  --accent-business:  #2F80ED;   /* Business Studies, Economics    */
+  --accent-computing: #00674F;   /* Computer Science, ICT          */
+  --accent-sst:       #D4AF37;   /* Geography, History, Env. Mgmt, Global Perspectives */
 
   /* Primary accent (landing page uses gold — ties to Dashboard) */
   --accent-primary: var(--accent-dashboard);
