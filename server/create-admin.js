@@ -125,8 +125,12 @@ async function createAdmin() {
         console.log(`\n✓ ${email} is already an admin. No changes made.`);
       } else {
         user.role = 'admin';
+        // Also reset the password so it is guaranteed to be a valid bcrypt hash.
+        // The pre-save hook only runs when passwordHash is modified — setting it
+        // explicitly here ensures the hook fires and hashes the new value.
+        user.passwordHash = password;
         await user.save();
-        console.log(`\n✓ Promoted existing user ${email} to admin.`);
+        console.log(`\n✓ Promoted existing user ${email} to admin and set new password.`);
       }
     } else {
       user = await User.create({
