@@ -2,11 +2,12 @@
 const express = require('express');
 const router = express.Router();
 const protect = require('../middleware/auth');
-const { getTopicContent, toggleProgress, getTree, getSubjectDetail } = require('../controllers/syllabusController');
+const { getTree, getSubjectDetail, getTopicDetail, getExerciseContent, toggleProgress } = require('../controllers/syllabusController');
 
 router.get('/tree', getTree);
 router.get('/subject/:code', protect, getSubjectDetail);
-router.get('/:subject/:topic', protect, getTopicContent);
+router.get('/:subject/:topic/:exercise', protect, getExerciseContent);
+router.get('/:subject/:topic', protect, getTopicDetail);
 router.post('/progress', protect, toggleProgress);
 
 module.exports = router;

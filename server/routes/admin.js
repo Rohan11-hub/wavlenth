@@ -8,11 +8,12 @@ const {
   getTree, getStats, getUsers, getLeaderboard, getAuditLogs, globalSearch,
   createSubject, updateSubject, deleteSubject, getSubjects,
   createTopic, updateTopic, deleteTopic, getTopics,
+  createExercise, updateExercise, deleteExercise, getExercises,
   createObjective, updateObjective, deleteObjective, getObjectives,
   createNote, updateNote, deleteNote, getNotes,
   createVideo, updateVideo, deleteVideo, getVideos,
   createFlashcard, updateFlashcard, deleteFlashcard, getFlashcards, bulkImportFlashcards,
-  createExercise, updateExercise, deleteExercise, getExercises
+  createQuestion, updateQuestion, deleteQuestion, getQuestions,
 } = require('../controllers/adminController');
 
 router.use(protect);
@@ -31,6 +32,9 @@ router.route('/subjects/:id').put(updateSubject).delete(deleteSubject);
 router.route('/topics').get(getTopics).post(createTopic);
 router.route('/topics/:id').put(updateTopic).delete(deleteTopic);
 
+router.route('/exercises').get(getExercises).post(createExercise);
+router.route('/exercises/:id').put(updateExercise).delete(deleteExercise);
+
 router.route('/objectives').get(getObjectives).post(createObjective);
 router.route('/objectives/:id').put(updateObjective).delete(deleteObjective);
 
@@ -44,7 +48,7 @@ router.route('/flashcards').get(getFlashcards).post(createFlashcard);
 router.route('/flashcards/bulk').post(bulkImportFlashcards);
 router.route('/flashcards/:id').put(updateFlashcard).delete(deleteFlashcard);
 
-router.route('/exercises').get(getExercises).post(createExercise);
-router.route('/exercises/:id').put(updateExercise).delete(deleteExercise);
+router.route('/questions').get(getQuestions).post(createQuestion);
+router.route('/questions/:id').put(updateQuestion).delete(deleteQuestion);
 
 module.exports = router;

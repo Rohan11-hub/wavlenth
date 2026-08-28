@@ -95,19 +95,11 @@ class SubjectPage {
         <span class="topic-card-icon">${subjectIconMarkup(this.subjectData.icon)}</span>
         <span class="topic-card-name">${escHtml(topic.title)}</span>
         <p class="topic-card-desc">${escHtml(topic.description || '')}</p>
-        <div class="topic-card-bar">
-          <div class="topic-card-bar-fill" style="width: 0%;"></div>
-        </div>
-        <span class="topic-card-continue">Continue</span>
         <div class="topic-card-meta">
-          <span>📝 ${topic.notesCount || 0}</span>
-          <span>🎴 ${topic.flashcardsCount || 0}</span>
-          <span>✏ ${topic.exercisesCount || 0}</span>
+          <span>📂 ${topic.exerciseCount || 0} exercises</span>
         </div>
+        <span class="topic-card-continue">View topic</span>
       `;
-
-      const barFill = card.querySelector('.topic-card-bar-fill');
-      if (barFill) barFill.style.background = color;
 
       grid.appendChild(card);
     });

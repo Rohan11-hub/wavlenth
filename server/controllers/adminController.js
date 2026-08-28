@@ -1,6 +1,7 @@
 const mongoose = require('mongoose');
 const Subject = require('../models/Subject');
 const Topic = require('../models/Topic');
+const Exercise = require('../models/Exercise');
 const SyllabusObjective = require('../models/SyllabusObjective');
 const SyllabusNote = require('../models/SyllabusNote');
 const SyllabusVideo = require('../models/SyllabusVideo');
@@ -9,7 +10,7 @@ const SyllabusExercise = require('../models/SyllabusExercise');
 const User = require('../models/User');
 const AuditLog = require('../models/AuditLog');
 
-const CONTENT = { notes: SyllabusNote, videos: SyllabusVideo, flashcards: SyllabusFlashcard, exercises: SyllabusExercise };
+const CONTENT = { notes: SyllabusNote, videos: SyllabusVideo, flashcards: SyllabusFlashcard };
 const validId = (id) => mongoose.isValidObjectId(id);
 const pick = (source, keys) => Object.fromEntries(keys.filter((key) => source[key] !== undefined).map((key) => [key, source[key]]));
 const fail = (res, message, status = 400) => res.status(status).json({ success: false, message });
@@ -26,12 +27,12 @@ async function validateTopicHierarchy({ subjectId, topicId }) {
   }
 }
 
-async function validateObjectiveLink({ subjectId, topicId, syllabusObjective }) {
+async function validateExerciseHierarchy({ subjectId, topicId, exerciseId }) {
   await validateTopicHierarchy({ subjectId, topicId });
-  if (!syllabusObjective) return;
-  const objective = validId(syllabusObjective) && await SyllabusObjective.findById(syllabusObjective);
-  if (!objective || String(objective.subjectId) !== String(subjectId) || String(objective.topicId) !== String(topicId)) {
-    throw new Error('The linked objective must belong to the selected topic.');
+  if (!validId(exerciseId)) throw new Error('A valid exercise is required.');
+  const exercise = await Exercise.findById(exerciseId);
+  if (!exercise || String(exercise.subjectId) !== String(subjectId) || String(exercise.topicId) !== String(topicId)) {
+    throw new Error('The selected exercise must belong to the selected topic.');
   }
 }
 
@@ -43,7 +44,7 @@ async function createResource(req, res, next, Model, type, fields, validate) {
     await log(req, 'created', type, doc);
     res.status(201).json({ success: true, data: doc });
   } catch (err) {
-    if (err.message.includes('valid') || err.message.includes('objective') || err.message.includes('topic') || err.name === 'ValidationError') return fail(res, err.message);
+    if (err.message.includes('valid') || err.message.includes('exercise') || err.message.includes('topic') || err.name === 'ValidationError') return fail(res, err.message);
     next(err);
   }
 }
@@ -60,7 +61,7 @@ async function updateResource(req, res, next, Model, type, fields, validate) {
     await log(req, 'updated', type, doc, { fields: Object.keys(data) });
     res.json({ success: true, data: doc });
   } catch (err) {
-    if (err.message.includes('valid') || err.message.includes('objective') || err.message.includes('topic') || err.name === 'ValidationError') return fail(res, err.message);
+    if (err.message.includes('valid') || err.message.includes('exercise') || err.message.includes('topic') || err.name === 'ValidationError') return fail(res, err.message);
     next(err);
   }
 }
@@ -81,15 +82,21 @@ async function deleteResource(req, res, next, Model, type, childCheck) {
 
 exports.getTree = async (req, res, next) => {
   try {
-    const [subjects, topics] = await Promise.all([
+    const [subjects, topics, exercises] = await Promise.all([
       Subject.find().sort('order name').lean(),
       Topic.find().sort('order topicCode').lean(),
+      Exercise.find().sort('order exerciseCode').lean(),
     ]);
     res.json({
       success: true,
       data: subjects.map((subject) => ({
         ...subject,
-        topics: topics.filter((topic) => String(topic.subjectId) === String(subject._id)),
+        topics: topics
+          .filter((topic) => String(topic.subjectId) === String(subject._id))
+          .map((topic) => ({
+            ...topic,
+            exercises: exercises.filter((exercise) => String(exercise.topicId) === String(topic._id)),
+          })),
       })),
     });
   } catch (err) {
@@ -99,9 +106,10 @@ exports.getTree = async (req, res, next) => {
 
 exports.getStats = async (req, res, next) => {
   try {
-    const [subjects, topics, objectives, notes, videos, flashcards, exercises, students, recentActivity] = await Promise.all([
+    const [subjects, topics, exerciseGroups, objectives, notes, videos, flashcards, questions, students, recentActivity] = await Promise.all([
       Subject.countDocuments(),
       Topic.countDocuments(),
+      Exercise.countDocuments(),
       SyllabusObjective.countDocuments(),
       SyllabusNote.countDocuments({ status: 'published' }),
       SyllabusVideo.countDocuments({ status: 'published' }),
@@ -112,7 +120,7 @@ exports.getStats = async (req, res, next) => {
     ]);
     res.json({
       success: true,
-      data: { subjects, topics, objectives, publishedContent: notes + videos + flashcards, exercises, students, recentActivity },
+      data: { subjects, topics, exercises: exerciseGroups, objectives, publishedContent: notes + videos + flashcards, questions, students, recentActivity },
     });
   } catch (err) {
     next(err);
@@ -163,73 +171,83 @@ exports.getTopics = async (req, res, next) => {
 };
 exports.createTopic = (req, res, next) => createResource(req, res, next, Topic, 'topic', topicFields, validateTopic);
 exports.updateTopic = (req, res, next) => updateResource(req, res, next, Topic, 'topic', topicFields, validateTopic);
-exports.deleteTopic = (req, res, next) => deleteResource(req, res, next, Topic, 'topic', async (doc) =>
-  Boolean(await SyllabusObjective.exists({ topicId: doc._id }))
-  || Boolean(await SyllabusNote.exists({ topicId: doc._id }))
-  || Boolean(await SyllabusVideo.exists({ topicId: doc._id }))
-  || Boolean(await SyllabusFlashcard.exists({ topicId: doc._id }))
-  || Boolean(await SyllabusExercise.exists({ topicId: doc._id })));
+exports.deleteTopic = (req, res, next) => deleteResource(req, res, next, Topic, 'topic', (doc) => Exercise.exists({ topicId: doc._id }));
 
-const objectiveFields = ['subjectId', 'topicId', 'section', 'objectiveNumber', 'objectiveText', 'order', 'status', 'aiInstructions'];
-exports.getObjectives = async (req, res, next) => {
+const exerciseFields = ['subjectId', 'topicId', 'exerciseCode', 'title', 'description', 'order', 'status'];
+exports.getExercises = async (req, res, next) => {
   try {
-    res.json({ success: true, data: await SyllabusObjective.find(pick(req.query, ['subjectId', 'topicId'])).sort('order objectiveNumber').lean() });
+    res.json({ success: true, data: await Exercise.find(pick(req.query, ['subjectId', 'topicId'])).sort('order exerciseCode').lean() });
   } catch (err) {
     next(err);
   }
 };
-exports.createObjective = (req, res, next) => createResource(req, res, next, SyllabusObjective, 'objective', objectiveFields, validateTopicHierarchy);
-exports.updateObjective = (req, res, next) => updateResource(req, res, next, SyllabusObjective, 'objective', objectiveFields, validateTopicHierarchy);
-exports.deleteObjective = (req, res, next) => deleteResource(req, res, next, SyllabusObjective, 'objective', async (doc) =>
-  Boolean(await SyllabusNote.exists({ syllabusObjective: doc._id }))
-  || Boolean(await SyllabusVideo.exists({ syllabusObjective: doc._id }))
-  || Boolean(await SyllabusFlashcard.exists({ syllabusObjective: doc._id }))
-  || Boolean(await SyllabusExercise.exists({ syllabusObjective: doc._id })));
+exports.createExercise = (req, res, next) => createResource(req, res, next, Exercise, 'exercise', exerciseFields, validateTopicHierarchy);
+exports.updateExercise = (req, res, next) => updateResource(req, res, next, Exercise, 'exercise', exerciseFields, validateTopicHierarchy);
+exports.deleteExercise = (req, res, next) => deleteResource(req, res, next, Exercise, 'exercise', async (doc) =>
+  Boolean(await SyllabusObjective.exists({ exerciseId: doc._id }))
+  || Boolean(await SyllabusNote.exists({ exerciseId: doc._id }))
+  || Boolean(await SyllabusVideo.exists({ exerciseId: doc._id }))
+  || Boolean(await SyllabusFlashcard.exists({ exerciseId: doc._id }))
+  || Boolean(await SyllabusExercise.exists({ exerciseId: doc._id })));
+
+const objectiveFields = ['subjectId', 'topicId', 'exerciseId', 'section', 'objectiveNumber', 'objectiveText', 'order', 'status', 'aiInstructions'];
+exports.getObjectives = async (req, res, next) => {
+  try {
+    res.json({ success: true, data: await SyllabusObjective.find(pick(req.query, ['subjectId', 'topicId', 'exerciseId'])).sort('order objectiveNumber').lean() });
+  } catch (err) {
+    next(err);
+  }
+};
+exports.createObjective = (req, res, next) => createResource(req, res, next, SyllabusObjective, 'objective', objectiveFields, validateExerciseHierarchy);
+exports.updateObjective = (req, res, next) => updateResource(req, res, next, SyllabusObjective, 'objective', objectiveFields, validateExerciseHierarchy);
+exports.deleteObjective = (req, res, next) => deleteResource(req, res, next, SyllabusObjective, 'objective');
 
 for (const [route, Model] of Object.entries(CONTENT)) {
   const fields = route === 'notes'
-    ? ['subjectId', 'topicId', 'syllabusObjective', 'title', 'content', 'order', 'status']
+    ? ['subjectId', 'topicId', 'exerciseId', 'title', 'content', 'order', 'status']
     : route === 'videos'
-      ? ['subjectId', 'topicId', 'syllabusObjective', 'title', 'videoURL', 'description', 'order', 'status']
-      : route === 'flashcards'
-        ? ['subjectId', 'topicId', 'syllabusObjective', 'question', 'answer', 'order', 'status']
-        : ['subjectId', 'topicId', 'syllabusObjective', 'question', 'answer', 'markScheme', 'explanation', 'marks', 'difficulty', 'questionType', 'options', 'order', 'status', 'xpReward'];
+      ? ['subjectId', 'topicId', 'exerciseId', 'title', 'videoURL', 'description', 'order', 'status']
+      : ['subjectId', 'topicId', 'exerciseId', 'question', 'answer', 'order', 'status'];
   const singular = route.slice(0, -1);
   const capital = singular[0].toUpperCase() + singular.slice(1);
   exports[`get${capital}s`] = async (req, res, next) => {
     try {
-      res.json({ success: true, data: await Model.find(pick(req.query, ['subjectId', 'topicId', 'syllabusObjective'])).sort('order -createdAt').lean() });
+      res.json({ success: true, data: await Model.find(pick(req.query, ['subjectId', 'topicId', 'exerciseId'])).sort('order -createdAt').lean() });
     } catch (err) {
       next(err);
     }
   };
-  exports[`create${capital}`] = (req, res, next) => createResource(req, res, next, Model, singular, fields, validateObjectiveLink);
-  exports[`update${capital}`] = (req, res, next) => updateResource(req, res, next, Model, singular, fields, validateObjectiveLink);
+  exports[`create${capital}`] = (req, res, next) => createResource(req, res, next, Model, singular, fields, validateExerciseHierarchy);
+  exports[`update${capital}`] = (req, res, next) => updateResource(req, res, next, Model, singular, fields, validateExerciseHierarchy);
   exports[`delete${capital}`] = (req, res, next) => deleteResource(req, res, next, Model, singular);
 }
 
+const questionFields = ['subjectId', 'topicId', 'exerciseId', 'question', 'answer', 'markScheme', 'explanation', 'marks', 'difficulty', 'questionType', 'options', 'order', 'status', 'xpReward'];
+exports.getQuestions = async (req, res, next) => {
+  try {
+    res.json({ success: true, data: await SyllabusExercise.find(pick(req.query, ['subjectId', 'topicId', 'exerciseId'])).sort('order -createdAt').lean() });
+  } catch (err) {
+    next(err);
+  }
+};
+exports.createQuestion = (req, res, next) => createResource(req, res, next, SyllabusExercise, 'question', questionFields, validateExerciseHierarchy);
+exports.updateQuestion = (req, res, next) => updateResource(req, res, next, SyllabusExercise, 'question', questionFields, validateExerciseHierarchy);
+exports.deleteQuestion = (req, res, next) => deleteResource(req, res, next, SyllabusExercise, 'question');
+
 exports.bulkImportFlashcards = async (req, res, next) => {
   try {
-    await validateTopicHierarchy(req.body);
-    const { subjectId, topicId, syllabusObjective, rawText, status = 'draft' } = req.body;
+    await validateExerciseHierarchy(req.body);
+    const { subjectId, topicId, exerciseId, rawText, status = 'draft' } = req.body;
     if (typeof rawText !== 'string') return fail(res, 'Flashcard text is required.');
     const cards = [...rawText.matchAll(/(?:^|\n)Q:\s*([\s\S]*?)\nA:\s*([\s\S]*?)(?=\nQ:|$)/g)]
       .map((m) => ({ question: m[1].trim(), answer: m[2].trim() }))
       .filter((c) => c.question && c.answer);
     if (!cards.length) return fail(res, 'Use one Q: and A: pair per flashcard.');
-    const docs = await SyllabusFlashcard.insertMany(cards.map((card, order) => ({
-      ...card,
-      subjectId,
-      topicId,
-      syllabusObjective: syllabusObjective || undefined,
-      relatedObjectiveIds: syllabusObjective ? [syllabusObjective] : [],
-      order,
-      status,
-    })));
+    const docs = await SyllabusFlashcard.insertMany(cards.map((card, order) => ({ ...card, subjectId, topicId, exerciseId, order, status })));
     await log(req, 'bulk_imported', 'flashcard', docs[0], { count: docs.length });
     res.status(201).json({ success: true, data: docs });
   } catch (err) {
-    if (err.message.includes('valid') || err.message.includes('objective') || err.message.includes('topic')) return fail(res, err.message);
+    if (err.message.includes('valid') || err.message.includes('exercise') || err.message.includes('topic')) return fail(res, err.message);
     next(err);
   }
 };
@@ -237,14 +255,15 @@ exports.bulkImportFlashcards = async (req, res, next) => {
 exports.globalSearch = async (req, res, next) => {
   try {
     const q = String(req.query.q || '').trim();
-    if (!q) return res.json({ success: true, data: [] });
+    if (!q) return res.json({ success: true, data: { subjects: [], topics: [], exercises: [], objectives: [] } });
     const regex = new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
-    const [subjects, topics, objectives] = await Promise.all([
+    const [subjects, topics, exercises, objectives] = await Promise.all([
       Subject.find({ name: regex }).limit(8).lean(),
       Topic.find({ title: regex }).limit(8).lean(),
+      Exercise.find({ title: regex }).limit(8).lean(),
       SyllabusObjective.find({ objectiveText: regex }).limit(8).lean(),
     ]);
-    res.json({ success: true, data: { subjects, topics, objectives } });
+    res.json({ success: true, data: { subjects, topics, exercises, objectives } });
   } catch (err) {
     next(err);
   }

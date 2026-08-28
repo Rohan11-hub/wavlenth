@@ -7,12 +7,13 @@ const SyllabusExercise = require('../models/SyllabusExercise');
 const User = require('../models/User');
 const Subject = require('../models/Subject');
 const Topic = require('../models/Topic');
+const Exercise = require('../models/Exercise');
 
-async function countByTopic(Model, topicIds) {
-  if (!topicIds.length) return new Map();
+async function countByExercise(Model, exerciseIds) {
+  if (!exerciseIds.length) return new Map();
   const rows = await Model.aggregate([
-    { $match: { topicId: { $in: topicIds }, status: 'published' } },
-    { $group: { _id: '$topicId', count: { $sum: 1 } } },
+    { $match: { exerciseId: { $in: exerciseIds }, status: 'published' } },
+    { $group: { _id: '$exerciseId', count: { $sum: 1 } } },
   ]);
   return new Map(rows.map((row) => [String(row._id), row.count]));
 }
@@ -21,10 +22,16 @@ exports.getTree = async (req, res, next) => {
   try {
     const subjects = await Subject.find({ status: 'published', isActive: { $ne: false } }).sort('order name').lean();
     const topics = await Topic.find({ status: 'published' }).sort('order topicCode').lean();
+    const exercises = await Exercise.find({ status: 'published' }).sort('order exerciseCode').lean();
 
     const tree = subjects.map((subject) => ({
       ...subject,
-      topics: topics.filter((topic) => String(topic.subjectId) === String(subject._id)),
+      topics: topics
+        .filter((topic) => String(topic.subjectId) === String(subject._id))
+        .map((topic) => ({
+          ...topic,
+          exercises: exercises.filter((exercise) => String(exercise.topicId) === String(topic._id)),
+        })),
     }));
 
     res.status(200).json({ success: true, data: tree });
@@ -40,44 +47,26 @@ exports.getSubjectDetail = async (req, res, next) => {
 
     const topics = await Topic.find({ subjectId: subject._id, status: 'published' }).sort('order topicCode').lean();
     const topicIds = topics.map((topic) => topic._id);
+    const exercises = await Exercise.find({ topicId: { $in: topicIds }, status: 'published' }).sort('order exerciseCode').lean();
 
-    const [notesMap, videosMap, flashcardsMap, exercisesMap, objectivesMap] = await Promise.all([
-      countByTopic(SyllabusNote, topicIds),
-      countByTopic(SyllabusVideo, topicIds),
-      countByTopic(SyllabusFlashcard, topicIds),
-      countByTopic(SyllabusExercise, topicIds),
-      countByTopic(SyllabusObjective, topicIds),
-    ]);
-
-    const enrichedTopics = topics.map((topic) => {
-      const id = String(topic._id);
-      return {
-        ...topic,
-        notesCount: notesMap.get(id) || 0,
-        videosCount: videosMap.get(id) || 0,
-        flashcardsCount: flashcardsMap.get(id) || 0,
-        exercisesCount: exercisesMap.get(id) || 0,
-        objectivesCount: objectivesMap.get(id) || 0,
-      };
+    const exercisesByTopic = new Map();
+    exercises.forEach((exercise) => {
+      const key = String(exercise.topicId);
+      if (!exercisesByTopic.has(key)) exercisesByTopic.set(key, []);
+      exercisesByTopic.get(key).push(exercise);
     });
 
-    const totals = enrichedTopics.reduce(
-      (acc, topic) => ({
-        notes: acc.notes + topic.notesCount,
-        videos: acc.videos + topic.videosCount,
-        flashcards: acc.flashcards + topic.flashcardsCount,
-        exercises: acc.exercises + topic.exercisesCount,
-        objectives: acc.objectives + topic.objectivesCount,
-      }),
-      { notes: 0, videos: 0, flashcards: 0, exercises: 0, objectives: 0 }
-    );
+    const enrichedTopics = topics.map((topic) => ({
+      ...topic,
+      exerciseCount: (exercisesByTopic.get(String(topic._id)) || []).length,
+    }));
 
     res.status(200).json({
       success: true,
       data: {
         ...subject,
         topics: enrichedTopics,
-        totals,
+        totals: { topics: topics.length, exercises: exercises.length },
       },
     });
   } catch (err) {
@@ -85,7 +74,7 @@ exports.getSubjectDetail = async (req, res, next) => {
   }
 };
 
-exports.getTopicContent = async (req, res, next) => {
+exports.getTopicDetail = async (req, res, next) => {
   try {
     const { subject: subjectCode, topic: topicCode } = req.params;
 
@@ -93,18 +82,75 @@ exports.getTopicContent = async (req, res, next) => {
     const topicDoc = await Topic.findOne({ subjectId: subDoc?._id, topicCode, status: 'published' });
 
     if (!subDoc || !topicDoc) {
-      return res.status(404).json({ success: false, message: 'Topic not found in CMS tree' });
+      return res.status(404).json({ success: false, message: 'Topic not found.' });
     }
 
-    const subjectId = subDoc._id;
-    const topicId = topicDoc._id;
+    const exerciseList = await Exercise.find({ subjectId: subDoc._id, topicId: topicDoc._id, status: 'published' }).sort('order exerciseCode').lean();
+    const exerciseIds = exerciseList.map((exercise) => exercise._id);
 
-    const [objectives, notes, videos, flashcards, exercises] = await Promise.all([
-      SyllabusObjective.find({ subjectId, topicId, status: 'published' }).sort('order objectiveNumber').lean(),
-      SyllabusNote.find({ subjectId, topicId, status: 'published' }).sort('order title').lean(),
-      SyllabusVideo.find({ subjectId, topicId, status: 'published' }).sort('order title').lean(),
-      SyllabusFlashcard.find({ subjectId, topicId, status: 'published' }).sort('order').lean(),
-      SyllabusExercise.find({ subjectId, topicId, status: 'published' }).sort('order').lean(),
+    const [notesMap, videosMap, flashcardsMap, questionsMap, objectivesMap] = await Promise.all([
+      countByExercise(SyllabusNote, exerciseIds),
+      countByExercise(SyllabusVideo, exerciseIds),
+      countByExercise(SyllabusFlashcard, exerciseIds),
+      countByExercise(SyllabusExercise, exerciseIds),
+      countByExercise(SyllabusObjective, exerciseIds),
+    ]);
+
+    const exercises = exerciseList.map((exercise) => {
+      const id = String(exercise._id);
+      return {
+        ...exercise,
+        notesCount: notesMap.get(id) || 0,
+        videosCount: videosMap.get(id) || 0,
+        flashcardsCount: flashcardsMap.get(id) || 0,
+        questionsCount: questionsMap.get(id) || 0,
+        objectivesCount: objectivesMap.get(id) || 0,
+      };
+    });
+
+    res.status(200).json({
+      success: true,
+      subject: {
+        _id: subDoc._id,
+        name: subDoc.name,
+        code: subDoc.code,
+        color: subDoc.color,
+        icon: subDoc.icon,
+        description: subDoc.description,
+      },
+      topic: {
+        _id: topicDoc._id,
+        topicCode: topicDoc.topicCode,
+        title: topicDoc.title,
+        description: topicDoc.description,
+      },
+      exercises,
+    });
+  } catch (err) {
+    next(err);
+  }
+};
+
+exports.getExerciseContent = async (req, res, next) => {
+  try {
+    const { subject: subjectCode, topic: topicCode, exercise: exerciseCode } = req.params;
+
+    const subDoc = await Subject.findOne({ code: subjectCode, status: 'published', isActive: { $ne: false } });
+    const topicDoc = await Topic.findOne({ subjectId: subDoc?._id, topicCode, status: 'published' });
+    const exerciseDoc = await Exercise.findOne({ topicId: topicDoc?._id, exerciseCode, status: 'published' });
+
+    if (!subDoc || !topicDoc || !exerciseDoc) {
+      return res.status(404).json({ success: false, message: 'Exercise not found.' });
+    }
+
+    const { subjectId, topicId, _id: exerciseId } = exerciseDoc;
+
+    const [objectives, notes, videos, flashcards, questions] = await Promise.all([
+      SyllabusObjective.find({ subjectId, topicId, exerciseId, status: 'published' }).sort('order objectiveNumber').lean(),
+      SyllabusNote.find({ subjectId, topicId, exerciseId, status: 'published' }).sort('order title').lean(),
+      SyllabusVideo.find({ subjectId, topicId, exerciseId, status: 'published' }).sort('order title').lean(),
+      SyllabusFlashcard.find({ subjectId, topicId, exerciseId, status: 'published' }).sort('order').lean(),
+      SyllabusExercise.find({ subjectId, topicId, exerciseId, status: 'published' }).sort('order').lean(),
     ]);
 
     let completedIds = new Set();
@@ -127,20 +173,24 @@ exports.getTopicContent = async (req, res, next) => {
         code: subDoc.code,
         color: subDoc.color,
         icon: subDoc.icon,
-        description: subDoc.description,
       },
       topic: {
         _id: topicDoc._id,
         topicCode: topicDoc.topicCode,
         title: topicDoc.title,
-        description: topicDoc.description,
+      },
+      exercise: {
+        _id: exerciseDoc._id,
+        exerciseCode: exerciseDoc.exerciseCode,
+        title: exerciseDoc.title,
+        description: exerciseDoc.description,
         progress,
       },
       objectives,
       notes,
       videos,
       flashcards,
-      exercises,
+      questions,
     });
   } catch (err) {
     next(err);
