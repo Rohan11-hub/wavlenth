@@ -1,69 +1,107 @@
 /* ============================================
    WAVELENGTH — SUBJECTS.JS
-   Search filtering, per-card accent colors,
-   and recently-opened tracking. Auth/theme/
-   logout handled by auth.js / theme.js.
+   Loads subjects dynamically from /api/syllabus/tree.
 ============================================ */
 
-// ============================
-// ROUTE PROTECTION
-// ============================
 redirectIfLoggedOut();
 
 const RECENT_KEY = 'wavelength_recent_subjects';
 const MAX_RECENT = 3;
 
-/* ============================================================
-   APPLY PER-CARD ACCENT COLORS
-   --card-accent is now driven by --accent-subjects (the
-   per-page accent the user picks in Settings), so we no
-   longer override it with each card's individual color.
-   The data-color attribute is kept for recent-subject
-   history but is not applied visually.
-   ============================================================ */
-function applyCardAccents() {
-  // No override needed: subjects.css sets --card-accent to
-  // var(--accent-subjects) which theme.js keeps in sync.
+async function loadSubjects() {
+  const loadingEl = document.getElementById('subjectsLoading');
+  const gridEl = document.getElementById('subjectGrid');
+  const noResults = document.getElementById('noResults');
+
+  try {
+    const res = await fetch(`${API_BASE_URL}/syllabus/tree`);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+
+    if (!data.success || !Array.isArray(data.data)) {
+      throw new Error('Unexpected response from syllabus tree');
+    }
+
+    loadingEl.style.display = 'none';
+    gridEl.style.display = '';
+
+    if (!data.data.length) {
+      loadingEl.style.display = 'block';
+      loadingEl.textContent = 'No published subjects yet.';
+      return;
+    }
+
+    renderSubjects(data.data);
+    initSearch();
+    renderRecentSubjects();
+  } catch (err) {
+    console.error('[Subjects] Failed to load:', err);
+    loadingEl.textContent = 'Could not load subjects. Please try again.';
+  }
 }
 
-/* ============================================================
-   SEARCH FILTER
-   Filters instantly as the user types, matching
-   against subject name.
-   ============================================================ */
-function initSearch() {
-  const input = document.getElementById('subjectSearch');
-  const cards = document.querySelectorAll('.subject-card');
-  const noResults = document.getElementById('noResults');
-  if (!input) return;
+function renderSubjects(subjects) {
+  const grid = document.getElementById('subjectGrid');
+  grid.innerHTML = '';
 
-  input.addEventListener('input', () => {
-    const query = input.value.trim().toLowerCase();
-    let visibleCount = 0;
+  subjects.forEach(subject => {
+    const colour = subject.color || '#E11D74';
+    const icon = subjectIconMarkup(subject.icon);
 
-    cards.forEach(card => {
-      const name = card.dataset.subject.toLowerCase();
-      const matches = name.includes(query);
-      card.classList.toggle('hidden', !matches);
-      if (matches) visibleCount++;
+    const card = document.createElement('a');
+    card.className = 'subject-card';
+    card.dataset.subject = subject.name;
+    card.dataset.color = colour;
+    card.href = `subject.html?code=${encodeURIComponent(subject.code)}`;
+    card.style.setProperty('--card-accent', colour);
+    card.style.borderLeftColor = colour;
+
+    card.innerHTML = `
+      <span class="subject-icon">${icon}</span>
+      <h3 class="subject-name">${escHtml(subject.name)}</h3>
+      <p class="subject-desc">${escHtml(subject.description || '')}</p>
+      <div class="subject-bar">
+        <div class="subject-bar-fill" style="width:0%;background:${colour}"></div>
+      </div>
+      <span class="subject-continue" style="color:${colour};border-color:${colour}">Continue</span>
+    `;
+
+    card.addEventListener('click', () => {
+      saveRecentSubject(subject.name, colour, subject.code);
     });
 
-    noResults?.classList.toggle('hidden', visibleCount !== 0);
+    grid.appendChild(card);
   });
 }
 
-/* ============================================================
-   RECENTLY OPENED
-   Records a subject the moment its card is clicked
-   (before navigation happens), keeping the 3 most recent.
-   ============================================================ */
-function getRecentSubjects() {
-  return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]');
+function initSearch() {
+  const input = document.getElementById('subjectSearch');
+  const noResult = document.getElementById('noResults');
+  if (!input) return;
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    const cards = document.querySelectorAll('#subjectGrid .subject-card');
+    let visible = 0;
+
+    cards.forEach(card => {
+      const matches = card.dataset.subject.toLowerCase().includes(q);
+      card.classList.toggle('hidden', !matches);
+      if (matches) visible++;
+    });
+
+    noResult?.classList.toggle('hidden', visible !== 0 || !q);
+  });
 }
 
-function saveRecentSubject(name, color) {
+function getRecentSubjects() {
+  try { return JSON.parse(localStorage.getItem(RECENT_KEY) || '[]'); }
+  catch { return []; }
+}
+
+function saveRecentSubject(name, color, code) {
   let recent = getRecentSubjects().filter(s => s.name !== name);
-  recent.unshift({ name, color }); // color kept for future use
+  recent.unshift({ name, color, code });
   recent = recent.slice(0, MAX_RECENT);
   localStorage.setItem(RECENT_KEY, JSON.stringify(recent));
 }
@@ -74,41 +112,27 @@ function renderRecentSubjects() {
   if (!list) return;
 
   const recent = getRecentSubjects();
-
   if (!recent.length) {
-    if (emptyMsg) emptyMsg.classList.remove('hidden');
+    emptyMsg?.classList.remove('hidden');
     return;
   }
-
   emptyMsg?.classList.add('hidden');
   list.innerHTML = '';
 
   recent.forEach(subject => {
-    const chip = document.createElement('span');
+    const chip = document.createElement('a');
     chip.className = 'recent-chip';
-    // Don't override --chip-accent so it inherits
-    // --accent-subjects (the page accent from Settings)
+    chip.href = `subject.html?code=${encodeURIComponent(subject.code || '')}`;
+    chip.style.setProperty('--chip-accent', subject.color || 'var(--accent-subjects)');
     chip.textContent = subject.name;
     list.appendChild(chip);
   });
 }
 
-function initRecentTracking() {
-  document.querySelectorAll('.subject-card').forEach(card => {
-    card.addEventListener('click', () => {
-      saveRecentSubject(card.dataset.subject, card.dataset.color);
-      // localStorage write completes synchronously before the
-      // browser follows the link's href, so no need to delay navigation.
-    });
-  });
+function escHtml(str) {
+  return String(str).replace(/[&<>"']/g, c =>
+    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+  );
 }
 
-/* ============================================================
-   INIT
-   ============================================================ */
-document.addEventListener('DOMContentLoaded', () => {
-  applyCardAccents();
-  initSearch();
-  initRecentTracking();
-  renderRecentSubjects();
-});
+document.addEventListener('DOMContentLoaded', loadSubjects);

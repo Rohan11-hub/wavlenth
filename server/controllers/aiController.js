@@ -27,12 +27,11 @@ exports.chat = async (req, res, next) => {
     if (objectiveId) {
       const objective = await SyllabusObjective.findById(objectiveId)
         .populate('subjectId', 'name')
-        .populate('unitId', 'unitNumber title')
         .populate('topicId', 'topicCode title');
       if (!objective || objective.status !== 'published') {
         return res.status(404).json({ success: false, message: 'The selected syllabus objective is not available.' });
       }
-      objectiveContext = `You are tutoring exactly this published syllabus objective.\nSubject: ${objective.subjectId?.name || subject || ''}\nUnit: ${objective.unitId?.unitNumber || ''} ${objective.unitId?.title || ''}\nTopic: ${objective.topicId?.topicCode || ''} ${objective.topicId?.title || ''}\nObjective ${objective.objectiveNumber} (${objective.section}): ${objective.objectiveText}\nAdmin teaching boundary: ${objective.aiInstructions || 'Teach only this objective. If asked about something outside it, say so and invite the student to switch objectives.'}`;
+      objectiveContext = `You are tutoring exactly this published syllabus objective.\nSubject: ${objective.subjectId?.name || subject || ''}\nTopic: ${objective.topicId?.topicCode || ''} ${objective.topicId?.title || ''}\nObjective ${objective.objectiveNumber} (${objective.section}): ${objective.objectiveText}\nAdmin teaching boundary: ${objective.aiInstructions || 'Teach only this objective. If asked about something outside it, say so and invite the student to switch objectives.'}`;
     }
 
     const user = await User.findById(req.user._id).select('aiConversationHistory settings');

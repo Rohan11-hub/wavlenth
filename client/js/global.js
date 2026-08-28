@@ -66,6 +66,21 @@ function toggleElement(selector) {
   if (el) el.classList.toggle('active');
 }
 
+function applySubjectAccent(color) {
+  if (!/^#[0-9a-f]{6}$/i.test(color || '')) return;
+  sessionStorage.setItem('wavelength_subject_accent', color);
+  document.documentElement.style.setProperty('--accent-subjects', color);
+  document.documentElement.style.setProperty('--subject-accent', color);
+  document.documentElement.style.setProperty('--accent-preferred', color);
+  document.documentElement.style.setProperty('--accent-primary', color);
+}
+
+function subjectIconMarkup(icon) {
+  if (!icon || icon === 'book') return '📖';
+  if (icon.length <= 4 && /\p{Extended_Pictographic}/u.test(icon)) return icon;
+  return '📖';
+}
+
 // ============================
 // CUSTOM CURSOR
 // (skipped on touch devices — no mouse to track)

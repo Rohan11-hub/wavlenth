@@ -9,12 +9,6 @@ const syllabusObjectiveSchema = new mongoose.Schema(
       required: true,
       index: true,
     },
-    unitId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: 'Unit',
-      required: true,
-      index: true,
-    },
     topicId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Topic',
@@ -40,8 +34,6 @@ const syllabusObjectiveSchema = new mongoose.Schema(
       enum: ['draft', 'published'],
       default: 'draft',
     },
-    // This is deliberately authored by an admin rather than inferred from a
-    // generic subject prompt. It is the boundary for the objective tutor.
     aiInstructions: {
       type: String,
       default: '',

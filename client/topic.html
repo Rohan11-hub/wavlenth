@@ -116,10 +116,11 @@
           <!-- Tab Navigation -->
           <nav class="tab-nav" id="tabNav">
             <button class="tab-btn active" data-tab="overview">Overview</button>
+            <button class="tab-btn" data-tab="checklist">Checklist</button>
             <button class="tab-btn" data-tab="notes">Notes</button>
+            <button class="tab-btn" data-tab="videos">Videos</button>
             <button class="tab-btn" data-tab="flashcards">Flashcards</button>
             <button class="tab-btn" data-tab="practice">Practice</button>
-            <button class="tab-btn" data-tab="past-papers">Past Papers</button>
             <button class="tab-btn" data-tab="ai-help">AI Help</button>
           </nav>
 
@@ -151,11 +152,18 @@
                   <button class="overview-btn" data-tab="practice">Start Practice</button>
                 </div>
                 <div class="overview-card">
-                  <span class="overview-icon">📄</span>
-                  <h3>Past Papers</h3>
-                  <p class="overview-count" id="overviewPapersCount">0</p>
-                  <p class="overview-desc">Past paper questions</p>
-                  <button class="overview-btn" data-tab="past-papers">View Papers</button>
+                  <span class="overview-icon">🎬</span>
+                  <h3>Videos</h3>
+                  <p class="overview-count" id="overviewVideosCount">0</p>
+                  <p class="overview-desc">Video lessons available</p>
+                  <button class="overview-btn" data-tab="videos">Watch Videos</button>
+                </div>
+                <div class="overview-card">
+                  <span class="overview-icon">✅</span>
+                  <h3>Checklist</h3>
+                  <p class="overview-count" id="overviewObjectivesCount">0</p>
+                  <p class="overview-desc">Syllabus objectives</p>
+                  <button class="overview-btn" data-tab="checklist">View Checklist</button>
                 </div>
               </div>
               <div class="overview-ai-card">
@@ -168,44 +176,29 @@
               </div>
             </div>
 
+            <!-- Checklist Tab -->
+            <div class="tab-panel" id="tab-checklist">
+              <div id="checklistContainer" class="checklist-container"></div>
+            </div>
+
             <!-- Notes Tab -->
             <div class="tab-panel" id="tab-notes">
-              <div class="placeholder-content">
-                <span class="placeholder-icon">📝</span>
-                <h2>Notes</h2>
-                <p>Study notes for this topic will be available here.</p>
-                <p class="placeholder-sub">Coming in Phase 2 with backend integration.</p>
-              </div>
+              <div id="notesContainer" class="content-list"></div>
+            </div>
+
+            <!-- Videos Tab -->
+            <div class="tab-panel" id="tab-videos">
+              <div id="videosContainer" class="content-list"></div>
             </div>
 
             <!-- Flashcards Tab -->
             <div class="tab-panel" id="tab-flashcards">
-              <div class="placeholder-content">
-                <span class="placeholder-icon">🎴</span>
-                <h2>Flashcards</h2>
-                <p>Review flashcards to test your memory.</p>
-                <p class="placeholder-sub">Coming in Phase 3 with AI generation.</p>
-              </div>
+              <div id="flashcardsContainer" class="flashcards-study"></div>
             </div>
 
             <!-- Practice Tab -->
             <div class="tab-panel" id="tab-practice">
-              <div class="placeholder-content">
-                <span class="placeholder-icon">✏</span>
-                <h2>Practice Questions</h2>
-                <p>Test your knowledge with topic-specific questions.</p>
-                <p class="placeholder-sub">Coming in Phase 3 with AI marking.</p>
-              </div>
-            </div>
-
-            <!-- Past Papers Tab -->
-            <div class="tab-panel" id="tab-past-papers">
-              <div class="placeholder-content">
-                <span class="placeholder-icon">📄</span>
-                <h2>Past Paper Questions</h2>
-                <p>Practice with real Cambridge IGCSE past paper questions.</p>
-                <p class="placeholder-sub">Coming in Phase 3.</p>
-              </div>
+              <div id="practiceContainer" class="content-list"></div>
             </div>
 
             <!-- AI Help Tab -->
@@ -227,12 +220,11 @@
                   </div>
                 </div>
                 <div class="ai-chat-input">
-                  <input type="text" id="aiChatInput" placeholder="Ask about this topic..." disabled>
-                  <button id="aiChatSend" disabled>
+                  <input type="text" id="aiChatInput" placeholder="Ask about this topic...">
+                  <button id="aiChatSend">
                     <span>➤</span>
                   </button>
                 </div>
-                <p class="ai-chat-note">AI integration coming in Phase 3</p>
               </div>
             </div>
 

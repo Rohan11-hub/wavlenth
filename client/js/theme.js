@@ -9,48 +9,17 @@ const ACCENT_KEY = 'wavelength_accent';
 const DEFAULT_ACCENT = '#E11D74';
 const PRIMARY_ACCENT_PAGES = new Set(['settings.html', 'dashboard.html', 'subjects.html', 'subject.html', 'topic.html']);
 
-// ── Subject group colour map ─────────────────────────────────
-// Maps subject codes (URL param ?subject=X or page filename) to their
-// group accent colour. Single source of truth on the frontend.
-const SUBJECT_COLOURS = {
-  // Sciences → #E11D74
-  chemistry:                  '#E11D74',
-  physics:                    '#E11D74',
-  biology:                    '#E11D74',
-  // Mathematics → #FF3333
-  mathematics:                '#FF3333',
-  // Languages → #C026D3
-  english:                    '#C026D3',
-  german:                     '#C026D3',
-  french:                     '#C026D3',
-  spanish:                    '#C026D3',
-  // Business + Economics → #2F80ED
-  'business-studies':         '#2F80ED',
-  economics:                  '#2F80ED',
-  // Computing → #00674F
-  'computer-science':         '#00674F',
-  ict:                        '#00674F',
-  // SST + EVM → #D4AF37
-  history:                    '#D4AF37',
-  geography:                  '#D4AF37',
-  'global-perspectives':      '#D4AF37',
-  'environmental-management': '#D4AF37',
-};
-
-/**
- * Returns the group accent colour for the current page, or null if
- * this is not a subject-specific page.
- */
+// ── Subject accent from CMS (set by subject/topic pages) ────
 function getSubjectColour() {
-  // Check URL param (?subject=chemistry etc.)
+  const stored = sessionStorage.getItem('wavelength_subject_accent');
+  if (/^#[0-9a-f]{6}$/i.test(stored || '')) return stored;
+
   const params = new URLSearchParams(window.location.search);
-  const subjectCode = (params.get('subject') || '').toLowerCase();
-  if (subjectCode && SUBJECT_COLOURS[subjectCode]) {
-    return SUBJECT_COLOURS[subjectCode];
-  }
-  // Detect legacy chem-*.html pages by filename
+  const subjectCode = (params.get('code') || params.get('subject') || '').toLowerCase();
+  if (subjectCode) return null;
+
   const page = window.location.pathname.split('/').pop() || '';
-  if (page.startsWith('chem-')) return '#E11D74';
+  if (page.startsWith('chem-')) return sessionStorage.getItem('wavelength_subject_accent') || null;
   return null;
 }
 
@@ -98,15 +67,8 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
   // ── Apply subject group colour on subject/topic pages ──────
   const subjectColour = getSubjectColour();
   if (subjectColour) {
-    // Override --accent-subjects so generic components that reference it
-    // pick up the correct group colour on subject-specific pages.
     document.documentElement.style.setProperty('--accent-subjects', subjectColour);
-    // Also expose as --subject-accent for targeted use in subject CSS
     document.documentElement.style.setProperty('--subject-accent', subjectColour);
-    // Keep the group token accurate
-    if (subjectColour === '#E11D74') {
-      document.documentElement.style.setProperty('--accent-sciences', '#E11D74');
-    }
   }
 
   // ── Determine --accent-preferred for the custom cursor ─────

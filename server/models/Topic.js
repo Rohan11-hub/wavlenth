@@ -3,9 +3,9 @@ const mongoose = require('mongoose');
 
 const topicSchema = new mongoose.Schema(
   {
-    unitId: {
+    subjectId: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: 'Unit',
+      ref: 'Subject',
       required: true,
       index: true,
     },
@@ -35,5 +35,7 @@ const topicSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
+
+topicSchema.index({ subjectId: 1, topicCode: 1 }, { unique: true });
 
 module.exports = mongoose.model('Topic', topicSchema);
