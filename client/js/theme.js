@@ -7,19 +7,16 @@
 const THEME_KEY = 'wavelength_theme';
 const ACCENT_KEY = 'wavelength_accent';
 const DEFAULT_ACCENT = '#E11D74';
-const PRIMARY_ACCENT_PAGES = new Set(['settings.html', 'dashboard.html', 'subjects.html', 'subject.html', 'topic.html']);
+const PRIMARY_ACCENT_PAGES = new Set(['settings.html', 'dashboard.html', 'subjects.html', 'subject.html', 'topic.html', 'exercise.html']);
+const NEUTRAL_SUBJECT_PAGES = new Set(['subjects.html', 'subject.html']);
 
-// ── Subject accent from CMS (set by subject/topic pages) ────
+// CMS subject colour only applies on topic/exercise drill-down pages.
 function getSubjectColour() {
+  const page = window.location.pathname.split('/').pop() || '';
+  if (!['topic.html', 'exercise.html'].includes(page)) return null;
+
   const stored = sessionStorage.getItem('wavelength_subject_accent');
   if (/^#[0-9a-f]{6}$/i.test(stored || '')) return stored;
-
-  const params = new URLSearchParams(window.location.search);
-  const subjectCode = (params.get('code') || params.get('subject') || '').toLowerCase();
-  if (subjectCode) return null;
-
-  const page = window.location.pathname.split('/').pop() || '';
-  if (page.startsWith('chem-')) return sessionStorage.getItem('wavelength_subject_accent') || null;
   return null;
 }
 
@@ -42,6 +39,7 @@ function getStoredAccent() {
 
 function applyAccentTheme(accent = DEFAULT_ACCENT) {
   const value = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;
+  const page = window.location.pathname.split('/').pop() || 'index.html';
 
   // Dashboard and Settings always use the user's global accent preference
   document.documentElement.style.setProperty('--accent-dashboard', value);
@@ -69,10 +67,11 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
   if (subjectColour) {
     document.documentElement.style.setProperty('--accent-subjects', subjectColour);
     document.documentElement.style.setProperty('--subject-accent', subjectColour);
+  } else if (NEUTRAL_SUBJECT_PAGES.has(page)) {
+    document.documentElement.style.setProperty('--accent-subjects', '#F5F5F5');
   }
 
   // ── Determine --accent-preferred for the custom cursor ─────
-  const page = window.location.pathname.split('/').pop() || 'index.html';
   let currentPageAccent = value;
 
   features.forEach(feature => {
@@ -87,10 +86,8 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
   });
 
   if (subjectColour) {
-    // Subject/topic pages: cursor follows the group colour
     currentPageAccent = subjectColour;
-  } else if (page === 'subjects.html') {
-    // The subjects list page stays neutral
+  } else if (NEUTRAL_SUBJECT_PAGES.has(page)) {
     currentPageAccent = '#F5F5F5';
   }
 
@@ -164,3 +161,6 @@ function initTheme() {
 }
 
 initTheme();
+
+window.applyAccentTheme = applyAccentTheme;
+window.getStoredAccent = getStoredAccent;

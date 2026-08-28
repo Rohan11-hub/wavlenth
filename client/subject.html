@@ -83,30 +83,6 @@
         <!-- Subject Content -->
         <div class="subject-content" id="subjectContent" style="display: none;">
 
-          <!-- Stats Row -->
-          <section class="stats-row" id="statsRow">
-            <div class="stat-card">
-              <span class="stat-icon">📊</span>
-              <span class="stat-value" id="statProgress">0%</span>
-              <span class="stat-label">Progress</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-icon">📝</span>
-              <span class="stat-value" id="statNotes">0</span>
-              <span class="stat-label">Notes</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-icon">🎴</span>
-              <span class="stat-value" id="statFlashcards">0</span>
-              <span class="stat-label">Flashcards</span>
-            </div>
-            <div class="stat-card">
-              <span class="stat-icon">✏</span>
-              <span class="stat-value" id="statQuestions">0</span>
-              <span class="stat-label">Questions</span>
-            </div>
-          </section>
-
           <!-- Progress Bar -->
           <section class="progress-section">
             <div class="progress-header">
@@ -118,37 +94,13 @@
             </div>
           </section>
 
-          <!-- Topics Grid -->
+          <!-- Topics List -->
           <section class="topics-section">
             <div class="section-header">
               <h2 class="section-heading">Topics</h2>
               <span class="topic-count" id="topicCount">0 topics</span>
             </div>
-            <div class="subject-grid" id="topicsGrid">
-              <!-- Topics injected by JS -->
-            </div>
-          </section>
-
-          <!-- Quick Actions -->
-          <section class="section-block">
-            <h2 class="section-heading">Quick Actions</h2>
-            <div class="subject-grid" id="actionsGrid">
-              <button class="action-card" id="btnFlashcards">
-                <span class="action-icon">🎴</span>
-                <span class="action-label">Flashcards</span>
-                <span class="action-desc">Review all flashcards</span>
-              </button>
-              <button class="action-card" id="btnPractice">
-                <span class="action-icon">✏</span>
-                <span class="action-label">Practice</span>
-                <span class="action-desc">Test your knowledge</span>
-              </button>
-              <button class="action-card" id="btnAIHelp">
-                <span class="action-icon">🤖</span>
-                <span class="action-label">AI Help</span>
-                <span class="action-desc">Get explanations</span>
-              </button>
-            </div>
+            <div class="topics-list" id="topicsGrid"></div>
           </section>
 
         </div>

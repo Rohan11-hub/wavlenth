@@ -69,10 +69,21 @@ function toggleElement(selector) {
 function applySubjectAccent(color) {
   if (!/^#[0-9a-f]{6}$/i.test(color || '')) return;
   sessionStorage.setItem('wavelength_subject_accent', color);
-  document.documentElement.style.setProperty('--accent-subjects', color);
   document.documentElement.style.setProperty('--subject-accent', color);
-  document.documentElement.style.setProperty('--accent-preferred', color);
-  document.documentElement.style.setProperty('--accent-primary', color);
+
+  const page = window.location.pathname.split('/').pop() || '';
+  // Subject list + subject overview stay neutral; CMS colour applies on topic/exercise pages.
+  if (page === 'topic.html' || page === 'exercise.html') {
+    document.documentElement.style.setProperty('--accent-subjects', color);
+    document.documentElement.style.setProperty('--accent-preferred', color);
+    document.documentElement.style.setProperty('--accent-primary', color);
+  }
+}
+
+function storeSubjectAccent(color) {
+  if (!/^#[0-9a-f]{6}$/i.test(color || '')) return;
+  sessionStorage.setItem('wavelength_subject_accent', color);
+  document.documentElement.style.setProperty('--subject-accent', color);
 }
 
 function subjectIconMarkup(icon) {
