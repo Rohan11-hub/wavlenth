@@ -54,7 +54,7 @@ function renderChemSubject(data) {
     card.href = `chem-unit.html?unit=${encodeURIComponent(unit.id)}`;
     card.innerHTML = `
       <div class="chem-unit-card-left">
-        <div class="chem-unit-card-code">${unit.code}</div>
+        <div class="chem-unit-card-code">Unit ${unit.code}</div>
         <div class="chem-unit-card-info">
           <div class="chem-unit-card-title">${unit.title}</div>
           <div class="chem-unit-card-meta">${exCount} exercise${exCount !== 1 ? 's' : ''} · ${totalSubtopics} subtopic${totalSubtopics !== 1 ? 's' : ''}</div>

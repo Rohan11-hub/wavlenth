@@ -70,14 +70,18 @@ class SubjectPage {
       return;
     }
 
-    topics.forEach(topic => {
+    topics.forEach((topic, index) => {
       const row = document.createElement('a');
       row.className = 'topic-row';
       row.href = `topic.html?code=${encodeURIComponent(this.subjectCode)}&topic=${encodeURIComponent(topic.topicCode)}`;
       const progress = topic.progress || 0;
+      const num = topic.order > 0 ? topic.order : index + 1;
       row.innerHTML = `
         <div class="topic-row-top">
-          <span class="topic-row-name">${escHtml(topic.title)}</span>
+          <div class="topic-row-label">
+            <span class="topic-row-num">${String(num).padStart(2, '0')}</span>
+            <span class="topic-row-name">${escHtml(topic.title)}</span>
+          </div>
           <span class="topic-row-meta">${topic.exerciseCount || 0} exercises</span>
         </div>
         <div class="topic-row-bar">

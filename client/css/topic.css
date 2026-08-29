@@ -88,9 +88,13 @@
 .breadcrumb {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 24px;
-    font-size: 14px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
 }
 
 .breadcrumb a {
@@ -100,7 +104,7 @@
 }
 
 .breadcrumb a:hover {
-    color: var(--text, #FFFFFF);
+    color: var(--accent-subjects, var(--text, #FFFFFF));
 }
 
 .breadcrumb-sep {
@@ -136,7 +140,15 @@
 }
 
 .topic-icon {
-    font-size: 40px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--accent-subjects, var(--text, #FFFFFF));
+    background: color-mix(in srgb, var(--accent-subjects, var(--text)) 12%, transparent);
+    border-radius: 8px;
+    padding: 8px 12px;
+    line-height: 1;
 }
 
 .topic-title {
@@ -230,9 +242,11 @@
     border: none;
     background: none;
     color: var(--muted, #A3A3A3);
-    font-family: inherit;
-    font-size: 14px;
+    font-family: var(--font-mono, 'JetBrains Mono', monospace);
+    font-size: 11px;
     font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
     cursor: pointer;
     transition: all 0.3s ease;
     white-space: nowrap;

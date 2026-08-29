@@ -27,7 +27,6 @@ async function loadTopic() {
 
 function renderTopic(data) {
   const { subject, topic, exercises } = data;
-  const color = subject.color || '#E11D74';
 
   document.getElementById('loadingState').style.display = 'none';
   document.getElementById('topicContent').style.display = 'block';
@@ -43,32 +42,31 @@ function renderTopic(data) {
 
   document.getElementById('exerciseCount').textContent = `${exercises.length} exercise${exercises.length === 1 ? '' : 's'}`;
 
-  const grid = document.getElementById('exercisesGrid');
-  grid.innerHTML = '';
+  const list = document.getElementById('exercisesGrid');
+  list.innerHTML = '';
 
   if (!exercises.length) {
-    grid.innerHTML = '<p class="muted">No published exercises for this topic yet.</p>';
+    list.innerHTML = '<p class="muted">No published exercises for this topic yet.</p>';
     return;
   }
 
-  exercises.forEach(exercise => {
-    const card = document.createElement('a');
-    card.className = 'topic-card';
-    card.href = `exercise.html?code=${encodeURIComponent(subjectCode)}&topic=${encodeURIComponent(topicCode)}&exercise=${encodeURIComponent(exercise.exerciseCode)}`;
-    card.style.setProperty('--card-accent', color);
-    card.innerHTML = `
-      <span class="topic-card-icon">${escHtml(exercise.exerciseCode)}</span>
-      <span class="topic-card-name">${escHtml(exercise.title)}</span>
-      <p class="topic-card-desc">${escHtml(exercise.description || '')}</p>
-      <div class="topic-card-meta">
-        <span>📝 ${exercise.notesCount || 0}</span>
-        <span>🎴 ${exercise.flashcardsCount || 0}</span>
-        <span>✏ ${exercise.questionsCount || 0}</span>
-        <span>✅ ${exercise.objectivesCount || 0}</span>
+  exercises.forEach((exercise, index) => {
+    const row = document.createElement('a');
+    row.className = 'topic-row';
+    row.href = `exercise.html?code=${encodeURIComponent(subjectCode)}&topic=${encodeURIComponent(topicCode)}&exercise=${encodeURIComponent(exercise.exerciseCode)}`;
+    const num = exercise.exerciseCode || String(index + 1);
+    row.innerHTML = `
+      <div class="topic-row-top">
+        <div class="topic-row-label">
+          <span class="topic-row-num">${escHtml(num)}</span>
+          <span class="topic-row-name">${escHtml(exercise.title)}</span>
+        </div>
       </div>
-      <span class="topic-card-continue">Open exercise</span>
+      <div class="topic-row-bar">
+        <div class="topic-row-bar-fill" style="width: 0%"></div>
+      </div>
     `;
-    grid.appendChild(card);
+    list.appendChild(row);
   });
 }
 
