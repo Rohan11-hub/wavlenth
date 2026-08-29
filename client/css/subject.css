@@ -14,18 +14,20 @@
 .loading-spinner {
   width: 48px;
   height: 48px;
-  border: 3px solid var(--border, #3A3A3A);
+  border: 3px solid var(--border, #3a3a3a);
   border-top-color: var(--accent-subjects);
   border-radius: 50%;
   animation: spin 1s linear infinite;
 }
 
 @keyframes spin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .loading-state p {
-  color: var(--muted, #A3A3A3);
+  color: var(--muted, #a3a3a3);
   font-size: 14px;
 }
 
@@ -39,16 +41,18 @@
   text-align: center;
 }
 
-.error-icon { font-size: 48px; }
+.error-icon {
+  font-size: 48px;
+}
 
 .error-state h2 {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 32px;
   letter-spacing: 1px;
 }
 
 .error-state p {
-  color: var(--muted, #A3A3A3);
+  color: var(--muted, #a3a3a3);
   margin-bottom: 8px;
 }
 
@@ -57,7 +61,7 @@
   align-items: center;
   padding: 12px 24px;
   background: var(--accent-subjects);
-  color: var(--bg, #1A1A1A);
+  color: var(--bg, #1a1a1a);
   text-decoration: none;
   border-radius: 8px;
   font-weight: 600;
@@ -74,7 +78,7 @@
 
 .progress-section {
   background: var(--card, #252525);
-  border: 1px solid var(--border, #3A3A3A);
+  border: 1px solid var(--border, #3a3a3a);
   border-radius: 16px;
   padding: 20px 24px;
   margin-bottom: 20px;
@@ -88,21 +92,21 @@
 }
 
 .progress-header h3 {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 18px;
   letter-spacing: 0.5px;
 }
 
 .progress-percent {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 18px;
-  color: var(--muted, #A3A3A3);
+  color: var(--muted, #a3a3a3);
 }
 
 .progress-bar-bg {
   width: 100%;
   height: 6px;
-  background: var(--bg, #1A1A1A);
+  background: var(--bg, #1a1a1a);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -126,14 +130,14 @@
 }
 
 .section-heading {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 20px;
   letter-spacing: 0.5px;
   color: var(--text);
 }
 
 .topic-count {
-  color: var(--muted, #A3A3A3);
+  color: var(--muted, #a3a3a3);
   font-size: 13px;
 }
 
@@ -149,39 +153,41 @@
   flex-wrap: wrap;
   gap: 8px;
   margin-bottom: 20px;
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: 12px;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 
 .study-nav.breadcrumb a {
-  color: var(--muted, #A3A3A3);
+  color: var(--muted, #a3a3a3);
   text-decoration: none;
 }
 
 .study-nav.breadcrumb a:hover {
-  color: var(--text, #FFFFFF);
+  color: var(--text, #ffffff);
 }
 
 .study-nav.breadcrumb .breadcrumb-sep {
-  color: var(--border, #3A3A3A);
+  color: var(--border, #3a3a3a);
 }
 
 .study-nav.breadcrumb .breadcrumb-current {
-  color: var(--text, #FFFFFF);
+  color: var(--text, #ffffff);
   font-weight: 500;
 }
 
 .topic-row {
   display: block;
   background: var(--card, #252525);
-  border: 1px solid var(--border, #3A3A3A);
+  border: 1px solid var(--border, #3a3a3a);
   border-radius: 12px;
   padding: 14px 18px;
   text-decoration: none;
-  color: var(--text, #FFFFFF);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  color: var(--text, #ffffff);
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease;
 }
 
 .topic-row:hover {
@@ -206,23 +212,23 @@
 }
 
 .topic-row-num {
-  font-family: var(--font-mono, 'JetBrains Mono', monospace);
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
   font-size: 12px;
   font-weight: 500;
-  color: var(--muted, #A3A3A3);
+  color: var(--muted, #a3a3a3);
   letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 
 .topic-row-name {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: "Bebas Neue", sans-serif;
   font-size: 18px;
   letter-spacing: 0.4px;
 }
 
 .topic-row-meta {
   font-size: 11px;
-  color: var(--muted, #A3A3A3);
+  color: var(--muted, #a3a3a3);
   font-family: var(--font-mono, monospace);
   white-space: nowrap;
 }
@@ -230,7 +236,7 @@
 .topic-row-bar {
   width: 100%;
   height: 4px;
-  background: var(--bg, #1A1A1A);
+  background: var(--bg, #1a1a1a);
   border-radius: 4px;
   overflow: hidden;
 }
@@ -239,12 +245,15 @@
   height: 100%;
   width: 0%;
   border-radius: 4px;
-  background: var(--subject-accent, color-mix(in srgb, var(--text) 35%, transparent));
+  background: var(
+    --subject-accent,
+    color-mix(in srgb, var(--text) 35%, transparent)
+  );
   transition: width 0.6s ease;
 }
 
 .muted {
-  color: var(--muted, #A3A3A3);
+  color: var(--muted, #a3a3a3);
   font-size: 14px;
 }
 

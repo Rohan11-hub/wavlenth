@@ -1,53 +1,110 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Leaderboard — Wavelength</title>
-<link rel="stylesheet" href="css/global.css">
-<link rel="stylesheet" href="css/app-shell.css">
-<link rel="stylesheet" href="css/leaderboard.css">
-</head>
-<body class="dashboard-body">
-<div class="app-shell">
-  <aside class="sidebar">
-    <a href="index.html" class="sidebar-logo">Wavelength</a>
-    <nav class="sidebar-nav">
-      <a href="dashboard.html" class="sidebar-link" data-accent="dashboard"><span class="sidebar-dot"></span> Dashboard</a>
-      <a href="ai.html" class="sidebar-link" data-accent="ai"><span class="sidebar-dot"></span> Wavelength AI</a>
-       <a href="music.html" class="sidebar-link" data-accent="music"><span class="sidebar-dot"></span> Music</a>
-      <a href="subjects.html" class="sidebar-link" data-accent="subjects"><span class="sidebar-dot"></span> Subjects</a>
-      <a href="pomodoro.html" class="sidebar-link" data-accent="focus"><span class="sidebar-dot"></span> Focus</a>
-      <a href="progress.html" class="sidebar-link" data-accent="progress"><span class="sidebar-dot"></span> Progress</a>
-      <a href="leaderboard.html" class="sidebar-link active" data-accent="leaderboard"><span class="sidebar-dot"></span> Leaderboard</a>
-    </nav>
-    <div class="sidebar-bottom"><a href="settings.html" class="sidebar-link" data-accent="settings"><span class="sidebar-dot"></span> Settings</a></div>
-  </aside>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leaderboard — Wavelength</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/app-shell.css" />
+    <link rel="stylesheet" href="css/leaderboard.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a href="index.html" class="sidebar-logo">Wavelength</a>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" data-accent="dashboard"
+            ><span class="sidebar-dot"></span> Dashboard</a
+          >
+          <a href="ai.html" class="sidebar-link" data-accent="ai"
+            ><span class="sidebar-dot"></span> Wavelength AI</a
+          >
+          <a href="music.html" class="sidebar-link" data-accent="music"
+            ><span class="sidebar-dot"></span> Music</a
+          >
+          <a href="subjects.html" class="sidebar-link" data-accent="subjects"
+            ><span class="sidebar-dot"></span> Subjects</a
+          >
+          <a href="pomodoro.html" class="sidebar-link" data-accent="focus"
+            ><span class="sidebar-dot"></span> Focus</a
+          >
+          <a href="progress.html" class="sidebar-link" data-accent="progress"
+            ><span class="sidebar-dot"></span> Progress</a
+          >
+          <a
+            href="leaderboard.html"
+            class="sidebar-link active"
+            data-accent="leaderboard"
+            ><span class="sidebar-dot"></span> Leaderboard</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="settings.html" class="sidebar-link" data-accent="settings"
+            ><span class="sidebar-dot"></span> Settings</a
+          >
+        </div>
+      </aside>
 
-  <div class="main">
-    <header class="topbar">
-      <div><h1 class="leaderboard-title">🏆 Leaderboard</h1><p class="leaderboard-subtitle">See how you're progressing.</p></div>
-      <button class="theme-toggle" aria-label="Toggle theme"><span class="theme-label">DARK</span></button>
-    </header>
-    <main class="app-content leaderboard-content">
-      <div class="leaderboard-filters" role="tablist" aria-label="Leaderboard period">
-        <button class="leaderboard-filter active" data-period="week" role="tab">This Week</button>
-        <button class="leaderboard-filter" data-period="month" role="tab">This Month</button>
-        <button class="leaderboard-filter" data-period="all" role="tab">All Time</button>
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 class="leaderboard-title">🏆 Leaderboard</h1>
+            <p class="leaderboard-subtitle">See how you're progressing.</p>
+          </div>
+          <button class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-label">DARK</span>
+          </button>
+        </header>
+        <main class="app-content leaderboard-content">
+          <div
+            class="leaderboard-filters"
+            role="tablist"
+            aria-label="Leaderboard period"
+          >
+            <button
+              class="leaderboard-filter active"
+              data-period="week"
+              role="tab"
+            >
+              This Week
+            </button>
+            <button class="leaderboard-filter" data-period="month" role="tab">
+              This Month
+            </button>
+            <button class="leaderboard-filter" data-period="all" role="tab">
+              All Time
+            </button>
+          </div>
+          <section
+            class="leaderboard-podium"
+            id="leaderboardPodium"
+            aria-live="polite"
+          ></section>
+          <section class="leaderboard-panel">
+            <div class="leaderboard-table-header">
+              <span>Rank</span><span>User</span><span>XP</span><span>Level</span
+              ><span>Streak</span>
+            </div>
+            <div id="leaderboardRows">
+              <p class="leaderboard-state">Loading leaderboard...</p>
+            </div>
+          </section>
+          <section
+            id="currentUserCard"
+            class="current-user-card hidden"
+          ></section>
+          <p
+            id="leaderboardError"
+            class="leaderboard-state leaderboard-error hidden"
+          >
+            Couldn't load the leaderboard. Please try again.
+          </p>
+        </main>
       </div>
-      <section class="leaderboard-podium" id="leaderboardPodium" aria-live="polite"></section>
-      <section class="leaderboard-panel">
-        <div class="leaderboard-table-header"><span>Rank</span><span>User</span><span>XP</span><span>Level</span><span>Streak</span></div>
-        <div id="leaderboardRows"><p class="leaderboard-state">Loading leaderboard...</p></div>
-      </section>
-      <section id="currentUserCard" class="current-user-card hidden"></section>
-      <p id="leaderboardError" class="leaderboard-state leaderboard-error hidden">Couldn't load the leaderboard. Please try again.</p>
-    </main>
-  </div>
-</div>
-<script src="js/global.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/auth.js"></script>
-<script src="js/leaderboard.js?v=1"></script>
-</body>
+    </div>
+    <script src="js/global.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/leaderboard.js?v=1"></script>
+  </body>
 </html>

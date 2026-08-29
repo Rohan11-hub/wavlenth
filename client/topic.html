@@ -1,77 +1,100 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Topic — Wavelength</title>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/app-shell.css">
-  <link rel="stylesheet" href="css/subject.css">
-</head>
-<body class="dashboard-body">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Topic — Wavelength</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/app-shell.css" />
+    <link rel="stylesheet" href="css/subject.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a href="index.html" class="sidebar-logo">Wavelength</a>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" data-accent="dashboard"
+            ><span class="sidebar-dot"></span> Dashboard</a
+          >
+          <a href="ai.html" class="sidebar-link" data-accent="ai"
+            ><span class="sidebar-dot"></span> Wavelength AI</a
+          >
+          <a href="music.html" class="sidebar-link" data-accent="music"
+            ><span class="sidebar-dot"></span> Music</a
+          >
+          <a
+            href="subjects.html"
+            class="sidebar-link active"
+            data-accent="subjects"
+            ><span class="sidebar-dot"></span> Subjects</a
+          >
+          <a href="pomodoro.html" class="sidebar-link" data-accent="focus"
+            ><span class="sidebar-dot"></span> Focus</a
+          >
+          <a href="progress.html" class="sidebar-link" data-accent="progress"
+            ><span class="sidebar-dot"></span> Progress</a
+          >
+          <a
+            href="leaderboard.html"
+            class="sidebar-link"
+            data-accent="leaderboard"
+            ><span class="sidebar-dot"></span> Leaderboard</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="settings.html" class="sidebar-link" data-accent="settings"
+            ><span class="sidebar-dot"></span> Settings</a
+          >
+        </div>
+      </aside>
 
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a href="index.html" class="sidebar-logo">Wavelength</a>
-      <nav class="sidebar-nav">
-        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard"><span class="sidebar-dot"></span> Dashboard</a>
-        <a href="ai.html" class="sidebar-link" data-accent="ai"><span class="sidebar-dot"></span> Wavelength AI</a>
-        <a href="music.html" class="sidebar-link" data-accent="music"><span class="sidebar-dot"></span> Music</a>
-        <a href="subjects.html" class="sidebar-link active" data-accent="subjects"><span class="sidebar-dot"></span> Subjects</a>
-        <a href="pomodoro.html" class="sidebar-link" data-accent="focus"><span class="sidebar-dot"></span> Focus</a>
-        <a href="progress.html" class="sidebar-link" data-accent="progress"><span class="sidebar-dot"></span> Progress</a>
-        <a href="leaderboard.html" class="sidebar-link" data-accent="leaderboard"><span class="sidebar-dot"></span> Leaderboard</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <a href="settings.html" class="sidebar-link" data-accent="settings"><span class="sidebar-dot"></span> Settings</a>
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 class="subjects-title" id="pageTitle">Topic</h1>
+            <p class="subjects-subtitle" id="pageSubtitle">Loading...</p>
+          </div>
+          <button class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-label">DARK</span>
+          </button>
+        </header>
+
+        <main class="app-content">
+          <div class="loading-state" id="loadingState">
+            <div class="loading-spinner"></div>
+            <p>Loading topic...</p>
+          </div>
+
+          <div class="error-state" id="errorState" style="display: none">
+            <div class="error-icon">⚠</div>
+            <h2>Topic Not Found</h2>
+            <a href="subjects.html" class="btn-primary">Back to Subjects</a>
+          </div>
+
+          <div class="subject-content" id="topicContent" style="display: none">
+            <nav class="breadcrumb study-nav">
+              <a href="subjects.html">Subjects</a>
+              <span class="breadcrumb-sep">/</span>
+              <a href="#" id="breadcrumbSubject">Subject</a>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-current" id="breadcrumbTopic">Topic</span>
+            </nav>
+
+            <section class="topics-section">
+              <div class="section-header">
+                <h2 class="section-heading">Exercises</h2>
+                <span class="topic-count" id="exerciseCount">0 exercises</span>
+              </div>
+              <div class="topics-list" id="exercisesGrid"></div>
+            </section>
+          </div>
+        </main>
       </div>
-    </aside>
-
-    <div class="main">
-      <header class="topbar">
-        <div>
-          <h1 class="subjects-title" id="pageTitle">Topic</h1>
-          <p class="subjects-subtitle" id="pageSubtitle">Loading...</p>
-        </div>
-        <button class="theme-toggle" aria-label="Toggle theme"><span class="theme-label">DARK</span></button>
-      </header>
-
-      <main class="app-content">
-        <div class="loading-state" id="loadingState">
-          <div class="loading-spinner"></div>
-          <p>Loading topic...</p>
-        </div>
-
-        <div class="error-state" id="errorState" style="display: none;">
-          <div class="error-icon">⚠</div>
-          <h2>Topic Not Found</h2>
-          <a href="subjects.html" class="btn-primary">Back to Subjects</a>
-        </div>
-
-        <div class="subject-content" id="topicContent" style="display: none;">
-          <nav class="breadcrumb study-nav">
-            <a href="subjects.html">Subjects</a>
-            <span class="breadcrumb-sep">/</span>
-            <a href="#" id="breadcrumbSubject">Subject</a>
-            <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current" id="breadcrumbTopic">Topic</span>
-          </nav>
-
-          <section class="topics-section">
-            <div class="section-header">
-              <h2 class="section-heading">Exercises</h2>
-              <span class="topic-count" id="exerciseCount">0 exercises</span>
-            </div>
-            <div class="topics-list" id="exercisesGrid"></div>
-          </section>
-        </div>
-      </main>
     </div>
-  </div>
 
-  <script src="js/global.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/topic.js"></script>
-</body>
+    <script src="js/global.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/topic.js"></script>
+  </body>
 </html>

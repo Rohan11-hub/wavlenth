@@ -16,7 +16,9 @@
   margin-bottom: 6px;
   transition: opacity var(--transition);
 }
-.playlist-back-link:hover { opacity: 1; }
+.playlist-back-link:hover {
+  opacity: 1;
+}
 
 /* ── Page title ──────────────────────────────────────────────── */
 .playlist-page-title {
@@ -66,7 +68,10 @@
   border: 2px solid var(--border);
   border-radius: var(--radius);
   cursor: pointer;
-  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    transform var(--transition);
 }
 
 .tier-btn:hover {
@@ -190,7 +195,10 @@
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   cursor: pointer;
-  transition: border-color var(--transition), background var(--transition), transform var(--transition);
+  transition:
+    border-color var(--transition),
+    background var(--transition),
+    transform var(--transition);
 }
 
 .playlist-track-item:hover {
@@ -219,8 +227,12 @@
   display: none;
 }
 
-.playlist-track-item.active .track-play-icon { display: block; }
-.playlist-track-item.active .track-num { display: none; }
+.playlist-track-item.active .track-play-icon {
+  display: block;
+}
+.playlist-track-item.active .track-num {
+  display: none;
+}
 
 .track-info {
   flex: 1;

@@ -1,721 +1,1094 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings — Wavelength</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/app-shell.css" />
+    <link rel="stylesheet" href="css/settings.css" />
+  </head>
 
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Settings — Wavelength</title>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/app-shell.css">
-  <link rel="stylesheet" href="css/settings.css">
-</head>
-
-<body class="dashboard-body">
-  <script>
-    // Pre-fill account info from localStorage BEFORE any JS loads — eliminates loading flash
-    (function () {
-      try {
-        var raw = localStorage.getItem('wavelength_profile') || localStorage.getItem('wavelength_user');
-        if (!raw) return;
-        var u = JSON.parse(raw);
-        if (!u) return;
-        var name = (u.name || '').trim() || (u.username || '').trim();
-        var username = (u.username || '').trim();
-        var email = (u.email || '').trim();
-        var joined = u.joinedDate || u.createdAt;
-        var joinedStr = joined ? 'Joined ' + new Date(joined).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) : '';
-        var initials = name ? name.split(' ').map(function (w) { return w[0]; }).join('').toUpperCase().slice(0, 2) : '?';
-        // Wait for DOM
-        document.addEventListener('DOMContentLoaded', function () {
-          var n = document.getElementById('profileName'); if (n && name) n.textContent = name;
-          var un = document.getElementById('profileUsername'); if (un && username) un.textContent = '@' + username;
-          var j = document.getElementById('profileJoined'); if (j && joinedStr) j.textContent = joinedStr;
-          var em = document.getElementById('accountEmail'); if (em && email) em.textContent = email;
-          var au = document.getElementById('accountUsername'); if (au && username) au.textContent = username;
-          var av = document.getElementById('profileAvatar'); if (av) av.textContent = initials;
-        });
-      } catch (e) { }
-    })();
-  </script>
-  <div class="app-shell">
-
-    <!-- ============================
+  <body class="dashboard-body">
+    <script>
+      // Pre-fill account info from localStorage BEFORE any JS loads — eliminates loading flash
+      (function () {
+        try {
+          var raw =
+            localStorage.getItem("wavelength_profile") ||
+            localStorage.getItem("wavelength_user");
+          if (!raw) return;
+          var u = JSON.parse(raw);
+          if (!u) return;
+          var name = (u.name || "").trim() || (u.username || "").trim();
+          var username = (u.username || "").trim();
+          var email = (u.email || "").trim();
+          var joined = u.joinedDate || u.createdAt;
+          var joinedStr = joined
+            ? "Joined " +
+              new Date(joined).toLocaleDateString("en-US", {
+                month: "long",
+                year: "numeric",
+              })
+            : "";
+          var initials = name
+            ? name
+                .split(" ")
+                .map(function (w) {
+                  return w[0];
+                })
+                .join("")
+                .toUpperCase()
+                .slice(0, 2)
+            : "?";
+          // Wait for DOM
+          document.addEventListener("DOMContentLoaded", function () {
+            var n = document.getElementById("profileName");
+            if (n && name) n.textContent = name;
+            var un = document.getElementById("profileUsername");
+            if (un && username) un.textContent = "@" + username;
+            var j = document.getElementById("profileJoined");
+            if (j && joinedStr) j.textContent = joinedStr;
+            var em = document.getElementById("accountEmail");
+            if (em && email) em.textContent = email;
+            var au = document.getElementById("accountUsername");
+            if (au && username) au.textContent = username;
+            var av = document.getElementById("profileAvatar");
+            if (av) av.textContent = initials;
+          });
+        } catch (e) {}
+      })();
+    </script>
+    <div class="app-shell">
+      <!-- ============================
 SIDEBAR
 ============================ -->
-    <aside class="sidebar">
-      <a href="index.html" class="sidebar-logo">Wavelength</a>
+      <aside class="sidebar">
+        <a href="index.html" class="sidebar-logo">Wavelength</a>
 
-      <nav class="sidebar-nav">
-        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
-          <span class="sidebar-dot"></span> Dashboard
-        </a>
-        <a href="ai.html" class="sidebar-link" data-accent="ai">
-          <span class="sidebar-dot"></span> Wavelength AI
-        </a>
-        <a href="music.html" class="sidebar-link" data-accent="music">
-          <span class="sidebar-dot"></span> Music
-        </a>
-        <a href="subjects.html" class="sidebar-link" data-accent="subjects">
-          <span class="sidebar-dot"></span> Subjects
-        </a>
-        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
-          <span class="sidebar-dot"></span> Focus
-        </a>
-        <a href="progress.html" class="sidebar-link" data-accent="progress">
-          <span class="sidebar-dot"></span> Progress
-        </a>
-        <a href="leaderboard.html" class="sidebar-link" data-accent="leaderboard">
-          <span class="sidebar-dot"></span> Leaderboard
-        </a>
-      </nav>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+            <span class="sidebar-dot"></span> Dashboard
+          </a>
+          <a href="ai.html" class="sidebar-link" data-accent="ai">
+            <span class="sidebar-dot"></span> Wavelength AI
+          </a>
+          <a href="music.html" class="sidebar-link" data-accent="music">
+            <span class="sidebar-dot"></span> Music
+          </a>
+          <a href="subjects.html" class="sidebar-link" data-accent="subjects">
+            <span class="sidebar-dot"></span> Subjects
+          </a>
+          <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+            <span class="sidebar-dot"></span> Focus
+          </a>
+          <a href="progress.html" class="sidebar-link" data-accent="progress">
+            <span class="sidebar-dot"></span> Progress
+          </a>
+          <a
+            href="leaderboard.html"
+            class="sidebar-link"
+            data-accent="leaderboard"
+          >
+            <span class="sidebar-dot"></span> Leaderboard
+          </a>
+        </nav>
 
-      <div class="sidebar-bottom">
-        <a href="settings.html" class="sidebar-link active" data-accent="settings">
-          <span class="sidebar-dot"></span> Settings
-        </a>
-      </div>
-    </aside>
+        <div class="sidebar-bottom">
+          <a
+            href="settings.html"
+            class="sidebar-link active"
+            data-accent="settings"
+          >
+            <span class="sidebar-dot"></span> Settings
+          </a>
+        </div>
+      </aside>
 
-    <!-- ============================
+      <!-- ============================
 MAIN CONTENT
 ============================ -->
-    <div class="main">
-      <header class="topbar">
-        <div>
-          <h1 class="settings-title">Settings</h1>
-          <p class="settings-subtitle">Manage your account, preferences, and study progress.</p>
-        </div>
-        <div class="topbar-actions">
-          <span id="saveStatus" class="save-status"></span>
-          <button class="theme-toggle" aria-label="Toggle theme">
-            <span class="theme-label">DARK</span>
-          </button>
-        </div>
-      </header>
-
-      <main class="app-content settings-content">
-
-        <!-- PROFILE & ACCOUNT -->
-        <section class="section-block" id="section-profile">
-          <h2 class="section-heading">Account Information</h2>
-
-          <div class="panel profile-card">
-            <div class="profile-avatar" id="profileAvatar" aria-hidden="true"></div>
-            <div class="profile-info">
-              <p class="profile-name" id="profileName">—</p>
-              <p class="profile-username" id="profileUsername">@—</p>
-              <p class="profile-joined" id="profileJoined"></p>
-            </div>
-            <button class="btn-outline" id="editProfileBtn">Edit Profile</button>
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 class="settings-title">Settings</h1>
+            <p class="settings-subtitle">
+              Manage your account, preferences, and study progress.
+            </p>
           </div>
+          <div class="topbar-actions">
+            <span id="saveStatus" class="save-status"></span>
+            <button class="theme-toggle" aria-label="Toggle theme">
+              <span class="theme-label">DARK</span>
+            </button>
+          </div>
+        </header>
 
-          <div class="account-grid" style="margin-top: 16px;">
-            <div class="account-card">
-              <span class="account-icon">📧</span>
+        <main class="app-content settings-content">
+          <!-- PROFILE & ACCOUNT -->
+          <section class="section-block" id="section-profile">
+            <h2 class="section-heading">Account Information</h2>
+
+            <div class="panel profile-card">
+              <div
+                class="profile-avatar"
+                id="profileAvatar"
+                aria-hidden="true"
+              ></div>
+              <div class="profile-info">
+                <p class="profile-name" id="profileName">—</p>
+                <p class="profile-username" id="profileUsername">@—</p>
+                <p class="profile-joined" id="profileJoined"></p>
+              </div>
+              <button class="btn-outline" id="editProfileBtn">
+                Edit Profile
+              </button>
+            </div>
+
+            <div class="account-grid" style="margin-top: 16px">
+              <div class="account-card">
+                <span class="account-icon">📧</span>
+                <div>
+                  <p class="account-label">Email</p>
+                  <p class="account-value" id="accountEmail">—</p>
+                </div>
+              </div>
+              <div class="account-card">
+                <span class="account-icon">👤</span>
+                <div>
+                  <p class="account-label">Username</p>
+                  <p class="account-value" id="accountUsername">—</p>
+                </div>
+              </div>
+              <div class="account-card account-card-password">
+                <span class="account-icon">🔒</span>
+                <div>
+                  <p class="account-label">Password</p>
+                  <p class="account-value">••••••••</p>
+                </div>
+                <button class="btn-outline btn-small" id="changePasswordBtn">
+                  Change Password
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- APPEARANCE -->
+          <section class="section-block" id="section-appearance">
+            <h2 class="section-heading">Appearance</h2>
+            <div class="preferences-grid">
+              <!-- Theme Option -->
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">🌙</span>
+                  <div>
+                    <p class="preference-label">Theme Mode</p>
+                    <p class="preference-sub" id="themeSubLabel">Dark mode</p>
+                  </div>
+                </div>
+                <div class="theme-select-wrapper">
+                  <select id="themeSelect" class="settings-select">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                    <option value="system">System</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Global Accent Color Option -->
+              <div class="preference-card accent-preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">🎨</span>
+                  <div>
+                    <p class="preference-label">Dashboard & Settings Accent</p>
+                    <p class="preference-sub">
+                      Global color for Dashboard & Settings
+                    </p>
+                  </div>
+                </div>
+                <div class="accent-picker-grid" data-page="global">
+                  <button
+                    class="accent-chip"
+                    data-color="#E11D74"
+                    data-name="Leaderboard Pink"
+                    style="background: #e11d74"
+                    title="Leaderboard Pink"
+                  ></button>
+                  <button
+                    class="accent-chip is-default"
+                    data-color="#D4AF37"
+                    data-name="Wavelength Gold"
+                    style="background: #d4af37"
+                    title="Wavelength Gold"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#00674F"
+                    data-name="Progress Green"
+                    style="background: #00674f"
+                    title="Progress Green"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#2F80ED"
+                    data-name="Music Blue"
+                    style="background: #2f80ed"
+                    title="Music Blue"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#ff3333"
+                    data-name="AI Red"
+                    style="background: #ff3333"
+                    title="AI Red"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#7C3AED"
+                    data-name="Focus Purple"
+                    style="background: #7c3aed"
+                    title="Focus Purple"
+                  ></button>
+                </div>
+              </div>
+
+              <!-- AI Accent Color Option -->
+              <div class="preference-card accent-preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">🤖</span>
+                  <div>
+                    <p class="preference-label">AI Accent Colour</p>
+                    <p class="preference-sub">Personalize Wavelength AI</p>
+                  </div>
+                </div>
+                <div class="accent-picker-grid" data-page="ai">
+                  <button
+                    class="accent-chip"
+                    data-color="#E11D74"
+                    data-name="Leaderboard Pink"
+                    style="background: #e11d74"
+                    title="Leaderboard Pink"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#D4AF37"
+                    data-name="Wavelength Gold"
+                    style="background: #d4af37"
+                    title="Wavelength Gold"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#00674F"
+                    data-name="Progress Green"
+                    style="background: #00674f"
+                    title="Progress Green"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#2F80ED"
+                    data-name="Music Blue"
+                    style="background: #2f80ed"
+                    title="Music Blue"
+                  ></button>
+                  <button
+                    class="accent-chip is-default"
+                    data-color="#ff3333"
+                    data-name="AI Red"
+                    style="background: #ff3333"
+                    title="AI Red"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#7C3AED"
+                    data-name="Focus Purple"
+                    style="background: #7c3aed"
+                    title="Focus Purple"
+                  ></button>
+                </div>
+              </div>
+
+              <!-- Music Accent Color Option -->
+              <div class="preference-card accent-preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">🎵</span>
+                  <div>
+                    <p class="preference-label">Music Accent Colour</p>
+                    <p class="preference-sub">Personalize Music</p>
+                  </div>
+                </div>
+                <div class="accent-picker-grid" data-page="music">
+                  <button
+                    class="accent-chip"
+                    data-color="#E11D74"
+                    data-name="Leaderboard Pink"
+                    style="background: #e11d74"
+                    title="Leaderboard Pink"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#D4AF37"
+                    data-name="Wavelength Gold"
+                    style="background: #d4af37"
+                    title="Wavelength Gold"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#00674F"
+                    data-name="Progress Green"
+                    style="background: #00674f"
+                    title="Progress Green"
+                  ></button>
+                  <button
+                    class="accent-chip is-default"
+                    data-color="#2F80ED"
+                    data-name="Music Blue"
+                    style="background: #2f80ed"
+                    title="Music Blue"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#ff3333"
+                    data-name="AI Red"
+                    style="background: #ff3333"
+                    title="AI Red"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#7C3AED"
+                    data-name="Focus Purple"
+                    style="background: #7c3aed"
+                    title="Focus Purple"
+                  ></button>
+                </div>
+              </div>
+
+              <!-- Focus Accent Color Option -->
+              <div class="preference-card accent-preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">⏱</span>
+                  <div>
+                    <p class="preference-label">Focus Accent Colour</p>
+                    <p class="preference-sub">Personalize Focus (Pomodoro)</p>
+                  </div>
+                </div>
+                <div class="accent-picker-grid" data-page="focus">
+                  <button
+                    class="accent-chip"
+                    data-color="#E11D74"
+                    data-name="Leaderboard Pink"
+                    style="background: #e11d74"
+                    title="Leaderboard Pink"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#D4AF37"
+                    data-name="Wavelength Gold"
+                    style="background: #d4af37"
+                    title="Wavelength Gold"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#00674F"
+                    data-name="Progress Green"
+                    style="background: #00674f"
+                    title="Progress Green"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#2F80ED"
+                    data-name="Music Blue"
+                    style="background: #2f80ed"
+                    title="Music Blue"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#ff3333"
+                    data-name="AI Red"
+                    style="background: #ff3333"
+                    title="AI Red"
+                  ></button>
+                  <button
+                    class="accent-chip is-default"
+                    data-color="#7C3AED"
+                    data-name="Focus Purple"
+                    style="background: #7c3aed"
+                    title="Focus Purple"
+                  ></button>
+                </div>
+              </div>
+
+              <!-- Progress Accent Color Option -->
+              <div class="preference-card accent-preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">📈</span>
+                  <div>
+                    <p class="preference-label">Progress Accent Colour</p>
+                    <p class="preference-sub">Personalize Progress</p>
+                  </div>
+                </div>
+                <div class="accent-picker-grid" data-page="progress">
+                  <button
+                    class="accent-chip"
+                    data-color="#E11D74"
+                    data-name="Leaderboard Pink"
+                    style="background: #e11d74"
+                    title="Leaderboard Pink"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#D4AF37"
+                    data-name="Wavelength Gold"
+                    style="background: #d4af37"
+                    title="Wavelength Gold"
+                  ></button>
+                  <button
+                    class="accent-chip is-default"
+                    data-color="#00674F"
+                    data-name="Progress Green"
+                    style="background: #00674f"
+                    title="Progress Green"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#2F80ED"
+                    data-name="Music Blue"
+                    style="background: #2f80ed"
+                    title="Music Blue"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#ff3333"
+                    data-name="AI Red"
+                    style="background: #ff3333"
+                    title="AI Red"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#7C3AED"
+                    data-name="Focus Purple"
+                    style="background: #7c3aed"
+                    title="Focus Purple"
+                  ></button>
+                </div>
+              </div>
+
+              <!-- Leaderboard Accent Color Option -->
+              <div class="preference-card accent-preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">🏆</span>
+                  <div>
+                    <p class="preference-label">Leaderboard Accent Colour</p>
+                    <p class="preference-sub">Personalize Leaderboard</p>
+                  </div>
+                </div>
+                <div class="accent-picker-grid" data-page="leaderboard">
+                  <button
+                    class="accent-chip is-default"
+                    data-color="#E11D74"
+                    data-name="Leaderboard Pink"
+                    style="background: #e11d74"
+                    title="Leaderboard Pink"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#D4AF37"
+                    data-name="Wavelength Gold"
+                    style="background: #d4af37"
+                    title="Wavelength Gold"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#00674F"
+                    data-name="Progress Green"
+                    style="background: #00674f"
+                    title="Progress Green"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#2F80ED"
+                    data-name="Music Blue"
+                    style="background: #2f80ed"
+                    title="Music Blue"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#ff3333"
+                    data-name="AI Red"
+                    style="background: #ff3333"
+                    title="AI Red"
+                  ></button>
+                  <button
+                    class="accent-chip"
+                    data-color="#7C3AED"
+                    data-name="Focus Purple"
+                    style="background: #7c3aed"
+                    title="Focus Purple"
+                  ></button>
+                </div>
+              </div>
+
+              <div style="display: flex; justify-content: flex-end">
+                <button id="btnResetAccents" class="reset-accents-btn">
+                  Set accents to default
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- NOTIFICATIONS -->
+          <section class="section-block" id="section-notifications">
+            <h2 class="section-heading">Notifications</h2>
+            <div class="preferences-grid">
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">📖</span>
+                  <div>
+                    <p class="preference-label">Study Reminders</p>
+                    <p class="preference-sub">
+                      Daily notifications for study schedules
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingStudyReminders" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">🎯</span>
+                  <div>
+                    <p class="preference-label">Goal Reminders</p>
+                    <p class="preference-sub">
+                      Updates on your target study milestones
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingGoalReminders" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">📅</span>
+                  <div>
+                    <p class="preference-label">Planner Reminders</p>
+                    <p class="preference-sub">
+                      Alerts for upcoming scheduled tasks
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingPlannerReminders" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">⏱</span>
+                  <div>
+                    <p class="preference-label">Focus Timer Notifications</p>
+                    <p class="preference-sub">
+                      Sound & browser notifications on timer finish
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingFocusNotifications" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">📊</span>
+                  <div>
+                    <p class="preference-label">Weekly Analytics Summary</p>
+                    <p class="preference-sub">
+                      Weekly report of study performance & streak
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingWeeklyAnalytics" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">📢</span>
+                  <div>
+                    <p class="preference-label">Product Announcements</p>
+                    <p class="preference-sub">
+                      Updates about new Wavelength features
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingProductAnnouncements" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- PRIVACY -->
+          <section class="section-block" id="section-privacy">
+            <h2 class="section-heading">Privacy</h2>
+            <div class="preferences-grid">
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">🔒</span>
+                  <div>
+                    <p class="preference-label">Private Profile</p>
+                    <p class="preference-sub">
+                      Hide your study streak & statistics from public
+                      leaderboards
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingPrivateProfile" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">📊</span>
+                  <div>
+                    <p class="preference-label">Allow Anonymous Analytics</p>
+                    <p class="preference-sub">
+                      Help us improve Wavelength with usage insights
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingAnonymousAnalytics" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">🤖</span>
+                  <div>
+                    <p class="preference-label">
+                      Allow AI to Access Study Data
+                    </p>
+                    <p class="preference-sub">
+                      Enable Wavelength AI to personalize recommendations from
+                      your progress
+                    </p>
+                  </div>
+                </div>
+                <label class="switch">
+                  <input type="checkbox" id="settingAiAccess" />
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+            </div>
+          </section>
+
+          <!-- SECURITY -->
+          <section class="section-block" id="section-security">
+            <h2 class="section-heading">Security</h2>
+            <div class="account-grid">
+              <div class="account-card">
+                <span class="account-icon">🕒</span>
+                <div>
+                  <p class="account-label">Last Login</p>
+                  <p class="account-value" id="securityLastLogin">Today</p>
+                </div>
+              </div>
+              <div class="account-card">
+                <span class="account-icon">💻</span>
+                <div>
+                  <p class="account-label">Current Device</p>
+                  <p class="account-value" id="securityCurrentDevice">
+                    Web Browser
+                  </p>
+                </div>
+              </div>
+              <div class="account-card">
+                <span class="account-icon">📅</span>
+                <div>
+                  <p class="account-label">Account Created</p>
+                  <p class="account-value" id="securityAccountCreated">--</p>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="security-actions"
+              style="
+                margin-top: 16px;
+                display: flex;
+                gap: 12px;
+                flex-wrap: wrap;
+              "
+            >
+              <button class="btn-outline" data-logout>Log Out</button>
+              <button class="btn-outline" id="logoutAllDevicesBtn">
+                Log Out All Devices
+              </button>
+            </div>
+          </section>
+
+          <!-- DATA MANAGEMENT -->
+          <section class="section-block" id="section-data">
+            <h2 class="section-heading">Data Management</h2>
+            <div class="preferences-grid">
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">📥</span>
+                  <div>
+                    <p class="preference-label">Export Data</p>
+                    <p class="preference-sub">
+                      Download JSON backup of your goals, planner, subjects &
+                      analytics
+                    </p>
+                  </div>
+                </div>
+                <button class="btn-outline btn-small" id="exportDataBtn">
+                  Export JSON
+                </button>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">📤</span>
+                  <div>
+                    <p class="preference-label">Import Data</p>
+                    <p class="preference-sub">
+                      Restore your settings & progress from a backup JSON file
+                    </p>
+                  </div>
+                </div>
+                <input
+                  type="file"
+                  id="importFileInput"
+                  accept=".json"
+                  style="display: none"
+                />
+                <button class="btn-outline btn-small" id="importDataBtn">
+                  Import JSON
+                </button>
+              </div>
+
+              <div class="preference-card">
+                <div class="preference-info">
+                  <span class="preference-icon">⚠️</span>
+                  <div>
+                    <p class="preference-label">Reset Application Data</p>
+                    <p class="preference-sub">
+                      Reset your progress, completed topics & streak history
+                    </p>
+                  </div>
+                </div>
+                <button
+                  class="btn-outline btn-small"
+                  id="resetDataBtn"
+                  style="color: #f87171; border-color: rgba(248, 113, 113, 0.4)"
+                >
+                  Reset Data
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- PROGRESS SECTION -->
+          <section class="section-block" id="section-progress">
+            <h2 class="section-heading">Progress</h2>
+
+            <!-- Overview Cards -->
+            <div class="progress-overview-grid" id="progressOverviewGrid">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- Overall Progress -->
+            <div class="panel progress-overall-panel">
+              <div class="progress-overall-header">
+                <h3>Overall Completion</h3>
+                <span class="progress-overall-percent" id="overallPercent"
+                  >0%</span
+                >
+              </div>
+              <div class="progress-overall-bar-bg">
+                <div
+                  class="progress-overall-bar-fill"
+                  id="overallBarFill"
+                  style="width: 0%"
+                ></div>
+              </div>
+              <div class="progress-overall-meta">
+                <span id="overallCompleted">0 topics completed</span>
+                <span id="overallRemaining">0 topics remaining</span>
+              </div>
+            </div>
+
+            <!-- Subject Progress -->
+            <div class="progress-subjects-header">
+              <h3>Subject Progress</h3>
+              <span class="progress-subjects-count" id="subjectsCount"
+                >0 subjects</span
+              >
+            </div>
+            <div class="progress-subjects-grid" id="progressSubjectsGrid">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- Achievements -->
+            <h3 class="progress-subheading">Achievements</h3>
+            <div
+              class="progress-achievements-grid"
+              id="progressAchievementsGrid"
+            >
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- Recent Activity -->
+            <h3 class="progress-subheading">Recent Activity</h3>
+            <div class="progress-activity-list" id="progressActivityList">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- Study Insights -->
+            <h3 class="progress-subheading">Study Insights</h3>
+            <div class="progress-insights-grid" id="progressInsightsGrid">
+              <!-- Injected by JS -->
+            </div>
+
+            <!-- Motivation -->
+            <div class="progress-motivation">
+              <p class="progress-motivation-quote" id="progressMotivationQuote">
+                "Success is the sum of small efforts, repeated day in and day
+                out."
+              </p>
+              <p class="progress-motivation-attr" id="progressMotivationAttr">
+                — Robert Collier
+              </p>
+            </div>
+          </section>
+
+          <!-- DANGER ZONE -->
+          <section class="danger-zone" id="section-logout">
+            <h2 class="danger-heading">Danger Zone</h2>
+            <div class="danger-row">
               <div>
-                <p class="account-label">Email</p>
-                <p class="account-value" id="accountEmail">—</p>
+                <p class="danger-label">Delete Account</p>
+                <p class="danger-sub">
+                  Permanently delete your account and all associated study data.
+                </p>
               </div>
+              <button class="btn-danger" id="deleteAccountBtn">
+                Delete Account
+              </button>
             </div>
-            <div class="account-card">
-              <span class="account-icon">👤</span>
-              <div>
-                <p class="account-label">Username</p>
-                <p class="account-value" id="accountUsername">—</p>
-              </div>
-            </div>
-            <div class="account-card account-card-password">
-              <span class="account-icon">🔒</span>
-              <div>
-                <p class="account-label">Password</p>
-                <p class="account-value">••••••••</p>
-              </div>
-              <button class="btn-outline btn-small" id="changePasswordBtn">Change Password</button>
-            </div>
-          </div>
-        </section>
-
-        <!-- APPEARANCE -->
-        <section class="section-block" id="section-appearance">
-          <h2 class="section-heading">Appearance</h2>
-          <div class="preferences-grid">
-
-            <!-- Theme Option -->
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">🌙</span>
-                <div>
-                  <p class="preference-label">Theme Mode</p>
-                  <p class="preference-sub" id="themeSubLabel">Dark mode</p>
-                </div>
-              </div>
-              <div class="theme-select-wrapper">
-                <select id="themeSelect" class="settings-select">
-                  <option value="dark">Dark</option>
-                  <option value="light">Light</option>
-                  <option value="system">System</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Global Accent Color Option -->
-            <div class="preference-card accent-preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">🎨</span>
-                <div>
-                  <p class="preference-label">Dashboard & Settings Accent</p>
-                  <p class="preference-sub">Global color for Dashboard & Settings</p>
-                </div>
-              </div>
-              <div class="accent-picker-grid" data-page="global">
-                <button class="accent-chip" data-color="#E11D74" data-name="Leaderboard Pink"
-                  style="background: #E11D74;" title="Leaderboard Pink"></button>
-                <button class="accent-chip is-default" data-color="#D4AF37" data-name="Wavelength Gold"
-                  style="background: #D4AF37;" title="Wavelength Gold"></button>
-                <button class="accent-chip" data-color="#00674F" data-name="Progress Green" style="background: #00674F;"
-                  title="Progress Green"></button>
-                <button class="accent-chip" data-color="#2F80ED" data-name="Music Blue" style="background: #2F80ED;"
-                  title="Music Blue"></button>
-                <button class="accent-chip" data-color="#ff3333" data-name="AI Red" style="background: #ff3333;"
-                  title="AI Red"></button>
-                <button class="accent-chip" data-color="#7C3AED" data-name="Focus Purple" style="background: #7C3AED;"
-                  title="Focus Purple"></button>
-              </div>
-            </div>
-
-            <!-- AI Accent Color Option -->
-            <div class="preference-card accent-preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">🤖</span>
-                <div>
-                  <p class="preference-label">AI Accent Colour</p>
-                  <p class="preference-sub">Personalize Wavelength AI</p>
-                </div>
-              </div>
-              <div class="accent-picker-grid" data-page="ai">
-                <button class="accent-chip" data-color="#E11D74" data-name="Leaderboard Pink"
-                  style="background: #E11D74;" title="Leaderboard Pink"></button>
-                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold"
-                  style="background: #D4AF37;" title="Wavelength Gold"></button>
-                <button class="accent-chip" data-color="#00674F" data-name="Progress Green" style="background: #00674F;"
-                  title="Progress Green"></button>
-                <button class="accent-chip" data-color="#2F80ED" data-name="Music Blue" style="background: #2F80ED;"
-                  title="Music Blue"></button>
-                <button class="accent-chip is-default" data-color="#ff3333" data-name="AI Red"
-                  style="background: #ff3333;" title="AI Red"></button>
-                <button class="accent-chip" data-color="#7C3AED" data-name="Focus Purple" style="background: #7C3AED;"
-                  title="Focus Purple"></button>
-              </div>
-            </div>
-
-            <!-- Music Accent Color Option -->
-            <div class="preference-card accent-preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">🎵</span>
-                <div>
-                  <p class="preference-label">Music Accent Colour</p>
-                  <p class="preference-sub">Personalize Music</p>
-                </div>
-              </div>
-              <div class="accent-picker-grid" data-page="music">
-                <button class="accent-chip" data-color="#E11D74" data-name="Leaderboard Pink"
-                  style="background: #E11D74;" title="Leaderboard Pink"></button>
-                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold"
-                  style="background: #D4AF37;" title="Wavelength Gold"></button>
-                <button class="accent-chip" data-color="#00674F" data-name="Progress Green" style="background: #00674F;"
-                  title="Progress Green"></button>
-                <button class="accent-chip is-default" data-color="#2F80ED" data-name="Music Blue"
-                  style="background: #2F80ED;" title="Music Blue"></button>
-                <button class="accent-chip" data-color="#ff3333" data-name="AI Red" style="background: #ff3333;"
-                  title="AI Red"></button>
-                <button class="accent-chip" data-color="#7C3AED" data-name="Focus Purple" style="background: #7C3AED;"
-                  title="Focus Purple"></button>
-              </div>
-            </div>
-
-            <!-- Focus Accent Color Option -->
-            <div class="preference-card accent-preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">⏱</span>
-                <div>
-                  <p class="preference-label">Focus Accent Colour</p>
-                  <p class="preference-sub">Personalize Focus (Pomodoro)</p>
-                </div>
-              </div>
-              <div class="accent-picker-grid" data-page="focus">
-                <button class="accent-chip" data-color="#E11D74" data-name="Leaderboard Pink"
-                  style="background: #E11D74;" title="Leaderboard Pink"></button>
-                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold"
-                  style="background: #D4AF37;" title="Wavelength Gold"></button>
-                <button class="accent-chip" data-color="#00674F" data-name="Progress Green" style="background: #00674F;"
-                  title="Progress Green"></button>
-                <button class="accent-chip" data-color="#2F80ED" data-name="Music Blue" style="background: #2F80ED;"
-                  title="Music Blue"></button>
-                <button class="accent-chip" data-color="#ff3333" data-name="AI Red" style="background: #ff3333;"
-                  title="AI Red"></button>
-                <button class="accent-chip is-default" data-color="#7C3AED" data-name="Focus Purple"
-                  style="background: #7C3AED;" title="Focus Purple"></button>
-              </div>
-            </div>
-
-            <!-- Progress Accent Color Option -->
-            <div class="preference-card accent-preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">📈</span>
-                <div>
-                  <p class="preference-label">Progress Accent Colour</p>
-                  <p class="preference-sub">Personalize Progress</p>
-                </div>
-              </div>
-              <div class="accent-picker-grid" data-page="progress">
-                <button class="accent-chip" data-color="#E11D74" data-name="Leaderboard Pink"
-                  style="background: #E11D74;" title="Leaderboard Pink"></button>
-                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold"
-                  style="background: #D4AF37;" title="Wavelength Gold"></button>
-                <button class="accent-chip is-default" data-color="#00674F" data-name="Progress Green"
-                  style="background: #00674F;" title="Progress Green"></button>
-                <button class="accent-chip" data-color="#2F80ED" data-name="Music Blue" style="background: #2F80ED;"
-                  title="Music Blue"></button>
-                <button class="accent-chip" data-color="#ff3333" data-name="AI Red" style="background: #ff3333;"
-                  title="AI Red"></button>
-                <button class="accent-chip" data-color="#7C3AED" data-name="Focus Purple" style="background: #7C3AED;"
-                  title="Focus Purple"></button>
-              </div>
-            </div>
-
-            <!-- Leaderboard Accent Color Option -->
-            <div class="preference-card accent-preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">🏆</span>
-                <div>
-                  <p class="preference-label">Leaderboard Accent Colour</p>
-                  <p class="preference-sub">Personalize Leaderboard</p>
-                </div>
-              </div>
-              <div class="accent-picker-grid" data-page="leaderboard">
-                <button class="accent-chip is-default" data-color="#E11D74" data-name="Leaderboard Pink"
-                  style="background: #E11D74;" title="Leaderboard Pink"></button>
-                <button class="accent-chip" data-color="#D4AF37" data-name="Wavelength Gold"
-                  style="background: #D4AF37;" title="Wavelength Gold"></button>
-                <button class="accent-chip" data-color="#00674F" data-name="Progress Green" style="background: #00674F;"
-                  title="Progress Green"></button>
-                <button class="accent-chip" data-color="#2F80ED" data-name="Music Blue" style="background: #2F80ED;"
-                  title="Music Blue"></button>
-                <button class="accent-chip" data-color="#ff3333" data-name="AI Red" style="background: #ff3333;"
-                  title="AI Red"></button>
-                <button class="accent-chip" data-color="#7C3AED" data-name="Focus Purple" style="background: #7C3AED;"
-                  title="Focus Purple"></button>
-              </div>
-            </div>
-
-            <div style="display: flex; justify-content: flex-end;">
-              <button id="btnResetAccents" class="reset-accents-btn">Set accents to default</button>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- NOTIFICATIONS -->
-        <section class="section-block" id="section-notifications">
-          <h2 class="section-heading">Notifications</h2>
-          <div class="preferences-grid">
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">📖</span>
-                <div>
-                  <p class="preference-label">Study Reminders</p>
-                  <p class="preference-sub">Daily notifications for study schedules</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingStudyReminders">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">🎯</span>
-                <div>
-                  <p class="preference-label">Goal Reminders</p>
-                  <p class="preference-sub">Updates on your target study milestones</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingGoalReminders">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">📅</span>
-                <div>
-                  <p class="preference-label">Planner Reminders</p>
-                  <p class="preference-sub">Alerts for upcoming scheduled tasks</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingPlannerReminders">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">⏱</span>
-                <div>
-                  <p class="preference-label">Focus Timer Notifications</p>
-                  <p class="preference-sub">Sound & browser notifications on timer finish</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingFocusNotifications">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">📊</span>
-                <div>
-                  <p class="preference-label">Weekly Analytics Summary</p>
-                  <p class="preference-sub">Weekly report of study performance & streak</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingWeeklyAnalytics">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">📢</span>
-                <div>
-                  <p class="preference-label">Product Announcements</p>
-                  <p class="preference-sub">Updates about new Wavelength features</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingProductAnnouncements">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- PRIVACY -->
-        <section class="section-block" id="section-privacy">
-          <h2 class="section-heading">Privacy</h2>
-          <div class="preferences-grid">
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">🔒</span>
-                <div>
-                  <p class="preference-label">Private Profile</p>
-                  <p class="preference-sub">Hide your study streak & statistics from public leaderboards</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingPrivateProfile">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">📊</span>
-                <div>
-                  <p class="preference-label">Allow Anonymous Analytics</p>
-                  <p class="preference-sub">Help us improve Wavelength with usage insights</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingAnonymousAnalytics">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">🤖</span>
-                <div>
-                  <p class="preference-label">Allow AI to Access Study Data</p>
-                  <p class="preference-sub">Enable Wavelength AI to personalize recommendations from your progress</p>
-                </div>
-              </div>
-              <label class="switch">
-                <input type="checkbox" id="settingAiAccess">
-                <span class="switch-track"></span>
-              </label>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- SECURITY -->
-        <section class="section-block" id="section-security">
-          <h2 class="section-heading">Security</h2>
-          <div class="account-grid">
-            <div class="account-card">
-              <span class="account-icon">🕒</span>
-              <div>
-                <p class="account-label">Last Login</p>
-                <p class="account-value" id="securityLastLogin">Today</p>
-              </div>
-            </div>
-            <div class="account-card">
-              <span class="account-icon">💻</span>
-              <div>
-                <p class="account-label">Current Device</p>
-                <p class="account-value" id="securityCurrentDevice">Web Browser</p>
-              </div>
-            </div>
-            <div class="account-card">
-              <span class="account-icon">📅</span>
-              <div>
-                <p class="account-label">Account Created</p>
-                <p class="account-value" id="securityAccountCreated">--</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="security-actions" style="margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap;">
-            <button class="btn-outline" data-logout>Log Out</button>
-            <button class="btn-outline" id="logoutAllDevicesBtn">Log Out All Devices</button>
-          </div>
-        </section>
-
-        <!-- DATA MANAGEMENT -->
-        <section class="section-block" id="section-data">
-          <h2 class="section-heading">Data Management</h2>
-          <div class="preferences-grid">
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">📥</span>
-                <div>
-                  <p class="preference-label">Export Data</p>
-                  <p class="preference-sub">Download JSON backup of your goals, planner, subjects & analytics</p>
-                </div>
-              </div>
-              <button class="btn-outline btn-small" id="exportDataBtn">Export JSON</button>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">📤</span>
-                <div>
-                  <p class="preference-label">Import Data</p>
-                  <p class="preference-sub">Restore your settings & progress from a backup JSON file</p>
-                </div>
-              </div>
-              <input type="file" id="importFileInput" accept=".json" style="display: none;">
-              <button class="btn-outline btn-small" id="importDataBtn">Import JSON</button>
-            </div>
-
-            <div class="preference-card">
-              <div class="preference-info">
-                <span class="preference-icon">⚠️</span>
-                <div>
-                  <p class="preference-label">Reset Application Data</p>
-                  <p class="preference-sub">Reset your progress, completed topics & streak history</p>
-                </div>
-              </div>
-              <button class="btn-outline btn-small" id="resetDataBtn"
-                style="color: #f87171; border-color: rgba(248, 113, 113, 0.4);">Reset Data</button>
-            </div>
-
-          </div>
-        </section>
-
-        <!-- PROGRESS SECTION -->
-        <section class="section-block" id="section-progress">
-          <h2 class="section-heading">Progress</h2>
-
-          <!-- Overview Cards -->
-          <div class="progress-overview-grid" id="progressOverviewGrid">
-            <!-- Injected by JS -->
-          </div>
-
-          <!-- Overall Progress -->
-          <div class="panel progress-overall-panel">
-            <div class="progress-overall-header">
-              <h3>Overall Completion</h3>
-              <span class="progress-overall-percent" id="overallPercent">0%</span>
-            </div>
-            <div class="progress-overall-bar-bg">
-              <div class="progress-overall-bar-fill" id="overallBarFill" style="width: 0%;"></div>
-            </div>
-            <div class="progress-overall-meta">
-              <span id="overallCompleted">0 topics completed</span>
-              <span id="overallRemaining">0 topics remaining</span>
-            </div>
-          </div>
-
-          <!-- Subject Progress -->
-          <div class="progress-subjects-header">
-            <h3>Subject Progress</h3>
-            <span class="progress-subjects-count" id="subjectsCount">0 subjects</span>
-          </div>
-          <div class="progress-subjects-grid" id="progressSubjectsGrid">
-            <!-- Injected by JS -->
-          </div>
-
-          <!-- Achievements -->
-          <h3 class="progress-subheading">Achievements</h3>
-          <div class="progress-achievements-grid" id="progressAchievementsGrid">
-            <!-- Injected by JS -->
-          </div>
-
-          <!-- Recent Activity -->
-          <h3 class="progress-subheading">Recent Activity</h3>
-          <div class="progress-activity-list" id="progressActivityList">
-            <!-- Injected by JS -->
-          </div>
-
-          <!-- Study Insights -->
-          <h3 class="progress-subheading">Study Insights</h3>
-          <div class="progress-insights-grid" id="progressInsightsGrid">
-            <!-- Injected by JS -->
-          </div>
-
-          <!-- Motivation -->
-          <div class="progress-motivation">
-            <p class="progress-motivation-quote" id="progressMotivationQuote">"Success is the sum of small efforts,
-              repeated day in and day out."</p>
-            <p class="progress-motivation-attr" id="progressMotivationAttr">— Robert Collier</p>
-          </div>
-        </section>
-
-        <!-- DANGER ZONE -->
-        <section class="danger-zone" id="section-logout">
-          <h2 class="danger-heading">Danger Zone</h2>
-          <div class="danger-row">
-            <div>
-              <p class="danger-label">Delete Account</p>
-              <p class="danger-sub">Permanently delete your account and all associated study data.</p>
-            </div>
-            <button class="btn-danger" id="deleteAccountBtn">Delete Account</button>
-          </div>
-        </section>
-
-      </main>
+          </section>
+        </main>
+      </div>
     </div>
-  </div>
 
-  <!-- ============================
+    <!-- ============================
 MODALS
 ============================ -->
 
-  <!-- EDIT PROFILE MODAL -->
-  <div class="modal-overlay" id="editProfileModal">
-    <div class="modal-card">
-      <h3 class="modal-title">Edit Profile</h3>
-      <form id="editProfileForm">
-        <div class="modal-field">
-          <label class="modal-label" for="inputEditName">Full Name</label>
-          <input type="text" id="inputEditName" class="modal-input" required>
-        </div>
-        <div class="modal-field">
-          <label class="modal-label" for="inputEditUsername">Username</label>
-          <input type="text" id="inputEditUsername" class="modal-input" required>
-        </div>
-        <div class="modal-field">
-          <label class="modal-label" for="inputEditEmail">Email Address</label>
-          <input type="email" id="inputEditEmail" class="modal-input" required>
-        </div>
-        <div class="modal-error" id="editProfileError"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn-outline btn-small modal-close">Cancel</button>
-          <button type="submit" class="btn-primary-modal">Save Changes</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- CHANGE PASSWORD MODAL -->
-  <div class="modal-overlay" id="changePasswordModal">
-    <div class="modal-card">
-      <h3 class="modal-title">Change Password</h3>
-      <form id="changePasswordForm">
-        <div class="modal-field">
-          <label class="modal-label" for="inputCurrentPassword">Current Password</label>
-          <input type="password" id="inputCurrentPassword" class="modal-input" required>
-        </div>
-        <div class="modal-field">
-          <label class="modal-label" for="inputNewPassword">New Password (min 8 chars)</label>
-          <input type="password" id="inputNewPassword" class="modal-input" required minlength="8">
-        </div>
-        <div class="modal-field">
-          <label class="modal-label" for="inputConfirmNewPassword">Confirm New Password</label>
-          <input type="password" id="inputConfirmNewPassword" class="modal-input" required minlength="8">
-        </div>
-        <div class="modal-error" id="changePasswordError"></div>
-        <div class="modal-actions">
-          <button type="button" class="btn-outline btn-small modal-close">Cancel</button>
-          <button type="submit" class="btn-primary-modal">Update Password</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- RESET DATA MODAL -->
-  <div class="modal-overlay" id="resetDataModal">
-    <div class="modal-card">
-      <h3 class="modal-title">Reset Application Data</h3>
-      <p class="modal-text">Are you sure you want to reset your study data? This will clear your completed topics,
-        flashcards, and streak history. Your account will remain active.</p>
-      <div class="modal-error" id="resetDataError"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn-outline btn-small modal-close">Cancel</button>
-        <button type="button" class="btn-danger btn-small" id="confirmResetDataBtn">Reset Data</button>
+    <!-- EDIT PROFILE MODAL -->
+    <div class="modal-overlay" id="editProfileModal">
+      <div class="modal-card">
+        <h3 class="modal-title">Edit Profile</h3>
+        <form id="editProfileForm">
+          <div class="modal-field">
+            <label class="modal-label" for="inputEditName">Full Name</label>
+            <input
+              type="text"
+              id="inputEditName"
+              class="modal-input"
+              required
+            />
+          </div>
+          <div class="modal-field">
+            <label class="modal-label" for="inputEditUsername">Username</label>
+            <input
+              type="text"
+              id="inputEditUsername"
+              class="modal-input"
+              required
+            />
+          </div>
+          <div class="modal-field">
+            <label class="modal-label" for="inputEditEmail"
+              >Email Address</label
+            >
+            <input
+              type="email"
+              id="inputEditEmail"
+              class="modal-input"
+              required
+            />
+          </div>
+          <div class="modal-error" id="editProfileError"></div>
+          <div class="modal-actions">
+            <button type="button" class="btn-outline btn-small modal-close">
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary-modal">
+              Save Changes
+            </button>
+          </div>
+        </form>
       </div>
     </div>
-  </div>
 
-  <!-- DELETE ACCOUNT MODAL -->
-  <div class="modal-overlay" id="deleteAccountModal">
-    <div class="modal-card">
-      <h3 class="modal-title" style="color: #bb002f;">Delete Account</h3>
-      <p class="modal-text">This action is permanent and cannot be undone. All your progress, preferences, and account
-        data will be permanently removed.</p>
-      <div class="modal-error" id="deleteAccountError"></div>
-      <div class="modal-actions">
-        <button type="button" class="btn-outline btn-small modal-close">Cancel</button>
-        <button type="button" class="btn-danger btn-small" id="confirmDeleteAccountBtn">Permanently Delete</button>
+    <!-- CHANGE PASSWORD MODAL -->
+    <div class="modal-overlay" id="changePasswordModal">
+      <div class="modal-card">
+        <h3 class="modal-title">Change Password</h3>
+        <form id="changePasswordForm">
+          <div class="modal-field">
+            <label class="modal-label" for="inputCurrentPassword"
+              >Current Password</label
+            >
+            <input
+              type="password"
+              id="inputCurrentPassword"
+              class="modal-input"
+              required
+            />
+          </div>
+          <div class="modal-field">
+            <label class="modal-label" for="inputNewPassword"
+              >New Password (min 8 chars)</label
+            >
+            <input
+              type="password"
+              id="inputNewPassword"
+              class="modal-input"
+              required
+              minlength="8"
+            />
+          </div>
+          <div class="modal-field">
+            <label class="modal-label" for="inputConfirmNewPassword"
+              >Confirm New Password</label
+            >
+            <input
+              type="password"
+              id="inputConfirmNewPassword"
+              class="modal-input"
+              required
+              minlength="8"
+            />
+          </div>
+          <div class="modal-error" id="changePasswordError"></div>
+          <div class="modal-actions">
+            <button type="button" class="btn-outline btn-small modal-close">
+              Cancel
+            </button>
+            <button type="submit" class="btn-primary-modal">
+              Update Password
+            </button>
+          </div>
+        </form>
       </div>
     </div>
-  </div>
 
-  <script src="js/global.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/settings.js"></script>
-  <script>
-    // DEBUG — open browser DevTools Console to see this output
-    window.debugSettings = async function () {
-      const token = getAuthToken();
-      console.log('[DEBUG] Token present:', !!token);
-      if (!token) { console.log('[DEBUG] No token in localStorage'); return; }
-      try {
-        const r1 = await fetch(API_BASE_URL + '/settings', { headers: { Authorization: 'Bearer ' + token } });
-        const d1 = await r1.json();
-        console.log('[DEBUG] /api/settings status:', r1.status, '| data:', d1);
-      } catch (e) { console.error('[DEBUG] /api/settings threw:', e); }
-      try {
-        const r2 = await fetch(API_BASE_URL + '/auth/me', { headers: { Authorization: 'Bearer ' + token } });
-        const d2 = await r2.json();
-        console.log('[DEBUG] /api/auth/me status:', r2.status, '| data:', d2);
-      } catch (e) { console.error('[DEBUG] /api/auth/me threw:', e); }
-    };
-    // Auto-run on page load
-    document.addEventListener('DOMContentLoaded', () => window.debugSettings());
-  </script>
-</body>
+    <!-- RESET DATA MODAL -->
+    <div class="modal-overlay" id="resetDataModal">
+      <div class="modal-card">
+        <h3 class="modal-title">Reset Application Data</h3>
+        <p class="modal-text">
+          Are you sure you want to reset your study data? This will clear your
+          completed topics, flashcards, and streak history. Your account will
+          remain active.
+        </p>
+        <div class="modal-error" id="resetDataError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline btn-small modal-close">
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="btn-danger btn-small"
+            id="confirmResetDataBtn"
+          >
+            Reset Data
+          </button>
+        </div>
+      </div>
+    </div>
 
+    <!-- DELETE ACCOUNT MODAL -->
+    <div class="modal-overlay" id="deleteAccountModal">
+      <div class="modal-card">
+        <h3 class="modal-title" style="color: #bb002f">Delete Account</h3>
+        <p class="modal-text">
+          This action is permanent and cannot be undone. All your progress,
+          preferences, and account data will be permanently removed.
+        </p>
+        <div class="modal-error" id="deleteAccountError"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline btn-small modal-close">
+            Cancel
+          </button>
+          <button
+            type="button"
+            class="btn-danger btn-small"
+            id="confirmDeleteAccountBtn"
+          >
+            Permanently Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script src="js/global.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/settings.js"></script>
+    <script>
+      // DEBUG — open browser DevTools Console to see this output
+      window.debugSettings = async function () {
+        const token = getAuthToken();
+        console.log("[DEBUG] Token present:", !!token);
+        if (!token) {
+          console.log("[DEBUG] No token in localStorage");
+          return;
+        }
+        try {
+          const r1 = await fetch(API_BASE_URL + "/settings", {
+            headers: { Authorization: "Bearer " + token },
+          });
+          const d1 = await r1.json();
+          console.log(
+            "[DEBUG] /api/settings status:",
+            r1.status,
+            "| data:",
+            d1,
+          );
+        } catch (e) {
+          console.error("[DEBUG] /api/settings threw:", e);
+        }
+        try {
+          const r2 = await fetch(API_BASE_URL + "/auth/me", {
+            headers: { Authorization: "Bearer " + token },
+          });
+          const d2 = await r2.json();
+          console.log("[DEBUG] /api/auth/me status:", r2.status, "| data:", d2);
+        } catch (e) {
+          console.error("[DEBUG] /api/auth/me threw:", e);
+        }
+      };
+      // Auto-run on page load
+      document.addEventListener("DOMContentLoaded", () =>
+        window.debugSettings(),
+      );
+    </script>
+  </body>
 </html>

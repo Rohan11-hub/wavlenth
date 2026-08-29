@@ -1,130 +1,146 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Chemistry — Wavelength</title>
-  <meta name="description" content="Cambridge IGCSE Chemistry curriculum on Wavelength.">
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/app-shell.css">
-  <link rel="stylesheet" href="css/subject.css">
-  <link rel="stylesheet" href="css/chem.css">
-</head>
-<body class="dashboard-body">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chemistry — Wavelength</title>
+    <meta
+      name="description"
+      content="Cambridge IGCSE Chemistry curriculum on Wavelength."
+    />
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/app-shell.css" />
+    <link rel="stylesheet" href="css/subject.css" />
+    <link rel="stylesheet" href="css/chem.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="app-shell">
+      <!-- SIDEBAR -->
+      <aside class="sidebar">
+        <a href="index.html" class="sidebar-logo">Wavelength</a>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+            <span class="sidebar-dot"></span> Dashboard
+          </a>
+          <a href="ai.html" class="sidebar-link" data-accent="ai">
+            <span class="sidebar-dot"></span> Wavelength AI
+          </a>
+          <a href="music.html" class="sidebar-link" data-accent="music">
+            <span class="sidebar-dot"></span> Music
+          </a>
+          <a
+            href="subjects.html"
+            class="sidebar-link active"
+            data-accent="subjects"
+          >
+            <span class="sidebar-dot"></span> Subjects
+          </a>
+          <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+            <span class="sidebar-dot"></span> Focus
+          </a>
+          <a href="progress.html" class="sidebar-link" data-accent="progress">
+            <span class="sidebar-dot"></span> Progress
+          </a>
+          <a
+            href="leaderboard.html"
+            class="sidebar-link"
+            data-accent="leaderboard"
+          >
+            <span class="sidebar-dot"></span> Leaderboard
+          </a>
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="settings.html" class="sidebar-link" data-accent="settings">
+            <span class="sidebar-dot"></span> Settings
+          </a>
+        </div>
+      </aside>
 
-  <div class="app-shell">
+      <!-- MAIN -->
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 class="subjects-title" id="pageTitle">Chemistry</h1>
+            <p class="subjects-subtitle" id="pageSubtitle">
+              Cambridge IGCSE 0620
+            </p>
+          </div>
+          <button class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-label">DARK</span>
+          </button>
+        </header>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-      <a href="index.html" class="sidebar-logo">Wavelength</a>
-      <nav class="sidebar-nav">
-        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
-          <span class="sidebar-dot"></span> Dashboard
-        </a>
-        <a href="ai.html" class="sidebar-link" data-accent="ai">
-          <span class="sidebar-dot"></span> Wavelength AI
-        </a>
-        <a href="music.html" class="sidebar-link" data-accent="music">
-          <span class="sidebar-dot"></span> Music
-        </a>
-        <a href="subjects.html" class="sidebar-link active" data-accent="subjects">
-          <span class="sidebar-dot"></span> Subjects
-        </a>
-        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
-          <span class="sidebar-dot"></span> Focus
-        </a>
-        <a href="progress.html" class="sidebar-link" data-accent="progress">
-          <span class="sidebar-dot"></span> Progress
-        </a>
-        <a href="leaderboard.html" class="sidebar-link" data-accent="leaderboard">
-          <span class="sidebar-dot"></span> Leaderboard
-        </a>
-      </nav>
-      <div class="sidebar-bottom">
-        <a href="settings.html" class="sidebar-link" data-accent="settings">
-          <span class="sidebar-dot"></span> Settings
-        </a>
+        <main class="app-content">
+          <!-- Loading -->
+          <div class="loading-state" id="loadingState">
+            <div class="loading-spinner"></div>
+            <p>Loading Chemistry...</p>
+          </div>
+
+          <!-- Error -->
+          <div class="error-state" id="errorState" style="display: none">
+            <div class="error-icon">⚠</div>
+            <h2>Could not load Chemistry</h2>
+            <p>Please check the data file.</p>
+            <a href="subjects.html" class="btn-primary">Back to Subjects</a>
+          </div>
+
+          <!-- Content -->
+          <div id="chemContent" style="display: none">
+            <!-- Breadcrumb -->
+            <nav class="breadcrumb" id="breadcrumb">
+              <a href="subjects.html">Subjects</a>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-current">Chemistry</span>
+            </nav>
+
+            <!-- Subject Header -->
+            <section class="chem-subject-header">
+              <div class="chem-subject-icon">🧪</div>
+              <div class="chem-subject-info">
+                <h2 id="chemName">Chemistry (Extended)</h2>
+                <p class="chem-qualification" id="chemQualification">
+                  Cambridge IGCSE 0620
+                </p>
+                <p class="chem-description" id="chemDescription">
+                  Atoms, bonding, reactions, acids, and organic chemistry.
+                </p>
+              </div>
+            </section>
+
+            <!-- Overall Progress -->
+            <section class="progress-section" style="margin-bottom: 2rem">
+              <div class="progress-header">
+                <h3>Overall Progress</h3>
+                <span class="progress-percent" id="progressPercent">0%</span>
+              </div>
+              <div class="progress-bar-bg">
+                <div
+                  class="progress-bar-fill"
+                  id="progressBarFill"
+                  style="width: 0%"
+                ></div>
+              </div>
+            </section>
+
+            <!-- Units -->
+            <section class="chem-units-section">
+              <div class="section-header">
+                <h2 class="section-heading">Units</h2>
+                <span class="topic-count" id="unitCount"></span>
+              </div>
+              <div class="chem-units-list" id="unitsList">
+                <!-- Units injected by JS -->
+              </div>
+            </section>
+          </div>
+        </main>
       </div>
-    </aside>
-
-    <!-- MAIN -->
-    <div class="main">
-      <header class="topbar">
-        <div>
-          <h1 class="subjects-title" id="pageTitle">Chemistry</h1>
-          <p class="subjects-subtitle" id="pageSubtitle">Cambridge IGCSE 0620</p>
-        </div>
-        <button class="theme-toggle" aria-label="Toggle theme">
-          <span class="theme-label">DARK</span>
-        </button>
-      </header>
-
-      <main class="app-content">
-
-        <!-- Loading -->
-        <div class="loading-state" id="loadingState">
-          <div class="loading-spinner"></div>
-          <p>Loading Chemistry...</p>
-        </div>
-
-        <!-- Error -->
-        <div class="error-state" id="errorState" style="display:none;">
-          <div class="error-icon">⚠</div>
-          <h2>Could not load Chemistry</h2>
-          <p>Please check the data file.</p>
-          <a href="subjects.html" class="btn-primary">Back to Subjects</a>
-        </div>
-
-        <!-- Content -->
-        <div id="chemContent" style="display:none;">
-
-          <!-- Breadcrumb -->
-          <nav class="breadcrumb" id="breadcrumb">
-            <a href="subjects.html">Subjects</a>
-            <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current">Chemistry</span>
-          </nav>
-
-          <!-- Subject Header -->
-          <section class="chem-subject-header">
-            <div class="chem-subject-icon">🧪</div>
-            <div class="chem-subject-info">
-              <h2 id="chemName">Chemistry (Extended)</h2>
-              <p class="chem-qualification" id="chemQualification">Cambridge IGCSE 0620</p>
-              <p class="chem-description" id="chemDescription">Atoms, bonding, reactions, acids, and organic chemistry.</p>
-            </div>
-          </section>
-
-          <!-- Overall Progress -->
-          <section class="progress-section" style="margin-bottom: 2rem;">
-            <div class="progress-header">
-              <h3>Overall Progress</h3>
-              <span class="progress-percent" id="progressPercent">0%</span>
-            </div>
-            <div class="progress-bar-bg">
-              <div class="progress-bar-fill" id="progressBarFill" style="width: 0%"></div>
-            </div>
-          </section>
-
-          <!-- Units -->
-          <section class="chem-units-section">
-            <div class="section-header">
-              <h2 class="section-heading">Units</h2>
-              <span class="topic-count" id="unitCount"></span>
-            </div>
-            <div class="chem-units-list" id="unitsList">
-              <!-- Units injected by JS -->
-            </div>
-          </section>
-
-        </div>
-      </main>
     </div>
-  </div>
 
-  <script src="js/global.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/chem-subject.js"></script>
-</body>
+    <script src="js/global.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/chem-subject.js"></script>
+  </body>
 </html>

@@ -30,7 +30,10 @@ lives in app-shell.css. Tokens live in global.css.
   border: 1px solid var(--border);
   border-radius: 10px;
   padding: 10px 20px;
-  transition: border-color var(--transition), color var(--transition), transform var(--transition);
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition);
 }
 
 .btn-outline:hover {
@@ -49,7 +52,9 @@ lives in app-shell.css. Tokens live in global.css.
   display: flex;
   align-items: center;
   gap: var(--space-lg);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 .profile-card:hover {
@@ -61,14 +66,18 @@ lives in app-shell.css. Tokens live in global.css.
   width: 72px;
   height: 72px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--accent-primary), var(--accent-focus));
+  background: linear-gradient(
+    135deg,
+    var(--accent-primary),
+    var(--accent-focus)
+  );
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-display);
   font-size: 28px;
-  color: #FFFFFF;
+  color: #ffffff;
 }
 
 .profile-info {
@@ -224,7 +233,7 @@ lives in app-shell.css. Tokens live in global.css.
 }
 
 .switch-track::before {
-  content: '';
+  content: "";
   position: absolute;
   width: 18px;
   height: 18px;
@@ -235,16 +244,16 @@ lives in app-shell.css. Tokens live in global.css.
   transition: transform var(--transition);
 }
 
-.switch input:checked+.switch-track {
+.switch input:checked + .switch-track {
   background: var(--accent-primary);
 }
 
-.switch input:checked+.switch-track::before {
+.switch input:checked + .switch-track::before {
   transform: translateX(20px);
-  background: #1A1A1A;
+  background: #1a1a1a;
 }
 
-.switch input:disabled+.switch-track {
+.switch input:disabled + .switch-track {
   cursor: not-allowed;
 }
 
@@ -252,7 +261,7 @@ lives in app-shell.css. Tokens live in global.css.
 .danger-zone {
   background: var(--card);
   border: 1px solid rgba(239, 68, 68, 0.3);
-  border-left: 3px solid #EF4444;
+  border-left: 3px solid #ef4444;
   border-radius: 18px;
   padding: var(--space-lg);
 }
@@ -262,7 +271,7 @@ lives in app-shell.css. Tokens live in global.css.
   font-size: var(--fs-lg);
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #EF4444;
+  color: #ef4444;
   margin-bottom: var(--space-md);
 }
 
@@ -292,16 +301,18 @@ lives in app-shell.css. Tokens live in global.css.
   font-size: var(--fs-sm);
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: #EF4444;
-  border: 1px solid #EF4444;
+  color: #ef4444;
+  border: 1px solid #ef4444;
   border-radius: 10px;
   padding: 10px 20px;
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition);
 }
 
 .btn-danger:hover {
-  background: #EF4444;
-  color: #FFFFFF;
+  background: #ef4444;
+  color: #ffffff;
 }
 
 /* ============================================================
@@ -329,7 +340,9 @@ PROGRESS SECTION STYLES
   display: flex;
   flex-direction: column;
   gap: 4px;
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 .progress-overview-card:hover {
@@ -401,7 +414,11 @@ PROGRESS SECTION STYLES
 
 .progress-overall-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--accent-dashboard), rgba(212, 175, 55, 0.6));
+  background: linear-gradient(
+    90deg,
+    var(--accent-dashboard),
+    rgba(212, 175, 55, 0.6)
+  );
   border-radius: 6px;
   width: 0%;
   transition: width 1.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -452,7 +469,10 @@ PROGRESS SECTION STYLES
   display: flex;
   flex-direction: column;
   gap: var(--space-sm);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
 .progress-subject-card:hover {
@@ -539,7 +559,9 @@ PROGRESS SECTION STYLES
   align-items: center;
   text-align: center;
   gap: var(--space-sm);
-  transition: transform var(--transition), border-color var(--transition);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
 }
 
 .progress-achievement-card:hover {
@@ -645,7 +667,9 @@ PROGRESS SECTION STYLES
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  transition: transform var(--transition), border-color var(--transition);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
 }
 
 .progress-insight-card:hover {
@@ -704,7 +728,6 @@ RESPONSIVE
 ============================================================ */
 
 @media (max-width: 1100px) {
-
   .progress-overview-grid,
   .progress-insights-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -732,7 +755,6 @@ RESPONSIVE
 }
 
 @media (max-width: 700px) {
-
   .progress-overview-grid,
   .progress-achievements-grid,
   .progress-insights-grid {
@@ -760,7 +782,9 @@ TOPBAR ACTIONS & SAVE STATUS BADGE
   font-weight: 500;
   padding: 4px 10px;
   border-radius: 6px;
-  transition: opacity 0.3s ease, color 0.3s ease;
+  transition:
+    opacity 0.3s ease,
+    color 0.3s ease;
   opacity: 0;
 }
 
@@ -806,7 +830,10 @@ ACCENT COLOR PICKER
   border-radius: 50%;
   border: 2px solid transparent;
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
 .accent-chip:hover {
@@ -992,7 +1019,9 @@ MODAL DIALOGS
   border-radius: 10px;
   padding: 10px 20px;
   cursor: pointer;
-  transition: background var(--transition), transform var(--transition);
+  transition:
+    background var(--transition),
+    transform var(--transition);
 }
 
 .btn-primary-modal:hover {

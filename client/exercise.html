@@ -1,133 +1,217 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Exercise — Wavelength</title>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/app-shell.css">
-  <link rel="stylesheet" href="css/topic.css">
-</head>
-<body class="dashboard-body">
-
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a href="index.html" class="sidebar-logo">Wavelength</a>
-      <nav class="sidebar-nav">
-        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard"><span class="sidebar-dot"></span> Dashboard</a>
-        <a href="ai.html" class="sidebar-link" data-accent="ai"><span class="sidebar-dot"></span> Wavelength AI</a>
-        <a href="music.html" class="sidebar-link" data-accent="music"><span class="sidebar-dot"></span> Music</a>
-        <a href="subjects.html" class="sidebar-link active" data-accent="subjects"><span class="sidebar-dot"></span> Subjects</a>
-        <a href="pomodoro.html" class="sidebar-link" data-accent="focus"><span class="sidebar-dot"></span> Focus</a>
-        <a href="progress.html" class="sidebar-link" data-accent="progress"><span class="sidebar-dot"></span> Progress</a>
-        <a href="leaderboard.html" class="sidebar-link" data-accent="leaderboard"><span class="sidebar-dot"></span> Leaderboard</a>
-      </nav>
-      <div class="sidebar-bottom">
-        <a href="settings.html" class="sidebar-link" data-accent="settings"><span class="sidebar-dot"></span> Settings</a>
-      </div>
-    </aside>
-
-    <div class="main">
-      <header class="topbar">
-        <div>
-          <h1 class="subjects-title" id="pageTitle">Exercise</h1>
-          <p class="subjects-subtitle" id="pageSubtitle">Loading...</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercise — Wavelength</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/app-shell.css" />
+    <link rel="stylesheet" href="css/topic.css" />
+  </head>
+  <body class="dashboard-body">
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a href="index.html" class="sidebar-logo">Wavelength</a>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" data-accent="dashboard"
+            ><span class="sidebar-dot"></span> Dashboard</a
+          >
+          <a href="ai.html" class="sidebar-link" data-accent="ai"
+            ><span class="sidebar-dot"></span> Wavelength AI</a
+          >
+          <a href="music.html" class="sidebar-link" data-accent="music"
+            ><span class="sidebar-dot"></span> Music</a
+          >
+          <a
+            href="subjects.html"
+            class="sidebar-link active"
+            data-accent="subjects"
+            ><span class="sidebar-dot"></span> Subjects</a
+          >
+          <a href="pomodoro.html" class="sidebar-link" data-accent="focus"
+            ><span class="sidebar-dot"></span> Focus</a
+          >
+          <a href="progress.html" class="sidebar-link" data-accent="progress"
+            ><span class="sidebar-dot"></span> Progress</a
+          >
+          <a
+            href="leaderboard.html"
+            class="sidebar-link"
+            data-accent="leaderboard"
+            ><span class="sidebar-dot"></span> Leaderboard</a
+          >
+        </nav>
+        <div class="sidebar-bottom">
+          <a href="settings.html" class="sidebar-link" data-accent="settings"
+            ><span class="sidebar-dot"></span> Settings</a
+          >
         </div>
-        <button class="theme-toggle" aria-label="Toggle theme"><span class="theme-label">DARK</span></button>
-      </header>
+      </aside>
 
-      <main class="app-content">
-        <div class="loading-state" id="loadingState">
-          <div class="loading-spinner"></div>
-          <p>Loading exercise...</p>
-        </div>
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 class="subjects-title" id="pageTitle">Exercise</h1>
+            <p class="subjects-subtitle" id="pageSubtitle">Loading...</p>
+          </div>
+          <button class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-label">DARK</span>
+          </button>
+        </header>
 
-        <div class="error-state" id="errorState" style="display: none;">
-          <div class="error-icon">⚠</div>
-          <h2>Exercise Not Found</h2>
-          <a href="subjects.html" class="btn-primary">Back to Subjects</a>
-        </div>
+        <main class="app-content">
+          <div class="loading-state" id="loadingState">
+            <div class="loading-spinner"></div>
+            <p>Loading exercise...</p>
+          </div>
 
-        <div class="topic-content" id="exerciseContent" style="display: none;">
-          <nav class="breadcrumb study-nav">
-            <a href="subjects.html">Subjects</a>
-            <span class="breadcrumb-sep">/</span>
-            <a href="#" id="breadcrumbSubject">Subject</a>
-            <span class="breadcrumb-sep">/</span>
-            <a href="#" id="breadcrumbTopic">Topic</a>
-            <span class="breadcrumb-sep">/</span>
-            <span class="breadcrumb-current" id="breadcrumbExercise">Exercise</span>
-          </nav>
+          <div class="error-state" id="errorState" style="display: none">
+            <div class="error-icon">⚠</div>
+            <h2>Exercise Not Found</h2>
+            <a href="subjects.html" class="btn-primary">Back to Subjects</a>
+          </div>
 
-          <section class="topic-header-section">
-            <div class="topic-header-info">
-              <span class="topic-icon" id="exerciseCodeBadge">1.1</span>
-              <div class="topic-header-text">
-                <h1 class="topic-title" id="exerciseTitle">Exercise</h1>
-                <p class="topic-description" id="exerciseDescription"></p>
-              </div>
-            </div>
-            <div class="topic-progress-ring">
-              <svg class="progress-ring" viewBox="0 0 100 100">
-                <circle class="progress-ring-bg" cx="50" cy="50" r="42"/>
-                <circle class="progress-ring-fill" id="progressRingFill" cx="50" cy="50" r="42"/>
-              </svg>
-              <div class="progress-ring-text">
-                <span class="progress-ring-value" id="progressRingValue">0%</span>
-                <span class="progress-ring-label">Complete</span>
-              </div>
-            </div>
-          </section>
+          <div class="topic-content" id="exerciseContent" style="display: none">
+            <nav class="breadcrumb study-nav">
+              <a href="subjects.html">Subjects</a>
+              <span class="breadcrumb-sep">/</span>
+              <a href="#" id="breadcrumbSubject">Subject</a>
+              <span class="breadcrumb-sep">/</span>
+              <a href="#" id="breadcrumbTopic">Topic</a>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-current" id="breadcrumbExercise"
+                >Exercise</span
+              >
+            </nav>
 
-          <nav class="tab-nav study-tabs">
-            <button class="tab-btn active" data-tab="overview">Overview</button>
-            <button class="tab-btn" data-tab="checklist">Checklist</button>
-            <button class="tab-btn" data-tab="notes">Notes</button>
-            <button class="tab-btn" data-tab="videos">Videos</button>
-            <button class="tab-btn" data-tab="flashcards">Flashcards</button>
-            <button class="tab-btn" data-tab="ai-help">AI Help</button>
-          </nav>
-
-          <div class="tab-content">
-            <div class="tab-panel active" id="tab-overview">
-              <div class="subject-grid">
-                <div class="overview-card"><span class="overview-icon">📝</span><h3>Notes</h3><p class="overview-count" id="overviewNotesCount">0</p><button class="overview-btn" data-tab="notes">View Notes</button></div>
-                <div class="overview-card"><span class="overview-icon">🎴</span><h3>Flashcards</h3><p class="overview-count" id="overviewFlashcardsCount">0</p><button class="overview-btn" data-tab="flashcards">Study</button></div>
-                <div class="overview-card"><span class="overview-icon">🎬</span><h3>Videos</h3><p class="overview-count" id="overviewVideosCount">0</p><button class="overview-btn" data-tab="videos">Watch</button></div>
-                <div class="overview-card"><span class="overview-icon">✅</span><h3>Checklist</h3><p class="overview-count" id="overviewObjectivesCount">0</p><button class="overview-btn" data-tab="checklist">View</button></div>
-              </div>
-            </div>
-            <div class="tab-panel" id="tab-checklist"><div id="checklistContainer" class="checklist-container"></div></div>
-            <div class="tab-panel" id="tab-notes"><div id="notesContainer" class="content-list"></div></div>
-            <div class="tab-panel" id="tab-videos"><div id="videosContainer" class="content-list"></div></div>
-            <div class="tab-panel" id="tab-flashcards"><div id="flashcardsContainer" class="flashcards-study"></div></div>
-            <div class="tab-panel" id="tab-ai-help">
-              <div class="ai-chat-container">
-                <div class="ai-chat-header">
-                  <span class="ai-chat-icon">🤖</span>
-                  <div class="ai-chat-info"><h3>Wavelength AI</h3><p>Ask about <span id="aiExerciseName">this exercise</span></p></div>
+            <section class="topic-header-section">
+              <div class="topic-header-info">
+                <span class="topic-icon" id="exerciseCodeBadge">1.1</span>
+                <div class="topic-header-text">
+                  <h1 class="topic-title" id="exerciseTitle">Exercise</h1>
+                  <p class="topic-description" id="exerciseDescription"></p>
                 </div>
-                <div class="ai-chat-messages" id="aiChatMessages">
-                  <div class="ai-message ai-message-bot">
-                    <div class="ai-message-avatar">🤖</div>
-                    <div class="ai-message-bubble"><p>Hi! Ask me anything about this exercise.</p></div>
+              </div>
+              <div class="topic-progress-ring">
+                <svg class="progress-ring" viewBox="0 0 100 100">
+                  <circle class="progress-ring-bg" cx="50" cy="50" r="42" />
+                  <circle
+                    class="progress-ring-fill"
+                    id="progressRingFill"
+                    cx="50"
+                    cy="50"
+                    r="42"
+                  />
+                </svg>
+                <div class="progress-ring-text">
+                  <span class="progress-ring-value" id="progressRingValue"
+                    >0%</span
+                  >
+                  <span class="progress-ring-label">Complete</span>
+                </div>
+              </div>
+            </section>
+
+            <nav class="tab-nav study-tabs">
+              <button class="tab-btn active" data-tab="overview">
+                Overview
+              </button>
+              <button class="tab-btn" data-tab="checklist">Checklist</button>
+              <button class="tab-btn" data-tab="notes">Notes</button>
+              <button class="tab-btn" data-tab="videos">Videos</button>
+              <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+              <button class="tab-btn" data-tab="ai-help">AI Help</button>
+            </nav>
+
+            <div class="tab-content">
+              <div class="tab-panel active" id="tab-overview">
+                <div class="subject-grid">
+                  <div class="overview-card">
+                    <span class="overview-icon">📝</span>
+                    <h3>Notes</h3>
+                    <p class="overview-count" id="overviewNotesCount">0</p>
+                    <button class="overview-btn" data-tab="notes">
+                      View Notes
+                    </button>
+                  </div>
+                  <div class="overview-card">
+                    <span class="overview-icon">🎴</span>
+                    <h3>Flashcards</h3>
+                    <p class="overview-count" id="overviewFlashcardsCount">0</p>
+                    <button class="overview-btn" data-tab="flashcards">
+                      Study
+                    </button>
+                  </div>
+                  <div class="overview-card">
+                    <span class="overview-icon">🎬</span>
+                    <h3>Videos</h3>
+                    <p class="overview-count" id="overviewVideosCount">0</p>
+                    <button class="overview-btn" data-tab="videos">
+                      Watch
+                    </button>
+                  </div>
+                  <div class="overview-card">
+                    <span class="overview-icon">✅</span>
+                    <h3>Checklist</h3>
+                    <p class="overview-count" id="overviewObjectivesCount">0</p>
+                    <button class="overview-btn" data-tab="checklist">
+                      View
+                    </button>
                   </div>
                 </div>
-                <div class="ai-chat-input">
-                  <input type="text" id="aiChatInput" placeholder="Ask about this exercise...">
-                  <button id="aiChatSend" type="button"><span>➤</span></button>
+              </div>
+              <div class="tab-panel" id="tab-checklist">
+                <div id="checklistContainer" class="checklist-container"></div>
+              </div>
+              <div class="tab-panel" id="tab-notes">
+                <div id="notesContainer" class="content-list"></div>
+              </div>
+              <div class="tab-panel" id="tab-videos">
+                <div id="videosContainer" class="content-list"></div>
+              </div>
+              <div class="tab-panel" id="tab-flashcards">
+                <div id="flashcardsContainer" class="flashcards-study"></div>
+              </div>
+              <div class="tab-panel" id="tab-ai-help">
+                <div class="ai-chat-container">
+                  <div class="ai-chat-header">
+                    <span class="ai-chat-icon">🤖</span>
+                    <div class="ai-chat-info">
+                      <h3>Wavelength AI</h3>
+                      <p>
+                        Ask about <span id="aiExerciseName">this exercise</span>
+                      </p>
+                    </div>
+                  </div>
+                  <div class="ai-chat-messages" id="aiChatMessages">
+                    <div class="ai-message ai-message-bot">
+                      <div class="ai-message-avatar">🤖</div>
+                      <div class="ai-message-bubble">
+                        <p>Hi! Ask me anything about this exercise.</p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ai-chat-input">
+                    <input
+                      type="text"
+                      id="aiChatInput"
+                      placeholder="Ask about this exercise..."
+                    />
+                    <button id="aiChatSend" type="button">
+                      <span>➤</span>
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </div>
     </div>
-  </div>
 
-  <script src="js/global.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/auth.js"></script>
-  <script src="js/exercise.js"></script>
-</body>
+    <script src="js/global.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/exercise.js"></script>
+  </body>
 </html>

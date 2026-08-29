@@ -80,7 +80,10 @@
   color: var(--muted);
   padding: 10px 12px;
   border-radius: 10px;
-  transition: background var(--transition), color var(--transition), transform var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition),
+    transform var(--transition);
   width: 100%;
   text-align: left;
 }
@@ -93,7 +96,9 @@
   background: currentColor;
   margin-right: var(--space-md);
   opacity: 0.5;
-  transition: opacity var(--transition), transform var(--transition);
+  transition:
+    opacity var(--transition),
+    transform var(--transition);
 }
 
 .sidebar-link:hover .sidebar-dot,
@@ -118,8 +123,11 @@
   justify-content: center;
   cursor: pointer;
   z-index: 10;
-  transition: transform var(--transition), border-color var(--transition), color var(--transition);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    color var(--transition);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
 
 .sidebar-toggle:hover {
@@ -292,7 +300,9 @@ body.sidebar-collapsed .sidebar-toggle {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 .stat-card:hover {
@@ -370,8 +380,8 @@ body.sidebar-collapsed .sidebar-toggle {
   flex: 1;
 }
 
-.task-item input:checked+label,
-.task-item input:checked~span.task-text {
+.task-item input:checked + label,
+.task-item input:checked ~ span.task-text {
   color: var(--muted);
   text-decoration: line-through;
 }

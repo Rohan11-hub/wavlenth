@@ -14,7 +14,7 @@ class SubjectPage {
     redirectIfLoggedOut();
 
     const urlParams = new URLSearchParams(window.location.search);
-    this.subjectCode = urlParams.get('code') || urlParams.get('subject');
+    this.subjectCode = urlParams.get("code") || urlParams.get("subject");
 
     if (!this.subjectCode) {
       this.showError();
@@ -26,44 +26,50 @@ class SubjectPage {
 
   async loadSubject() {
     try {
-      const res = await fetch(`${API_BASE_URL}/syllabus/subject/${encodeURIComponent(this.subjectCode)}`, {
-        headers: { Authorization: `Bearer ${getAuthToken()}` },
-      });
+      const res = await fetch(
+        `${API_BASE_URL}/syllabus/subject/${encodeURIComponent(this.subjectCode)}`,
+        {
+          headers: { Authorization: `Bearer ${getAuthToken()}` },
+        },
+      );
       const data = await res.json();
-      if (!res.ok || !data.success) throw new Error(data.message || 'Subject not found');
+      if (!res.ok || !data.success)
+        throw new Error(data.message || "Subject not found");
 
       this.subjectData = data.data;
       storeSubjectAccent(this.subjectData.color);
       applyAccentTheme(getStoredAccent());
       this.render();
     } catch (error) {
-      console.error('Error loading subject:', error);
+      console.error("Error loading subject:", error);
       this.showError();
     }
   }
 
   render() {
-    document.getElementById('loadingState').style.display = 'none';
-    document.getElementById('subjectContent').style.display = 'block';
+    document.getElementById("loadingState").style.display = "none";
+    document.getElementById("subjectContent").style.display = "block";
 
     const data = this.subjectData;
     const topics = data.topics || [];
     const progress = 0;
 
     document.title = `${data.name} — Wavelength`;
-    document.getElementById('pageTitle').textContent = data.name;
-    document.getElementById('pageSubtitle').textContent = data.description || '';
+    document.getElementById("pageTitle").textContent = data.name;
+    document.getElementById("pageSubtitle").textContent =
+      data.description || "";
 
-    document.getElementById('progressPercent').textContent = `${progress}%`;
-    document.getElementById('progressBarFill').style.width = `${progress}%`;
+    document.getElementById("progressPercent").textContent = `${progress}%`;
+    document.getElementById("progressBarFill").style.width = `${progress}%`;
 
-    document.getElementById('topicCount').textContent = `${topics.length} topic${topics.length === 1 ? '' : 's'}`;
+    document.getElementById("topicCount").textContent =
+      `${topics.length} topic${topics.length === 1 ? "" : "s"}`;
     this.renderTopics(topics);
   }
 
   renderTopics(topics) {
-    const list = document.getElementById('topicsGrid');
-    list.innerHTML = '';
+    const list = document.getElementById("topicsGrid");
+    list.innerHTML = "";
 
     if (!topics.length) {
       list.innerHTML = '<p class="muted">No published topics yet.</p>';
@@ -71,15 +77,15 @@ class SubjectPage {
     }
 
     topics.forEach((topic, index) => {
-      const row = document.createElement('a');
-      row.className = 'topic-row';
+      const row = document.createElement("a");
+      row.className = "topic-row";
       row.href = `topic.html?code=${encodeURIComponent(this.subjectCode)}&topic=${encodeURIComponent(topic.topicCode)}`;
       const progress = topic.progress || 0;
       const num = topic.order > 0 ? topic.order : index + 1;
       row.innerHTML = `
         <div class="topic-row-top">
           <div class="topic-row-label">
-            <span class="topic-row-num">${String(num).padStart(2, '0')}</span>
+            <span class="topic-row-num">${String(num).padStart(2, "0")}</span>
             <span class="topic-row-name">${escHtml(topic.title)}</span>
           </div>
           <span class="topic-row-meta">${topic.exerciseCount || 0} exercises</span>
@@ -93,17 +99,21 @@ class SubjectPage {
   }
 
   showError() {
-    document.getElementById('loadingState').style.display = 'none';
-    document.getElementById('errorState').style.display = 'flex';
+    document.getElementById("loadingState").style.display = "none";
+    document.getElementById("errorState").style.display = "flex";
   }
 }
 
 function escHtml(str) {
-  return String(str).replace(/[&<>"']/g, c =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+  return String(str).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
   );
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   new SubjectPage();
 });

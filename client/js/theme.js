@@ -4,34 +4,47 @@
    Loaded on every page, right after global.js.
 ============================================ */
 
-const THEME_KEY = 'wavelength_theme';
-const ACCENT_KEY = 'wavelength_accent';
-const DEFAULT_ACCENT = '#E11D74';
-const PRIMARY_ACCENT_PAGES = new Set(['settings.html', 'dashboard.html', 'subjects.html', 'subject.html', 'topic.html', 'exercise.html']);
-const NEUTRAL_SUBJECT_PAGES = new Set(['subjects.html', 'subject.html']);
+const THEME_KEY = "wavelength_theme";
+const ACCENT_KEY = "wavelength_accent";
+const DEFAULT_ACCENT = "#E11D74";
+const PRIMARY_ACCENT_PAGES = new Set([
+  "settings.html",
+  "dashboard.html",
+  "subjects.html",
+  "subject.html",
+  "topic.html",
+  "exercise.html",
+]);
+const NEUTRAL_SUBJECT_PAGES = new Set(["subjects.html", "subject.html"]);
 
 // CMS subject colour only applies on topic/exercise drill-down pages.
 function getSubjectColour() {
-  const page = window.location.pathname.split('/').pop() || '';
-  if (!['topic.html', 'exercise.html'].includes(page)) return null;
+  const page = window.location.pathname.split("/").pop() || "";
+  if (!["topic.html", "exercise.html"].includes(page)) return null;
 
-  const stored = sessionStorage.getItem('wavelength_subject_accent');
-  if (/^#[0-9a-f]{6}$/i.test(stored || '')) return stored;
+  const stored = sessionStorage.getItem("wavelength_subject_accent");
+  if (/^#[0-9a-f]{6}$/i.test(stored || "")) return stored;
   return null;
 }
 
 function shouldApplyPrimaryAccent() {
-  const page = window.location.pathname.split('/').pop() || 'index.html';
+  const page = window.location.pathname.split("/").pop() || "index.html";
   return PRIMARY_ACCENT_PAGES.has(page);
 }
 
 function getStoredAccent() {
   const saved = localStorage.getItem(ACCENT_KEY);
-  if (/^#[0-9a-f]{6}$/i.test(saved || '')) return saved;
+  if (/^#[0-9a-f]{6}$/i.test(saved || "")) return saved;
 
   try {
-    const profile = JSON.parse(localStorage.getItem('wavelength_profile') || localStorage.getItem('wavelength_user') || '{}');
-    return /^#[0-9a-f]{6}$/i.test(profile.accent || '') ? profile.accent : DEFAULT_ACCENT;
+    const profile = JSON.parse(
+      localStorage.getItem("wavelength_profile") ||
+        localStorage.getItem("wavelength_user") ||
+        "{}",
+    );
+    return /^#[0-9a-f]{6}$/i.test(profile.accent || "")
+      ? profile.accent
+      : DEFAULT_ACCENT;
   } catch {
     return DEFAULT_ACCENT;
   }
@@ -39,47 +52,65 @@ function getStoredAccent() {
 
 function applyAccentTheme(accent = DEFAULT_ACCENT) {
   const value = /^#[0-9a-f]{6}$/i.test(accent) ? accent : DEFAULT_ACCENT;
-  const page = window.location.pathname.split('/').pop() || 'index.html';
+  const page = window.location.pathname.split("/").pop() || "index.html";
 
   // Dashboard and Settings always use the user's global accent preference
-  document.documentElement.style.setProperty('--accent-dashboard', value);
-  document.documentElement.style.setProperty('--accent-settings', value);
+  document.documentElement.style.setProperty("--accent-dashboard", value);
+  document.documentElement.style.setProperty("--accent-settings", value);
 
   // Load per-page accents saved by the user in Settings
   let pageAccents = {};
   try {
-    pageAccents = JSON.parse(localStorage.getItem('wavelength_page_accents')) || {};
+    pageAccents =
+      JSON.parse(localStorage.getItem("wavelength_page_accents")) || {};
   } catch {}
 
   // The Subjects LIST page is neutral — no group colour applied.
   // Individual subject/topic pages get their group colour below.
-  document.documentElement.style.setProperty('--accent-subjects', '#F5F5F5');
+  document.documentElement.style.setProperty("--accent-subjects", "#F5F5F5");
 
-  const features = ['ai', 'music', 'focus', 'progress', 'leaderboard'];
-  features.forEach(feature => {
+  const features = ["ai", "music", "focus", "progress", "leaderboard"];
+  features.forEach((feature) => {
     if (pageAccents[feature] && /^#[0-9a-f]{6}$/i.test(pageAccents[feature])) {
-      document.documentElement.style.setProperty(`--accent-${feature}`, pageAccents[feature]);
+      document.documentElement.style.setProperty(
+        `--accent-${feature}`,
+        pageAccents[feature],
+      );
     }
   });
 
   // ── Apply subject group colour on subject/topic pages ──────
   const subjectColour = getSubjectColour();
   if (subjectColour) {
-    document.documentElement.style.setProperty('--accent-subjects', subjectColour);
-    document.documentElement.style.setProperty('--subject-accent', subjectColour);
+    document.documentElement.style.setProperty(
+      "--accent-subjects",
+      subjectColour,
+    );
+    document.documentElement.style.setProperty(
+      "--subject-accent",
+      subjectColour,
+    );
   } else if (NEUTRAL_SUBJECT_PAGES.has(page)) {
-    document.documentElement.style.setProperty('--accent-subjects', '#F5F5F5');
+    document.documentElement.style.setProperty("--accent-subjects", "#F5F5F5");
   }
 
   // ── Determine --accent-preferred for the custom cursor ─────
   let currentPageAccent = value;
 
-  features.forEach(feature => {
-    if (page === `${feature}.html` || (feature === 'focus' && page === 'pomodoro.html')) {
-      if (pageAccents[feature] && /^#[0-9a-f]{6}$/i.test(pageAccents[feature])) {
+  features.forEach((feature) => {
+    if (
+      page === `${feature}.html` ||
+      (feature === "focus" && page === "pomodoro.html")
+    ) {
+      if (
+        pageAccents[feature] &&
+        /^#[0-9a-f]{6}$/i.test(pageAccents[feature])
+      ) {
         currentPageAccent = pageAccents[feature];
       } else {
-        const computed = getComputedStyle(document.documentElement).getPropertyValue(`--accent-${feature}`).trim();
+        const computed = getComputedStyle(document.documentElement)
+          .getPropertyValue(`--accent-${feature}`)
+          .trim();
         if (computed) currentPageAccent = computed;
       }
     }
@@ -88,26 +119,32 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
   if (subjectColour) {
     currentPageAccent = subjectColour;
   } else if (NEUTRAL_SUBJECT_PAGES.has(page)) {
-    currentPageAccent = '#F5F5F5';
+    currentPageAccent = "#F5F5F5";
   }
 
-  document.documentElement.style.setProperty('--accent-preferred', currentPageAccent);
+  document.documentElement.style.setProperty(
+    "--accent-preferred",
+    currentPageAccent,
+  );
 
   if (!shouldApplyPrimaryAccent()) {
-    document.documentElement.style.removeProperty('--accent-primary');
+    document.documentElement.style.removeProperty("--accent-primary");
     return;
   }
-  document.documentElement.style.setProperty('--accent-primary', currentPageAccent);
+  document.documentElement.style.setProperty(
+    "--accent-primary",
+    currentPageAccent,
+  );
 }
 
 // ============================
 // APPLY THEME
 // ============================
 function applyTheme(theme) {
-  if (theme === 'light') {
-    document.documentElement.setAttribute('data-theme', 'light');
+  if (theme === "light") {
+    document.documentElement.setAttribute("data-theme", "light");
   } else {
-    document.documentElement.removeAttribute('data-theme'); // dark is default
+    document.documentElement.removeAttribute("data-theme"); // dark is default
   }
   updateToggleIcon(theme);
 }
@@ -118,27 +155,32 @@ function applyTheme(theme) {
 // ============================
 function getInitialTheme() {
   const saved = localStorage.getItem(THEME_KEY);
-  if (saved === 'light' || saved === 'dark') return saved;
+  if (saved === "light" || saved === "dark") return saved;
 
-  const prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-  return prefersLight ? 'light' : 'dark';
+  const prefersLight = window.matchMedia(
+    "(prefers-color-scheme: light)",
+  ).matches;
+  return prefersLight ? "light" : "dark";
 }
 
 // ============================
 // TOGGLE LABEL
 // ============================
 function updateToggleIcon(theme) {
-  const label = document.querySelector('.theme-label');
+  const label = document.querySelector(".theme-label");
   if (!label) return;
-  label.textContent = theme === 'light' ? 'LIGHT' : 'DARK';
+  label.textContent = theme === "light" ? "LIGHT" : "DARK";
 }
 
 // ============================
 // TOGGLE THEME (on click)
 // ============================
 function toggleTheme() {
-  const current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-  const next = current === 'light' ? 'dark' : 'light';
+  const current =
+    document.documentElement.getAttribute("data-theme") === "light"
+      ? "light"
+      : "dark";
+  const next = current === "light" ? "dark" : "light";
   applyTheme(next);
   localStorage.setItem(THEME_KEY, next);
 }
@@ -150,12 +192,12 @@ function initTheme() {
   applyTheme(getInitialTheme());
   applyAccentTheme(getStoredAccent());
 
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener("DOMContentLoaded", () => {
     applyTheme(getInitialTheme());
     applyAccentTheme(getStoredAccent());
-    const toggleBtn = document.querySelector('.theme-toggle');
+    const toggleBtn = document.querySelector(".theme-toggle");
     if (toggleBtn) {
-      toggleBtn.addEventListener('click', toggleTheme);
+      toggleBtn.addEventListener("click", toggleTheme);
     }
   });
 }

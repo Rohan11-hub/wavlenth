@@ -30,18 +30,30 @@
   align-items: center;
   gap: var(--space-sm);
   text-align: center;
-  transition: transform var(--transition), border-color var(--transition);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
 }
 
 .action-card:hover {
   transform: translateY(-4px);
 }
 
-.action-card[data-accent="ai"]:hover { border-color: var(--accent-ai); }
-.action-card[data-accent="music"]:hover { border-color: var(--accent-music); }
-.action-card[data-accent="subjects"]:hover { border-color: var(--accent-subjects); }
-.action-card[data-accent="focus"]:hover { border-color: var(--accent-focus); }
-.action-card[data-accent="progress"]:hover { border-color: var(--accent-progress); }
+.action-card[data-accent="ai"]:hover {
+  border-color: var(--accent-ai);
+}
+.action-card[data-accent="music"]:hover {
+  border-color: var(--accent-music);
+}
+.action-card[data-accent="subjects"]:hover {
+  border-color: var(--accent-subjects);
+}
+.action-card[data-accent="focus"]:hover {
+  border-color: var(--accent-focus);
+}
+.action-card[data-accent="progress"]:hover {
+  border-color: var(--accent-progress);
+}
 
 .action-icon {
   font-size: 1.75rem;
@@ -101,12 +113,14 @@
   border: 1px solid var(--accent-music);
   color: var(--accent-music);
   flex-shrink: 0;
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition);
 }
 
 .music-play:hover {
   background: var(--accent-music);
-  color: #1A1A1A;
+  color: #1a1a1a;
 }
 
 /* ---------- Continue Learning ---------- */
@@ -153,9 +167,15 @@
   margin: var(--space-xs) 0;
 }
 
-.continue-card[data-accent="ai"] .continue-bar-fill { background: var(--accent-ai); }
-.continue-card[data-accent="dashboard"] .continue-bar-fill { background: var(--accent-primary); }
-.continue-card[data-accent="subjects"] .continue-bar-fill { background: var(--accent-subjects); }
+.continue-card[data-accent="ai"] .continue-bar-fill {
+  background: var(--accent-ai);
+}
+.continue-card[data-accent="dashboard"] .continue-bar-fill {
+  background: var(--accent-primary);
+}
+.continue-card[data-accent="subjects"] .continue-bar-fill {
+  background: var(--accent-subjects);
+}
 
 .continue-btn {
   align-self: flex-start;
@@ -168,7 +188,9 @@
   border-radius: 8px;
   padding: 8px 16px;
   margin-top: var(--space-xs);
-  transition: border-color var(--transition), color var(--transition);
+  transition:
+    border-color var(--transition),
+    color var(--transition);
 }
 
 .continue-btn:hover {

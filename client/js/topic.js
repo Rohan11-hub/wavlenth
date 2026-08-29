@@ -3,8 +3,8 @@
 redirectIfLoggedOut();
 
 const params = new URLSearchParams(window.location.search);
-const subjectCode = params.get('code') || params.get('subject');
-const topicCode = params.get('topic');
+const subjectCode = params.get("code") || params.get("subject");
+const topicCode = params.get("topic");
 
 async function loadTopic() {
   if (!subjectCode || !topicCode) return showError();
@@ -12,15 +12,16 @@ async function loadTopic() {
   try {
     const res = await fetch(
       `${API_BASE_URL}/syllabus/${encodeURIComponent(subjectCode)}/${encodeURIComponent(topicCode)}`,
-      { headers: { Authorization: `Bearer ${getAuthToken()}` } }
+      { headers: { Authorization: `Bearer ${getAuthToken()}` } },
     );
     const data = await res.json();
-    if (!res.ok || !data.success) throw new Error(data.message || 'Topic not found');
+    if (!res.ok || !data.success)
+      throw new Error(data.message || "Topic not found");
 
     applySubjectAccent(data.subject?.color);
     renderTopic(data);
   } catch (err) {
-    console.error('[Topic]', err);
+    console.error("[Topic]", err);
     showError();
   }
 }
@@ -28,31 +29,33 @@ async function loadTopic() {
 function renderTopic(data) {
   const { subject, topic, exercises } = data;
 
-  document.getElementById('loadingState').style.display = 'none';
-  document.getElementById('topicContent').style.display = 'block';
+  document.getElementById("loadingState").style.display = "none";
+  document.getElementById("topicContent").style.display = "block";
 
   document.title = `${topic.title} — ${subject.name} — Wavelength`;
-  document.getElementById('pageTitle').textContent = topic.title;
-  document.getElementById('pageSubtitle').textContent = subject.name;
+  document.getElementById("pageTitle").textContent = topic.title;
+  document.getElementById("pageSubtitle").textContent = subject.name;
 
-  const breadcrumbSubject = document.getElementById('breadcrumbSubject');
+  const breadcrumbSubject = document.getElementById("breadcrumbSubject");
   breadcrumbSubject.textContent = subject.name;
   breadcrumbSubject.href = `subject.html?code=${encodeURIComponent(subjectCode)}`;
-  document.getElementById('breadcrumbTopic').textContent = topic.title;
+  document.getElementById("breadcrumbTopic").textContent = topic.title;
 
-  document.getElementById('exerciseCount').textContent = `${exercises.length} exercise${exercises.length === 1 ? '' : 's'}`;
+  document.getElementById("exerciseCount").textContent =
+    `${exercises.length} exercise${exercises.length === 1 ? "" : "s"}`;
 
-  const list = document.getElementById('exercisesGrid');
-  list.innerHTML = '';
+  const list = document.getElementById("exercisesGrid");
+  list.innerHTML = "";
 
   if (!exercises.length) {
-    list.innerHTML = '<p class="muted">No published exercises for this topic yet.</p>';
+    list.innerHTML =
+      '<p class="muted">No published exercises for this topic yet.</p>';
     return;
   }
 
   exercises.forEach((exercise, index) => {
-    const row = document.createElement('a');
-    row.className = 'topic-row';
+    const row = document.createElement("a");
+    row.className = "topic-row";
     row.href = `exercise.html?code=${encodeURIComponent(subjectCode)}&topic=${encodeURIComponent(topicCode)}&exercise=${encodeURIComponent(exercise.exerciseCode)}`;
     const num = exercise.exerciseCode || String(index + 1);
     row.innerHTML = `
@@ -71,14 +74,18 @@ function renderTopic(data) {
 }
 
 function showError() {
-  document.getElementById('loadingState').style.display = 'none';
-  document.getElementById('errorState').style.display = 'flex';
+  document.getElementById("loadingState").style.display = "none";
+  document.getElementById("errorState").style.display = "flex";
 }
 
 function escHtml(str) {
-  return String(str).replace(/[&<>"']/g, c =>
-    ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])
+  return String(str).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
   );
 }
 
-document.addEventListener('DOMContentLoaded', loadTopic);
+document.addEventListener("DOMContentLoaded", loadTopic);

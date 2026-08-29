@@ -8,7 +8,7 @@
 // FOOTER YEAR
 // ============================
 function setFooterYear() {
-  const yearEl = document.querySelector('.footer-year');
+  const yearEl = document.querySelector(".footer-year");
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 }
 
@@ -16,13 +16,13 @@ function setFooterYear() {
 // MOBILE NAV TOGGLE
 // ============================
 function initMobileNav() {
-  const toggle = document.querySelector('.nav-toggle');
-  const links = document.querySelector('.nav-links');
+  const toggle = document.querySelector(".nav-toggle");
+  const links = document.querySelector(".nav-links");
   if (!toggle || !links) return;
 
-  toggle.addEventListener('click', () => {
-    links.classList.toggle('active');
-    toggle.classList.toggle('active');
+  toggle.addEventListener("click", () => {
+    links.classList.toggle("active");
+    toggle.classList.toggle("active");
   });
 }
 
@@ -30,14 +30,14 @@ function initMobileNav() {
 // SMOOTH SCROLL FOR ANCHOR LINKS
 // ============================
 function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', e => {
-      const targetId = link.getAttribute('href');
+  document.querySelectorAll('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const targetId = link.getAttribute("href");
       if (targetId.length < 2) return;
       const target = document.querySelector(targetId);
       if (target) {
         e.preventDefault();
-        target.scrollIntoView({ behavior: 'smooth' });
+        target.scrollIntoView({ behavior: "smooth" });
       }
     });
   });
@@ -56,40 +56,42 @@ function debounce(fn, delay = 300) {
 }
 
 function formatTime(seconds) {
-  const m = Math.floor(seconds / 60).toString().padStart(2, '0');
-  const s = (seconds % 60).toString().padStart(2, '0');
+  const m = Math.floor(seconds / 60)
+    .toString()
+    .padStart(2, "0");
+  const s = (seconds % 60).toString().padStart(2, "0");
   return `${m}:${s}`;
 }
 
 function toggleElement(selector) {
   const el = document.querySelector(selector);
-  if (el) el.classList.toggle('active');
+  if (el) el.classList.toggle("active");
 }
 
 function applySubjectAccent(color) {
-  if (!/^#[0-9a-f]{6}$/i.test(color || '')) return;
-  sessionStorage.setItem('wavelength_subject_accent', color);
-  document.documentElement.style.setProperty('--subject-accent', color);
+  if (!/^#[0-9a-f]{6}$/i.test(color || "")) return;
+  sessionStorage.setItem("wavelength_subject_accent", color);
+  document.documentElement.style.setProperty("--subject-accent", color);
 
-  const page = window.location.pathname.split('/').pop() || '';
+  const page = window.location.pathname.split("/").pop() || "";
   // Subject list + subject overview stay neutral; CMS colour applies on topic/exercise pages.
-  if (page === 'topic.html' || page === 'exercise.html') {
-    document.documentElement.style.setProperty('--accent-subjects', color);
-    document.documentElement.style.setProperty('--accent-preferred', color);
-    document.documentElement.style.setProperty('--accent-primary', color);
+  if (page === "topic.html" || page === "exercise.html") {
+    document.documentElement.style.setProperty("--accent-subjects", color);
+    document.documentElement.style.setProperty("--accent-preferred", color);
+    document.documentElement.style.setProperty("--accent-primary", color);
   }
 }
 
 function storeSubjectAccent(color) {
-  if (!/^#[0-9a-f]{6}$/i.test(color || '')) return;
-  sessionStorage.setItem('wavelength_subject_accent', color);
-  document.documentElement.style.setProperty('--subject-accent', color);
+  if (!/^#[0-9a-f]{6}$/i.test(color || "")) return;
+  sessionStorage.setItem("wavelength_subject_accent", color);
+  document.documentElement.style.setProperty("--subject-accent", color);
 }
 
 function subjectIconMarkup(icon) {
-  if (!icon || icon === 'book') return '📖';
+  if (!icon || icon === "book") return "📖";
   if (icon.length <= 4 && /\p{Extended_Pictographic}/u.test(icon)) return icon;
-  return '📖';
+  return "📖";
 }
 
 // ============================
@@ -97,29 +99,30 @@ function subjectIconMarkup(icon) {
 // (skipped on touch devices — no mouse to track)
 // ============================
 function initCustomCursor() {
-  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  const isTouch = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   if (isTouch) return;
 
-  const cursor = document.createElement('div');
-  cursor.classList.add('custom-cursor');
+  const cursor = document.createElement("div");
+  cursor.classList.add("custom-cursor");
   document.body.appendChild(cursor);
 
-  window.addEventListener('mousemove', e => {
+  window.addEventListener("mousemove", (e) => {
     cursor.style.left = `${e.clientX}px`;
     cursor.style.top = `${e.clientY}px`;
   });
 
-  const hoverables = 'a, button, .btn-primary, .btn-secondary, .card, [data-cursor-hover]';
-  document.querySelectorAll(hoverables).forEach(el => {
-    el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
-    el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+  const hoverables =
+    "a, button, .btn-primary, .btn-secondary, .card, [data-cursor-hover]";
+  document.querySelectorAll(hoverables).forEach((el) => {
+    el.addEventListener("mouseenter", () => cursor.classList.add("hover"));
+    el.addEventListener("mouseleave", () => cursor.classList.remove("hover"));
   });
 }
 
 // ============================
 // INIT — runs on every page load
 // ============================
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   setFooterYear();
   initMobileNav();
   initSmoothScroll();
@@ -136,18 +139,28 @@ function wlPlayAlarm(type) {
     const ctx = new (window.AudioContext || window.webkitAudioContext)();
     const t = ctx.currentTime;
 
-    const pattern = type === 'focus'
-      ? [{ f: 880, d: 0 }, { f: 987.77, d: 0.1 }, { f: 1108.73, d: 0.2 }, { f: 1318.51, d: 0.3 }]
-      : [{ f: 660, d: 0 }, { f: 740, d: 0.1 }, { f: 830, d: 0.2 }];
+    const pattern =
+      type === "focus"
+        ? [
+            { f: 880, d: 0 },
+            { f: 987.77, d: 0.1 },
+            { f: 1108.73, d: 0.2 },
+            { f: 1318.51, d: 0.3 },
+          ]
+        : [
+            { f: 660, d: 0 },
+            { f: 740, d: 0.1 },
+            { f: 830, d: 0.2 },
+          ];
 
     for (let i = 0; i < 4; i++) {
       const offset = i * 1.2;
-      pattern.forEach(note => {
-        const osc  = ctx.createOscillator();
+      pattern.forEach((note) => {
+        const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.connect(gain);
         gain.connect(ctx.destination);
-        osc.type = 'sine';
+        osc.type = "sine";
         osc.frequency.value = note.f;
         const st = t + offset + note.d;
         gain.gain.setValueAtTime(0, st);
@@ -157,7 +170,9 @@ function wlPlayAlarm(type) {
         osc.stop(st + 0.5);
       });
     }
-  } catch (_) { /* ignore if audio not allowed */ }
+  } catch (_) {
+    /* ignore if audio not allowed */
+  }
 }
 
 // ============================
@@ -165,10 +180,10 @@ function wlPlayAlarm(type) {
 // Global utility available on any page
 // ============================
 function wlShowToast(message) {
-  let toast = document.getElementById('wlGlobalToast');
+  let toast = document.getElementById("wlGlobalToast");
   if (!toast) {
-    toast = document.createElement('div');
-    toast.id = 'wlGlobalToast';
+    toast = document.createElement("div");
+    toast.id = "wlGlobalToast";
     toast.style.cssText = `
       position:fixed; bottom:80px; right:24px; z-index:99999;
       background:var(--card,#252525); color:var(--text,#fff);
@@ -180,8 +195,10 @@ function wlShowToast(message) {
     document.body.appendChild(toast);
   }
   toast.textContent = message;
-  toast.style.opacity = '1';
-  setTimeout(() => { toast.style.opacity = '0'; }, 3500);
+  toast.style.opacity = "1";
+  setTimeout(() => {
+    toast.style.opacity = "0";
+  }, 3500);
 }
 
 // ============================
@@ -193,22 +210,37 @@ function wlShowToast(message) {
 // UI state saved to localStorage: wl_miniplayer_ui
 // ============================
 
-const WL_MP_KEY   = 'wl_miniplayer';
-const WL_MP_POS   = 'wl_miniplayer_pos';
-const WL_MP_UI    = 'wl_miniplayer_ui'; // 'open' | 'collapsed'
+const WL_MP_KEY = "wl_miniplayer";
+const WL_MP_POS = "wl_miniplayer_pos";
+const WL_MP_UI = "wl_miniplayer_ui"; // 'open' | 'collapsed'
 
 function getMiniPlayerState() {
-  try { return JSON.parse(localStorage.getItem(WL_MP_KEY) || 'null'); }
-  catch { return null; }
+  try {
+    return JSON.parse(localStorage.getItem(WL_MP_KEY) || "null");
+  } catch {
+    return null;
+  }
 }
 
 function initMiniPlayer() {
   const appPages = [
-    'dashboard','music','playlist','subjects','subject','topic',
-    'pomodoro','progress','leaderboard','settings','ai',
-    'chem-subject','chem-unit','chem-exercise','chem-subtopic'
+    "dashboard",
+    "music",
+    "playlist",
+    "subjects",
+    "subject",
+    "topic",
+    "pomodoro",
+    "progress",
+    "leaderboard",
+    "settings",
+    "ai",
+    "chem-subject",
+    "chem-unit",
+    "chem-exercise",
+    "chem-subtopic",
   ];
-  const page = window.location.pathname.split('/').pop().replace('.html','');
+  const page = window.location.pathname.split("/").pop().replace(".html", "");
   if (!appPages.includes(page)) return;
   const state = getMiniPlayerState();
   if (!state) return;
@@ -216,16 +248,22 @@ function initMiniPlayer() {
 }
 
 function renderMiniWidget(state) {
-  document.getElementById('wlFloatPlayer')?.remove();
+  document.getElementById("wlFloatPlayer")?.remove();
 
-  const savedPos    = (() => { try { return JSON.parse(localStorage.getItem(WL_MP_POS)||'null'); } catch { return null; } })();
-  const uiState     = localStorage.getItem(WL_MP_UI) || 'open';
+  const savedPos = (() => {
+    try {
+      return JSON.parse(localStorage.getItem(WL_MP_POS) || "null");
+    } catch {
+      return null;
+    }
+  })();
+  const uiState = localStorage.getItem(WL_MP_UI) || "open";
   const isPlaceholder = state.isPlaceholder;
 
-  const widget = document.createElement('div');
-  widget.id = 'wlFloatPlayer';
-  const R = savedPos ? savedPos.right  : '24px';
-  const B = savedPos ? savedPos.bottom : '24px';
+  const widget = document.createElement("div");
+  widget.id = "wlFloatPlayer";
+  const R = savedPos ? savedPos.right : "24px";
+  const B = savedPos ? savedPos.bottom : "24px";
   widget.style.cssText = `
     position:fixed; right:${R}; bottom:${B}; z-index:99990;
     font-family:var(--font-body,'DM Sans',sans-serif);
@@ -256,15 +294,15 @@ function renderMiniWidget(state) {
 
   /* ── Build open card ── */
   function buildOpen() {
-    widget.style.width        = '200px';
-    widget.style.height       = 'auto';
-    widget.style.borderRadius = '20px';
-    widget.style.overflow     = 'hidden';
-    widget.style.background   = 'rgba(18,18,18,.97)';
-    widget.style.boxShadow    = '0 12px 48px rgba(0,0,0,.65)';
-    widget.style.border       = '1px solid rgba(255,255,255,.08)';
-    widget.style.cursor       = 'grab';
-    widget.style.backdropFilter = 'blur(24px)';
+    widget.style.width = "200px";
+    widget.style.height = "auto";
+    widget.style.borderRadius = "20px";
+    widget.style.overflow = "hidden";
+    widget.style.background = "rgba(18,18,18,.97)";
+    widget.style.boxShadow = "0 12px 48px rgba(0,0,0,.65)";
+    widget.style.border = "1px solid rgba(255,255,255,.08)";
+    widget.style.cursor = "grab";
+    widget.style.backdropFilter = "blur(24px)";
     widget.innerHTML = `
       <div id="wlFpHandle" style="
         background:linear-gradient(135deg,#ff3333 0%,#8B5CF6 100%);
@@ -295,7 +333,9 @@ function renderMiniWidget(state) {
           white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:monospace;
         ">${state.trackArtist} · ${state.playlistName}</div>
       </div>
-      ${!isPlaceholder ? `
+      ${
+        !isPlaceholder
+          ? `
       <div style="padding:0 10px 8px;">
         <iframe
           id="wlFpIframe"
@@ -305,8 +345,10 @@ function renderMiniWidget(state) {
           style="border-radius:10px;display:block;"
           loading="lazy"
         ></iframe>
-      </div>` : `
-      <div style="padding:4px 12px 10px;font-size:.68rem;color:#ff3333;font-family:monospace;text-align:center;">⚠ Placeholder track</div>`}
+      </div>`
+          : `
+      <div style="padding:4px 12px 10px;font-size:.68rem;color:#ff3333;font-family:monospace;text-align:center;">⚠ Placeholder track</div>`
+      }
       <a href="${state.playlistUrl}" style="
         display:block;padding:8px 12px;
         border-top:1px solid rgba(255,255,255,.06);
@@ -318,32 +360,32 @@ function renderMiniWidget(state) {
   }
 
   /* ── Initial render ── */
-  if (uiState === 'collapsed') buildCollapsed();
+  if (uiState === "collapsed") buildCollapsed();
   else buildOpen();
   document.body.appendChild(widget);
 
   /* ── Bind buttons ── */
   function bindBtns() {
-    widget.querySelector('#wlFpCollapse')?.addEventListener('click', e => {
+    widget.querySelector("#wlFpCollapse")?.addEventListener("click", (e) => {
       e.stopPropagation();
-      localStorage.setItem(WL_MP_UI,'collapsed');
+      localStorage.setItem(WL_MP_UI, "collapsed");
       buildCollapsed();
       bindBtns();
     });
-    widget.querySelector('#wlFpExpand')?.addEventListener('click', e => {
+    widget.querySelector("#wlFpExpand")?.addEventListener("click", (e) => {
       e.stopPropagation();
-      localStorage.setItem(WL_MP_UI,'open');
+      localStorage.setItem(WL_MP_UI, "open");
       buildOpen();
       bindBtns();
     });
-    widget.querySelector('#wlFpClose')?.addEventListener('click', e => {
+    widget.querySelector("#wlFpClose")?.addEventListener("click", (e) => {
       e.stopPropagation();
       widget.remove();
       localStorage.removeItem(WL_MP_KEY);
     });
-    widget.querySelector('#wlFpCircleInner')?.addEventListener('click', e => {
-      if (e.target.closest('#wlFpExpand')) return;
-      localStorage.setItem(WL_MP_UI,'open');
+    widget.querySelector("#wlFpCircleInner")?.addEventListener("click", (e) => {
+      if (e.target.closest("#wlFpExpand")) return;
+      localStorage.setItem(WL_MP_UI, "open");
       buildOpen();
       bindBtns();
     });
@@ -351,28 +393,52 @@ function renderMiniWidget(state) {
   bindBtns();
 
   /* ── Drag ── */
-  let dragging=false, sx,sy,sr,sb;
-  widget.addEventListener('mousedown', e => {
-    if (e.target.tagName==='IFRAME'||e.target.closest('a')||e.target.closest('button')) return;
-    dragging=true;
-    sx=e.clientX; sy=e.clientY;
-    sr=parseInt(widget.style.right)||24;
-    sb=parseInt(widget.style.bottom)||24;
-    widget.style.cursor='grabbing';
-    widget.style.transition='none';
+  let dragging = false,
+    sx,
+    sy,
+    sr,
+    sb;
+  widget.addEventListener("mousedown", (e) => {
+    if (
+      e.target.tagName === "IFRAME" ||
+      e.target.closest("a") ||
+      e.target.closest("button")
+    )
+      return;
+    dragging = true;
+    sx = e.clientX;
+    sy = e.clientY;
+    sr = parseInt(widget.style.right) || 24;
+    sb = parseInt(widget.style.bottom) || 24;
+    widget.style.cursor = "grabbing";
+    widget.style.transition = "none";
   });
-  document.addEventListener('mousemove', e => {
+  document.addEventListener("mousemove", (e) => {
     if (!dragging) return;
-    const nr = Math.max(0, Math.min(window.innerWidth-widget.offsetWidth,   sr+(sx-e.clientX)));
-    const nb = Math.max(0, Math.min(window.innerHeight-widget.offsetHeight, sb+(sy-e.clientY)));
-    widget.style.right=nr+'px'; widget.style.bottom=nb+'px';
+    const nr = Math.max(
+      0,
+      Math.min(window.innerWidth - widget.offsetWidth, sr + (sx - e.clientX)),
+    );
+    const nb = Math.max(
+      0,
+      Math.min(window.innerHeight - widget.offsetHeight, sb + (sy - e.clientY)),
+    );
+    widget.style.right = nr + "px";
+    widget.style.bottom = nb + "px";
   });
-  document.addEventListener('mouseup', () => {
+  document.addEventListener("mouseup", () => {
     if (!dragging) return;
-    dragging=false;
-    widget.style.cursor='grab';
-    widget.style.transition='width .3s ease,height .3s ease,border-radius .3s ease';
-    localStorage.setItem(WL_MP_POS,JSON.stringify({right:widget.style.right,bottom:widget.style.bottom}));
+    dragging = false;
+    widget.style.cursor = "grab";
+    widget.style.transition =
+      "width .3s ease,height .3s ease,border-radius .3s ease";
+    localStorage.setItem(
+      WL_MP_POS,
+      JSON.stringify({
+        right: widget.style.right,
+        bottom: widget.style.bottom,
+      }),
+    );
   });
 
   /* ── Refresh hook for playlist.js ── */
@@ -386,31 +452,31 @@ function renderMiniWidget(state) {
 // SIDEBAR TOGGLE
 // ============================
 function initSidebarToggle() {
-  const sidebar = document.querySelector('.sidebar');
+  const sidebar = document.querySelector(".sidebar");
   if (!sidebar) return; // Only on app pages
 
-  const toggleBtn = document.createElement('button');
-  toggleBtn.className = 'sidebar-toggle';
-  toggleBtn.setAttribute('aria-label', 'Toggle Sidebar');
+  const toggleBtn = document.createElement("button");
+  toggleBtn.className = "sidebar-toggle";
+  toggleBtn.setAttribute("aria-label", "Toggle Sidebar");
   // Simple chevron SVG
   toggleBtn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z"/></svg>`;
-  
+
   // Create a wrapper or just append to sidebar
   sidebar.appendChild(toggleBtn);
 
   // Load saved state
-  if (localStorage.getItem('wavelength_sidebar_collapsed') === 'true') {
-    document.body.classList.add('sidebar-collapsed');
+  if (localStorage.getItem("wavelength_sidebar_collapsed") === "true") {
+    document.body.classList.add("sidebar-collapsed");
   }
 
-  toggleBtn.addEventListener('click', () => {
-    document.body.classList.toggle('sidebar-collapsed');
-    const isCollapsed = document.body.classList.contains('sidebar-collapsed');
-    localStorage.setItem('wavelength_sidebar_collapsed', isCollapsed);
+  toggleBtn.addEventListener("click", () => {
+    document.body.classList.toggle("sidebar-collapsed");
+    const isCollapsed = document.body.classList.contains("sidebar-collapsed");
+    localStorage.setItem("wavelength_sidebar_collapsed", isCollapsed);
   });
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener("DOMContentLoaded", () => {
   initSidebarToggle();
   // Any other global inits can go here
-});
+});

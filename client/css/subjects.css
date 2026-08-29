@@ -33,7 +33,9 @@
   font-family: var(--font-body);
   font-size: var(--fs-base);
   color: var(--text);
-  transition: border-color var(--transition), box-shadow var(--transition);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
 .subject-search::placeholder {
@@ -43,7 +45,8 @@
 .subject-search:focus {
   outline: none;
   border-color: var(--accent-subjects);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent-subjects) 15%, transparent);
+  box-shadow: 0 0 0 3px
+    color-mix(in srgb, var(--accent-subjects) 15%, transparent);
 }
 
 /* ---------- Subject grid ---------- */
@@ -63,7 +66,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-xs);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    box-shadow var(--transition);
 }
 
 .subject-card:hover {
@@ -126,12 +132,14 @@
   border-radius: 8px;
   padding: 8px 16px;
   margin-top: var(--space-xs);
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition);
 }
 
 .subject-card:hover .subject-continue {
   background: var(--card-accent);
-  color: #1A1A1A;
+  color: #1a1a1a;
 }
 
 .subject-card.hidden {
@@ -165,7 +173,9 @@
   font-family: var(--font-mono);
   font-size: var(--fs-sm);
   color: var(--text);
-  transition: transform var(--transition), border-color var(--transition);
+  transition:
+    transform var(--transition),
+    border-color var(--transition);
 }
 
 .recent-chip:hover {

@@ -1,117 +1,120 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sign Up — Wavelength</title>
-  <link rel="stylesheet" href="css/global.css">
-  <link rel="stylesheet" href="css/auth.css">
-</head>
-<body class="auth-body">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign Up — Wavelength</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/auth.css" />
+  </head>
+  <body class="auth-body">
+    <div class="auth-container">
+      <div class="auth-card">
+        <span class="auth-logo">Wavelength</span>
+        <h1 class="auth-title">Create Your Account</h1>
+        <p class="auth-subtitle">Start your smarter study journey today.</p>
 
-  <div class="auth-container">
-    <div class="auth-card">
-
-      <span class="auth-logo">Wavelength</span>
-      <h1 class="auth-title">Create Your Account</h1>
-      <p class="auth-subtitle">Start your smarter study journey today.</p>
-
-      <form id="signupForm" class="auth-form" novalidate>
-
-        <div class="form-field" data-field="name">
-          <label class="form-label" for="signupName">Full Name</label>
-          <input
-            class="form-input"
-            type="text"
-            id="signupName"
-            name="name"
-            placeholder="Your full name"
-            autocomplete="name"
-          >
-        </div>
-
-        <div class="form-field" data-field="username">
-          <label class="form-label" for="signupUsername">Username</label>
-          <input
-            class="form-input"
-            type="text"
-            id="signupUsername"
-            name="username"
-            placeholder="Choose a username"
-            autocomplete="username"
-          >
-        </div>
-
-        <div class="form-field" data-field="email">
-          <label class="form-label" for="signupEmail">Email</label>
-          <input
-            class="form-input"
-            type="email"
-            id="signupEmail"
-            name="email"
-            placeholder="you@example.com"
-            autocomplete="email"
-          >
-        </div>
-
-        <div class="form-field" data-field="password">
-          <label class="form-label" for="signupPassword">Password</label>
-          <div class="password-wrapper">
+        <form id="signupForm" class="auth-form" novalidate>
+          <div class="form-field" data-field="name">
+            <label class="form-label" for="signupName">Full Name</label>
             <input
               class="form-input"
-              type="password"
-              id="signupPassword"
-              name="password"
-              placeholder="Create a password"
-              autocomplete="new-password"
-            >
-            <button
-              type="button"
-              class="password-toggle"
-              data-password-toggle
-              data-password-target="signupPassword"
-              aria-label="Show password"
-            >SHOW</button>
+              type="text"
+              id="signupName"
+              name="name"
+              placeholder="Your full name"
+              autocomplete="name"
+            />
           </div>
-        </div>
 
-        <div class="form-field" data-field="confirmPassword">
-          <label class="form-label" for="signupConfirmPassword">Confirm Password</label>
-          <div class="password-wrapper">
+          <div class="form-field" data-field="username">
+            <label class="form-label" for="signupUsername">Username</label>
             <input
               class="form-input"
-              type="password"
-              id="signupConfirmPassword"
-              name="confirmPassword"
-              placeholder="Re-enter your password"
-              autocomplete="new-password"
-            >
-            <button
-              type="button"
-              class="password-toggle"
-              data-password-toggle
-              data-password-target="signupConfirmPassword"
-              aria-label="Show password"
-            >SHOW</button>
+              type="text"
+              id="signupUsername"
+              name="username"
+              placeholder="Choose a username"
+              autocomplete="username"
+            />
           </div>
+
+          <div class="form-field" data-field="email">
+            <label class="form-label" for="signupEmail">Email</label>
+            <input
+              class="form-input"
+              type="email"
+              id="signupEmail"
+              name="email"
+              placeholder="you@example.com"
+              autocomplete="email"
+            />
+          </div>
+
+          <div class="form-field" data-field="password">
+            <label class="form-label" for="signupPassword">Password</label>
+            <div class="password-wrapper">
+              <input
+                class="form-input"
+                type="password"
+                id="signupPassword"
+                name="password"
+                placeholder="Create a password"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-toggle
+                data-password-target="signupPassword"
+                aria-label="Show password"
+              >
+                SHOW
+              </button>
+            </div>
+          </div>
+
+          <div class="form-field" data-field="confirmPassword">
+            <label class="form-label" for="signupConfirmPassword"
+              >Confirm Password</label
+            >
+            <div class="password-wrapper">
+              <input
+                class="form-input"
+                type="password"
+                id="signupConfirmPassword"
+                name="confirmPassword"
+                placeholder="Re-enter your password"
+                autocomplete="new-password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-toggle
+                data-password-target="signupConfirmPassword"
+                aria-label="Show password"
+              >
+                SHOW
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="auth-btn-primary">Create Account</button>
+        </form>
+
+        <div class="auth-divider"><span>OR</span></div>
+
+        <div class="auth-switch">
+          <p>Already have an account?</p>
+          <a href="login.html" class="auth-btn-secondary">Login</a>
         </div>
 
-        <button type="submit" class="auth-btn-primary">Create Account</button>
-      </form>
-
-      <div class="auth-divider"><span>OR</span></div>
-
-      <div class="auth-switch">
-        <p>Already have an account?</p>
-        <a href="login.html" class="auth-btn-secondary">Login</a>
+        <p class="auth-footer">Built for Cambridge IGCSE students.</p>
       </div>
-
-      <p class="auth-footer">Built for Cambridge IGCSE students.</p>
     </div>
-  </div>
 
-  <script src="js/global.js"></script>
-  <script src="js/theme.js"></script>
-  <script src="js/auth.js"></script>
-</body>
+    <script src="js/global.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+  </body>
 </html>

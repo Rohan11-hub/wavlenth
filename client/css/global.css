@@ -5,28 +5,28 @@
 ============================================ */
 
 /* ---------- Fonts ---------- */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap");
 
 /* ---------- Design Tokens ---------- */
 :root {
   /* Core surface colors */
-  --bg: #1A1A1A;
+  --bg: #1a1a1a;
   --card: #252525;
-  --card-hover: #2C2C2C;
-  --text: #FFFFFF;
-  --muted: #A3A3A3;
+  --card-hover: #2c2c2c;
+  --text: #ffffff;
+  --muted: #a3a3a3;
   --border: rgba(255, 255, 255, 0.08);
 
   /* Section accents */
   /* Section accents — single source of truth for every
      page's accent color. Pages should reference these
      tokens directly rather than redefining a local variant. */
-  --accent-dashboard: #D4AF37;
-  --accent-music: #2F80ED;
+  --accent-dashboard: #d4af37;
+  --accent-music: #2f80ed;
   --accent-ai: #ff3333;
-  --accent-subjects: #f5f5f5;   /* Subjects list page — neutral */
-  --accent-focus: #C026D3;
-  --accent-progress: #00674F;
+  --accent-subjects: #f5f5f5; /* Subjects list page — neutral */
+  --accent-focus: #c026d3;
+  --accent-progress: #00674f;
   --accent-leaderboard: #e11d74;
 
   /* ── Subject group accent colours ──────────────────────────
@@ -34,12 +34,12 @@
      Use these on subject/topic pages, not --accent-subjects.
      Do NOT make whole pages these colours — use them for
      headings, active tabs, buttons, progress bars, highlights. */
-  --accent-sciences:  #E11D74;   /* Chemistry, Physics, Biology    */
-  --accent-maths:     #FF3333;   /* Mathematics                    */
-  --accent-languages: #C026D3;   /* English, German, French, Spanish */
-  --accent-business:  #2F80ED;   /* Business Studies, Economics    */
-  --accent-computing: #00674F;   /* Computer Science, ICT          */
-  --accent-sst:       #D4AF37;   /* Geography, History, Env. Mgmt, Global Perspectives */
+  --accent-sciences: #e11d74; /* Chemistry, Physics, Biology    */
+  --accent-maths: #ff3333; /* Mathematics                    */
+  --accent-languages: #c026d3; /* English, German, French, Spanish */
+  --accent-business: #2f80ed; /* Business Studies, Economics    */
+  --accent-computing: #00674f; /* Computer Science, ICT          */
+  --accent-sst: #d4af37; /* Geography, History, Env. Mgmt, Global Perspectives */
 
   /* Primary accent (landing page uses gold — ties to Dashboard) */
   --accent-primary: var(--accent-dashboard);
@@ -56,9 +56,9 @@
   --page-padding: clamp(1rem, 5vw, 2.5rem);
 
   /* Typography */
-  --font-display: 'Bebas Neue', Impact, sans-serif;
-  --font-body: 'DM Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: "Bebas Neue", Impact, sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
   --fs-sm: 0.875rem;
   --fs-base: 1rem;
@@ -79,18 +79,18 @@
 
 /* ---------- Light theme override (toggled via theme.js) ---------- */
 [data-theme="light"] {
-  --bg: #F5F5F3;
-  --card: #FFFFFF;
-  --card-hover: #F0F0EE;
-  --text: #1A1A1A;
-  --muted: #5C5C5C;
+  --bg: #f5f5f3;
+  --card: #ffffff;
+  --card-hover: #f0f0ee;
+  --text: #1a1a1a;
+  --muted: #5c5c5c;
   --border: rgba(0, 0, 0, 0.08);
   --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.08);
 }
 
 /* ---------- Base grid texture (site-wide, fixed) ---------- */
 body::before {
-  content: '';
+  content: "";
   position: fixed;
   inset: 0;
   background-image:
@@ -101,7 +101,7 @@ body::before {
   z-index: 0;
 }
 
-body>* {
+body > * {
   position: relative;
   z-index: 1;
 }
@@ -131,7 +131,9 @@ body {
   font-size: var(--fs-base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  transition: background var(--transition), color var(--transition);
+  transition:
+    background var(--transition),
+    color var(--transition);
   overflow-x: hidden;
 }
 
@@ -200,12 +202,14 @@ p {
   font-size: var(--fs-base);
   padding: 14px 28px;
   border-radius: var(--radius-full);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition:
+    transform var(--transition),
+    box-shadow var(--transition);
 }
 
 .btn-primary {
   background: var(--accent-primary);
-  color: #1A1A1A;
+  color: #1a1a1a;
 }
 
 .btn-primary:hover {
@@ -229,7 +233,9 @@ p {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
-  transition: background var(--transition), transform var(--transition);
+  transition:
+    background var(--transition),
+    transform var(--transition);
 }
 
 input,
@@ -294,12 +300,15 @@ input:focus-visible {
     pointer-events: none;
     z-index: 9999;
     transform: translate(-50%, -50%);
-    transition: width var(--transition), height var(--transition), border-color var(--transition);
+    transition:
+      width var(--transition),
+      height var(--transition),
+      border-color var(--transition);
     will-change: transform;
   }
 
   .custom-cursor::after {
-    content: '';
+    content: "";
     position: absolute;
     top: 50%;
     left: 50%;
@@ -319,7 +328,6 @@ input:focus-visible {
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {

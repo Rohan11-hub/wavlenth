@@ -1,155 +1,177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Wavelength AI — Wavelength</title>
-<link rel="stylesheet" href="css/global.css">
-<link rel="stylesheet" href="css/app-shell.css">
-<link rel="stylesheet" href="css/ai.css">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css">
-</head>
-<body class="dashboard-body">
-<div class="app-shell">
-
-<!-- ============================
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Wavelength AI — Wavelength</title>
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/app-shell.css" />
+    <link rel="stylesheet" href="css/ai.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css"
+    />
+  </head>
+  <body class="dashboard-body">
+    <div class="app-shell">
+      <!-- ============================
 SIDEBAR
 ============================ -->
-    <aside class="sidebar">
-      <a href="index.html" class="sidebar-logo">Wavelength</a>
+      <aside class="sidebar">
+        <a href="index.html" class="sidebar-logo">Wavelength</a>
 
-      <nav class="sidebar-nav">
-        <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
-          <span class="sidebar-dot"></span> Dashboard
-        </a>
-        <a href="ai.html" class="sidebar-link active" data-accent="ai">
-          <span class="sidebar-dot"></span> Wavelength AI
-        </a>
-        <a href="music.html" class="sidebar-link" data-accent="music">
-          <span class="sidebar-dot"></span> Music
-        </a>
-        <a href="subjects.html" class="sidebar-link" data-accent="subjects">
-          <span class="sidebar-dot"></span> Subjects
-        </a>
-        <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
-          <span class="sidebar-dot"></span> Focus
-        </a>
-        <a href="progress.html" class="sidebar-link" data-accent="progress">
-          <span class="sidebar-dot"></span> Progress
-        </a>
-        <a href="leaderboard.html" class="sidebar-link" data-accent="leaderboard">
-          <span class="sidebar-dot"></span> Leaderboard
-        </a>
-      </nav>
+        <nav class="sidebar-nav">
+          <a href="dashboard.html" class="sidebar-link" data-accent="dashboard">
+            <span class="sidebar-dot"></span> Dashboard
+          </a>
+          <a href="ai.html" class="sidebar-link active" data-accent="ai">
+            <span class="sidebar-dot"></span> Wavelength AI
+          </a>
+          <a href="music.html" class="sidebar-link" data-accent="music">
+            <span class="sidebar-dot"></span> Music
+          </a>
+          <a href="subjects.html" class="sidebar-link" data-accent="subjects">
+            <span class="sidebar-dot"></span> Subjects
+          </a>
+          <a href="pomodoro.html" class="sidebar-link" data-accent="focus">
+            <span class="sidebar-dot"></span> Focus
+          </a>
+          <a href="progress.html" class="sidebar-link" data-accent="progress">
+            <span class="sidebar-dot"></span> Progress
+          </a>
+          <a
+            href="leaderboard.html"
+            class="sidebar-link"
+            data-accent="leaderboard"
+          >
+            <span class="sidebar-dot"></span> Leaderboard
+          </a>
+        </nav>
 
-      <div class="sidebar-bottom">
-        <a href="settings.html" class="sidebar-link" data-accent="settings">
-          <span class="sidebar-dot"></span> Settings
-        </a>
-      </div>
-    </aside>
+        <div class="sidebar-bottom">
+          <a href="settings.html" class="sidebar-link" data-accent="settings">
+            <span class="sidebar-dot"></span> Settings
+          </a>
+        </div>
+      </aside>
 
-<!-- ============================
+      <!-- ============================
 MAIN CONTENT
 ============================ -->
-<div class="main">
-<header class="topbar">
-<div>
-<h1 class="ai-title">Wavelength AI</h1>
-<p class="ai-subtitle">Your Cambridge IGCSE study assistant.</p>
-</div>
-<button class="theme-toggle" aria-label="Toggle theme">
-<span class="theme-label">DARK</span>
-</button>
-</header>
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 class="ai-title">Wavelength AI</h1>
+            <p class="ai-subtitle">Your Cambridge IGCSE study assistant.</p>
+          </div>
+          <button class="theme-toggle" aria-label="Toggle theme">
+            <span class="theme-label">DARK</span>
+          </button>
+        </header>
 
-<main class="app-content ai-content">
+        <main class="app-content ai-content">
+          <!-- WELCOME CARD -->
+          <section class="panel ai-welcome" id="aiWelcome">
+            <div class="ai-welcome-icon">🤖</div>
+            <div class="ai-welcome-text">
+              <h2>Ready to help with your studies.</h2>
+              <p>
+                Ask me anything — from explaining concepts to generating
+                practice questions.
+              </p>
+            </div>
+            <div class="ai-status">
+              <span class="ai-status-dot"></span>
+              <span class="ai-status-text">Online</span>
+            </div>
+          </section>
 
-<!-- WELCOME CARD -->
-<section class="panel ai-welcome" id="aiWelcome">
-<div class="ai-welcome-icon">🤖</div>
-<div class="ai-welcome-text">
-<h2>Ready to help with your studies.</h2>
-<p>Ask me anything — from explaining concepts to generating practice questions.</p>
-</div>
-<div class="ai-status">
-<span class="ai-status-dot"></span>
-<span class="ai-status-text">Online</span>
-</div>
-</section>
+          <!-- QUICK ACTIONS -->
+          <section class="section-block">
+            <h2 class="section-heading">Quick Actions</h2>
+            <div class="quick-actions-grid" id="quickActionsGrid">
+              <!-- Injected by JS -->
+            </div>
+          </section>
 
-<!-- QUICK ACTIONS -->
-<section class="section-block">
-<h2 class="section-heading">Quick Actions</h2>
-<div class="quick-actions-grid" id="quickActionsGrid">
-<!-- Injected by JS -->
-</div>
-</section>
+          <!-- CHAT SECTION -->
+          <section class="section-block ai-chat-section">
+            <div class="ai-chat-panel">
+              <!-- Chat Messages -->
+              <div class="ai-chat-messages" id="aiChatMessages">
+                <!-- Injected by JS -->
+              </div>
 
-<!-- CHAT SECTION -->
-<section class="section-block ai-chat-section">
-<div class="ai-chat-panel">
-<!-- Chat Messages -->
-<div class="ai-chat-messages" id="aiChatMessages">
-<!-- Injected by JS -->
-</div>
+              <!-- Suggested Prompts -->
+              <div class="ai-suggested-prompts" id="aiSuggestedPrompts">
+                <!-- Injected by JS -->
+              </div>
 
-<!-- Suggested Prompts -->
-<div class="ai-suggested-prompts" id="aiSuggestedPrompts">
-<!-- Injected by JS -->
-</div>
+              <!-- Chat Input -->
+              <div class="ai-chat-input-area">
+                <div class="ai-input-wrap">
+                  <input
+                    type="text"
+                    id="aiChatInput"
+                    class="ai-chat-input"
+                    placeholder="Ask about any IGCSE topic..."
+                    autocomplete="off"
+                  />
+                  <button
+                    class="ai-send-btn"
+                    id="aiSendBtn"
+                    aria-label="Send message"
+                  >
+                    <span>➤</span>
+                  </button>
+                </div>
+                <div class="ai-input-meta">
+                  <select class="ai-subject-select" id="aiSubjectSelect">
+                    <option value="">All Subjects</option>
+                    <option value="mathematics">Mathematics</option>
+                    <option value="physics">Physics</option>
+                    <option value="chemistry">Chemistry</option>
+                    <option value="biology">Biology</option>
+                    <option value="english">English</option>
+                    <option value="business-studies">Business Studies</option>
+                    <option value="economics">Economics</option>
+                    <option value="computer-science">Computer Science</option>
+                  </select>
+                  <button class="ai-clear-btn" id="aiClearBtn">
+                    Clear Chat
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
 
-<!-- Chat Input -->
-<div class="ai-chat-input-area">
-<div class="ai-input-wrap">
-<input
- type="text"
- id="aiChatInput"
- class="ai-chat-input"
- placeholder="Ask about any IGCSE topic..."
- autocomplete="off"
->
-<button class="ai-send-btn" id="aiSendBtn" aria-label="Send message">
-<span>➤</span>
-</button>
-</div>
-<div class="ai-input-meta">
-<select class="ai-subject-select" id="aiSubjectSelect">
-<option value="">All Subjects</option>
-<option value="mathematics">Mathematics</option>
-<option value="physics">Physics</option>
-<option value="chemistry">Chemistry</option>
-<option value="biology">Biology</option>
-<option value="english">English</option>
-<option value="business-studies">Business Studies</option>
-<option value="economics">Economics</option>
-<option value="computer-science">Computer Science</option>
-</select>
-<button class="ai-clear-btn" id="aiClearBtn">Clear Chat</button>
-</div>
-</div>
-</div>
-</section>
+          <!-- STUDY HISTORY -->
+          <section class="section-block">
+            <h2 class="section-heading">Study History</h2>
+            <div class="ai-history-list" id="aiHistoryList">
+              <!-- Injected by JS -->
+            </div>
+          </section>
 
-<!-- STUDY HISTORY -->
-<section class="section-block">
-<h2 class="section-heading">Study History</h2>
-<div class="ai-history-list" id="aiHistoryList">
-<!-- Injected by JS -->
-</div>
-</section>
+          <p class="ai-credits">
+            Powered by Gemini<br />Wavelength AI is an educational AI feature of
+            Wavelength.
+          </p>
+        </main>
+      </div>
+    </div>
 
-<p class="ai-credits">Powered by Gemini<br>Wavelength AI is an educational AI feature of Wavelength.</p>
-
-</main>
-</div>
-</div>
-
-<script src="js/global.js"></script>
-<script src="js/theme.js"></script>
-<script src="js/auth.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"></script>
-<script defer src="js/ai.js?v=7"></script>
-</body>
+    <script src="js/global.js"></script>
+    <script src="js/theme.js"></script>
+    <script src="js/auth.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/contrib/auto-render.min.js"
+    ></script>
+    <script defer src="js/ai.js?v=7"></script>
+  </body>
 </html>
