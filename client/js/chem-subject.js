@@ -34,10 +34,17 @@ function renderChemSubject(data) {
   document.getElementById('chemQualification').textContent = data.qualification || 'Cambridge IGCSE';
   document.getElementById('chemDescription').textContent = data.description;
 
+  if (data.color) {
+    document.documentElement.style.setProperty('--chem', data.color);
+    document.documentElement.style.setProperty('--chem-dim', `color-mix(in srgb, ${data.color} 12%, transparent)`);
+    document.documentElement.style.setProperty('--chem-supp', `color-mix(in srgb, ${data.color} 60%, #8B5CF6 40%)`);
+    document.documentElement.style.setProperty('--chem-supp-dim', `color-mix(in srgb, ${data.color} 8%, transparent)`);
+  }
+
   const progress = data.totalProgress || 0;
   document.getElementById('progressPercent').textContent = `${progress}%`;
   document.getElementById('progressBarFill').style.width = `${progress}%`;
-  document.getElementById('progressBarFill').style.background = CHEM_COLOR;
+  document.getElementById('progressBarFill').style.background = data.color || CHEM_COLOR;
 
   const topics = data.topics || [];
   document.getElementById('unitCount').textContent = `${topics.length} topic${topics.length !== 1 ? 's' : ''}`;

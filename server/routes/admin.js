@@ -13,7 +13,7 @@ const {
   createNote, updateNote, deleteNote, getNotes,
   createVideo, updateVideo, deleteVideo, getVideos,
   createFlashcard, updateFlashcard, deleteFlashcard, getFlashcards, bulkImportFlashcards,
-  createQuestion, updateQuestion, deleteQuestion, getQuestions,
+  createPaper, updatePaper, deletePaper, getPapers,
 } = require('../controllers/adminController');
 
 router.use(protect);
@@ -48,7 +48,7 @@ router.route('/flashcards').get(getFlashcards).post(createFlashcard);
 router.route('/flashcards/bulk').post(bulkImportFlashcards);
 router.route('/flashcards/:id').put(updateFlashcard).delete(deleteFlashcard);
 
-router.route('/questions').get(getQuestions).post(createQuestion);
-router.route('/questions/:id').put(updateQuestion).delete(deleteQuestion);
+router.route('/papers').get(getPapers).post(createPaper);
+router.route('/papers/:id').put(updatePaper).delete(deletePaper);
 
 module.exports = router;

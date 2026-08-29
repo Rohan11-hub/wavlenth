@@ -57,6 +57,13 @@ function renderSubtopic(data, unit, exercise, subtopic) {
   document.getElementById('subtopicTitle').textContent = exercise.title;
   document.getElementById('subtopicDescription').textContent = `${data.name} — ${data.qualification || 'Cambridge IGCSE'}`;
 
+  if (data.color) {
+    document.documentElement.style.setProperty('--chem', data.color);
+    document.documentElement.style.setProperty('--chem-dim', `color-mix(in srgb, ${data.color} 12%, transparent)`);
+    document.documentElement.style.setProperty('--chem-supp', `color-mix(in srgb, ${data.color} 60%, #8B5CF6 40%)`);
+    document.documentElement.style.setProperty('--chem-supp-dim', `color-mix(in srgb, ${data.color} 8%, transparent)`);
+  }
+
   // AI Tutor context
   document.getElementById('aiSubtopicName').textContent = subtopic.title;
   document.getElementById('aiWelcomeMsg').textContent =

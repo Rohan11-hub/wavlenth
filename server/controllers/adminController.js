@@ -16,7 +16,7 @@ const pick = (source, keys) => Object.fromEntries(keys.filter((key) => source[ke
 const fail = (res, message, status = 400) => res.status(status).json({ success: false, message });
 
 async function log(req, action, entityType, doc, metadata = {}) {
-  await AuditLog.create({ admin: req.user._id, action, entityType, entityId: doc?._id, summary: doc?.name || doc?.title || doc?.objectiveText || doc?.question?.slice(0, 120) || '', metadata });
+  await AuditLog.create({ admin: req.user._id, action, entityType, entityId: doc?._id, summary: doc?.name || doc?.title || doc?.objectiveText || doc?.paper?.slice(0, 120) || '', metadata });
 }
 
 async function validateTopicHierarchy({ subjectId, topicId }) {
@@ -106,7 +106,7 @@ exports.getTree = async (req, res, next) => {
 
 exports.getStats = async (req, res, next) => {
   try {
-    const [subjects, topics, exerciseGroups, objectives, notes, videos, flashcards, questions, students, recentActivity] = await Promise.all([
+    const [subjects, topics, exerciseGroups, objectives, notes, videos, flashcards, papers, students, recentActivity] = await Promise.all([
       Subject.countDocuments(),
       Topic.countDocuments(),
       Exercise.countDocuments(),
@@ -120,7 +120,7 @@ exports.getStats = async (req, res, next) => {
     ]);
     res.json({
       success: true,
-      data: { subjects, topics, exercises: exerciseGroups, objectives, publishedContent: notes + videos + flashcards, questions, students, recentActivity },
+      data: { subjects, topics, exercises: exerciseGroups, objectives, publishedContent: notes + videos + flashcards, papers, students, recentActivity },
     });
   } catch (err) {
     next(err);
@@ -207,7 +207,7 @@ for (const [route, Model] of Object.entries(CONTENT)) {
     ? ['subjectId', 'topicId', 'exerciseId', 'title', 'content', 'order', 'status']
     : route === 'videos'
       ? ['subjectId', 'topicId', 'exerciseId', 'title', 'videoURL', 'description', 'order', 'status']
-      : ['subjectId', 'topicId', 'exerciseId', 'question', 'answer', 'order', 'status'];
+      : ['subjectId', 'topicId', 'exerciseId', 'paper', 'answer', 'order', 'status'];
   const singular = route.slice(0, -1);
   const capital = singular[0].toUpperCase() + singular.slice(1);
   exports[`get${capital}s`] = async (req, res, next) => {
@@ -222,17 +222,17 @@ for (const [route, Model] of Object.entries(CONTENT)) {
   exports[`delete${capital}`] = (req, res, next) => deleteResource(req, res, next, Model, singular);
 }
 
-const questionFields = ['subjectId', 'topicId', 'exerciseId', 'question', 'answer', 'markScheme', 'explanation', 'marks', 'difficulty', 'questionType', 'options', 'order', 'status', 'xpReward'];
-exports.getQuestions = async (req, res, next) => {
+const paperFields = ['subjectId', 'topicId', 'exerciseId', 'paperName', 'questionPaperLink', 'markingSchemeLink', 'order', 'status'];
+exports.getPapers = async (req, res, next) => {
   try {
     res.json({ success: true, data: await SyllabusExercise.find(pick(req.query, ['subjectId', 'topicId', 'exerciseId'])).sort('order -createdAt').lean() });
   } catch (err) {
     next(err);
   }
 };
-exports.createQuestion = (req, res, next) => createResource(req, res, next, SyllabusExercise, 'question', questionFields, validateExerciseHierarchy);
-exports.updateQuestion = (req, res, next) => updateResource(req, res, next, SyllabusExercise, 'question', questionFields, validateExerciseHierarchy);
-exports.deleteQuestion = (req, res, next) => deleteResource(req, res, next, SyllabusExercise, 'question');
+exports.createPaper = (req, res, next) => createResource(req, res, next, SyllabusExercise, 'paper', paperFields, validateExerciseHierarchy);
+exports.updatePaper = (req, res, next) => updateResource(req, res, next, SyllabusExercise, 'paper', paperFields, validateExerciseHierarchy);
+exports.deletePaper = (req, res, next) => deleteResource(req, res, next, SyllabusExercise, 'paper');
 
 exports.bulkImportFlashcards = async (req, res, next) => {
   try {
@@ -240,8 +240,8 @@ exports.bulkImportFlashcards = async (req, res, next) => {
     const { subjectId, topicId, exerciseId, rawText, status = 'draft' } = req.body;
     if (typeof rawText !== 'string') return fail(res, 'Flashcard text is required.');
     const cards = [...rawText.matchAll(/(?:^|\n)Q:\s*([\s\S]*?)\nA:\s*([\s\S]*?)(?=\nQ:|$)/g)]
-      .map((m) => ({ question: m[1].trim(), answer: m[2].trim() }))
-      .filter((c) => c.question && c.answer);
+      .map((m) => ({ paper: m[1].trim(), answer: m[2].trim() }))
+      .filter((c) => c.paper && c.answer);
     if (!cards.length) return fail(res, 'Use one Q: and A: pair per flashcard.');
     const docs = await SyllabusFlashcard.insertMany(cards.map((card, order) => ({ ...card, subjectId, topicId, exerciseId, order, status })));
     await log(req, 'bulk_imported', 'flashcard', docs[0], { count: docs.length });

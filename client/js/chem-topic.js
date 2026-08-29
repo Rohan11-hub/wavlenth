@@ -38,6 +38,15 @@ function renderUnit(data, unit) {
   document.getElementById('pageSubtitle').textContent = unit.title;
 
   document.getElementById('breadcrumbUnit').textContent = `Unit ${unit.code}`;
+  document.getElementById('unitDescription').textContent = unit.description || 'Core topics covered in this unit.';
+
+  if (data.color) {
+    document.documentElement.style.setProperty('--chem', data.color);
+    document.documentElement.style.setProperty('--chem-dim', `color-mix(in srgb, ${data.color} 12%, transparent)`);
+    document.documentElement.style.setProperty('--chem-supp', `color-mix(in srgb, ${data.color} 60%, #8B5CF6 40%)`);
+    document.documentElement.style.setProperty('--chem-supp-dim', `color-mix(in srgb, ${data.color} 8%, transparent)`);
+  }
+
   document.getElementById('unitCodeBadge').textContent = unit.code;
   document.getElementById('unitTitle').textContent = `Unit ${unit.code} — ${unit.title}`;
   document.getElementById('unitSubtitle').textContent = `${data.name} — ${data.qualification || 'Cambridge IGCSE'}`;
