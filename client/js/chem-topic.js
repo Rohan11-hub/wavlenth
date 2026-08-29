@@ -18,7 +18,7 @@ async function loadUnit() {
     if (!res.ok) throw new Error('Not found');
     const data = await res.json();
 
-    const unit = (data.units || []).find(u => u.id === unitId);
+    const unit = (data.topics || []).find(u => u.id === unitId);
     if (!unit) throw new Error('Unit not found');
 
     renderUnit(data, unit);
@@ -57,7 +57,7 @@ function renderUnit(data, unit) {
     const card = document.createElement('a');
     card.className = 'chem-exercise-card';
     // Link directly to the topic content page — the exercise (intermediate) page is no longer used.
-    card.href = `chem-subtopic.html?unit=${encodeURIComponent(unitId)}&exercise=${encodeURIComponent(topic.id)}&subtopic=${encodeURIComponent(topic.id)}`;
+    card.href = `chem-exercise.html?unit=${encodeURIComponent(unitId)}&exercise=${encodeURIComponent(topic.id)}&subtopic=${encodeURIComponent(topic.id)}`;
     card.innerHTML = `
       <div class="chem-exercise-card-left">
         <div class="chem-exercise-card-code">${topic.code}</div>

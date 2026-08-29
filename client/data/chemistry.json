@@ -6,7 +6,7 @@
   "color": "var(--accent-subjects)",
   "description": "Atoms, bonding, reactions, acids, and organic chemistry.",
   "totalProgress": 0,
-  "units": [
+  "topics": [
     {
       "id": "chem-unit-1",
       "code": "1",
@@ -16,7 +16,7 @@
           "id": "chem-1-1",
           "code": "1.1",
           "title": "Solids, Liquids and Gases",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-1-1-1",
               "code": "1.1 C1",
@@ -53,7 +53,7 @@
           "id": "chem-1-2",
           "code": "1.2",
           "title": "Diffusion",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-1-2-1",
               "code": "1.2 C1",
@@ -77,7 +77,7 @@
           "id": "chem-2-1",
           "code": "2.1",
           "title": "Elements, Compounds and Mixtures",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-2-1-1",
               "code": "2.1 C1",
@@ -89,7 +89,7 @@
           "id": "chem-2-2",
           "code": "2.2",
           "title": "Atomic Structure and the Periodic Table",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-2-2-1",
               "code": "2.2 C1",
@@ -126,7 +126,7 @@
           "id": "chem-2-3",
           "code": "2.3",
           "title": "Isotopes",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-2-3-1",
               "code": "2.3 C1",
@@ -153,7 +153,7 @@
           "id": "chem-2-4",
           "code": "2.4",
           "title": "Ions and Ionic Bonds",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-2-4-1",
               "code": "2.4 C1",
@@ -195,7 +195,7 @@
           "id": "chem-2-5",
           "code": "2.5",
           "title": "Simple Molecules and Covalent Bonds",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-2-5-1",
               "code": "2.5 C1",
@@ -227,7 +227,7 @@
           "id": "chem-2-6",
           "code": "2.6",
           "title": "Giant Covalent Structures",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-2-6-1",
               "code": "2.6 C1",
@@ -254,7 +254,7 @@
           "id": "chem-2-7",
           "code": "2.7",
           "title": "Metallic Bonding",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-2-7-1",
               "code": "2.7 S1",
@@ -278,7 +278,7 @@
           "id": "chem-3-1",
           "code": "3.1",
           "title": "Formulae",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-3-1-1",
               "code": "3.1 C1",
@@ -325,7 +325,7 @@
           "id": "chem-3-2",
           "code": "3.2",
           "title": "Relative Masses of Atoms and Molecules",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-3-2-1",
               "code": "3.2 C1",
@@ -347,7 +347,7 @@
           "id": "chem-3-3",
           "code": "3.3",
           "title": "The Mole and the Avogadro Constant",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-3-3-1",
               "code": "3.3 C1",
@@ -401,7 +401,7 @@
           "id": "chem-4-1",
           "code": "4.1",
           "title": "Electrolysis",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-4-1-1",
               "code": "4.1 C1",
@@ -463,7 +463,7 @@
           "id": "chem-4-2",
           "code": "4.2",
           "title": "Hydrogen–Oxygen Fuel Cells",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-4-2-1",
               "code": "4.2 C1",
@@ -487,7 +487,7 @@
           "id": "chem-5-1",
           "code": "5.1",
           "title": "Exothermic and Endothermic Reactions",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-5-1-1",
               "code": "5.1 C1",
@@ -541,7 +541,7 @@
           "id": "chem-6-1",
           "code": "6.1",
           "title": "Physical and Chemical Changes",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-6-1-1",
               "code": "6.1 C1",
@@ -553,7 +553,7 @@
           "id": "chem-6-2",
           "code": "6.2",
           "title": "Rate of Reaction",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-6-2-1",
               "code": "6.2 C1",
@@ -600,7 +600,7 @@
           "id": "chem-6-3",
           "code": "6.3",
           "title": "Reversible Reactions and Equilibrium",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-6-3-1",
               "code": "6.3 C1",
@@ -662,7 +662,7 @@
           "id": "chem-6-4",
           "code": "6.4",
           "title": "Redox",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-6-4-1",
               "code": "6.4 C1",
@@ -741,7 +741,7 @@
           "id": "chem-7-1",
           "code": "7.1",
           "title": "Characteristic Properties of Acids and Bases",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-7-1-1",
               "code": "7.1 C1",
@@ -808,7 +808,7 @@
           "id": "chem-7-2",
           "code": "7.2",
           "title": "Oxides",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-7-2-1",
               "code": "7.2 C1",
@@ -830,7 +830,7 @@
           "id": "chem-7-3",
           "code": "7.3",
           "title": "Preparation of Salts",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-7-3-1",
               "code": "7.3 C1",
@@ -869,7 +869,7 @@
           "id": "chem-8-1",
           "code": "8.1",
           "title": "Arrangement of Elements",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-8-1-1",
               "code": "8.1 C1",
@@ -906,7 +906,7 @@
           "id": "chem-8-2",
           "code": "8.2",
           "title": "Group I Properties",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-8-2-1",
               "code": "8.2 C1",
@@ -923,7 +923,7 @@
           "id": "chem-8-3",
           "code": "8.3",
           "title": "Group VII Properties",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-8-3-1",
               "code": "8.3 C1",
@@ -950,7 +950,7 @@
           "id": "chem-8-4",
           "code": "8.4",
           "title": "Transition Elements",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-8-4-1",
               "code": "8.4 C1",
@@ -967,7 +967,7 @@
           "id": "chem-8-5",
           "code": "8.5",
           "title": "Noble Gases",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-8-5-1",
               "code": "8.5 C1",
@@ -986,7 +986,7 @@
           "id": "chem-9-1",
           "code": "9.1",
           "title": "Properties of Metals",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-9-1-1",
               "code": "9.1 C1",
@@ -1003,7 +1003,7 @@
           "id": "chem-9-2",
           "code": "9.2",
           "title": "Uses of Metals",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-9-2-1",
               "code": "9.2 C1",
@@ -1015,7 +1015,7 @@
           "id": "chem-9-3",
           "code": "9.3",
           "title": "Alloys and Their Properties",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-9-3-1",
               "code": "9.3 C1",
@@ -1047,7 +1047,7 @@
           "id": "chem-9-4",
           "code": "9.4",
           "title": "Reactivity Series",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-9-4-1",
               "code": "9.4 C1",
@@ -1079,7 +1079,7 @@
           "id": "chem-9-5",
           "code": "9.5",
           "title": "Corrosion of Metals",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-9-5-1",
               "code": "9.5 C1",
@@ -1111,7 +1111,7 @@
           "id": "chem-9-6",
           "code": "9.6",
           "title": "Extraction of Metals",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-9-6-1",
               "code": "9.6 C1",
@@ -1150,7 +1150,7 @@
           "id": "chem-10-1",
           "code": "10.1",
           "title": "Water",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-10-1-1",
               "code": "10.1 C1",
@@ -1192,7 +1192,7 @@
           "id": "chem-10-2",
           "code": "10.2",
           "title": "Fertilisers",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-10-2-1",
               "code": "10.2 C1",
@@ -1209,7 +1209,7 @@
           "id": "chem-10-3",
           "code": "10.3",
           "title": "Air Quality and Climate",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-10-3-1",
               "code": "10.3 C1",
@@ -1268,7 +1268,7 @@
           "id": "chem-11-1",
           "code": "11.1",
           "title": "Formulae, Functional Groups and Terminology",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-11-1-1",
               "code": "11.1 C1",
@@ -1320,7 +1320,7 @@
           "id": "chem-11-2",
           "code": "11.2",
           "title": "Naming Organic Compounds",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-11-2-1",
               "code": "11.2 C1",
@@ -1347,7 +1347,7 @@
           "id": "chem-11-3",
           "code": "11.3",
           "title": "Fuels",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-11-3-1",
               "code": "11.3 C1",
@@ -1389,7 +1389,7 @@
           "id": "chem-11-4",
           "code": "11.4",
           "title": "Alkanes",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-11-4-1",
               "code": "11.4 C1",
@@ -1416,7 +1416,7 @@
           "id": "chem-11-5",
           "code": "11.5",
           "title": "Alkenes",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-11-5-1",
               "code": "11.5 C1",
@@ -1453,7 +1453,7 @@
           "id": "chem-11-6",
           "code": "11.6",
           "title": "Alcohols",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-11-6-1",
               "code": "11.6 C1",
@@ -1480,7 +1480,7 @@
           "id": "chem-11-7",
           "code": "11.7",
           "title": "Carboxylic Acids",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-11-7-1",
               "code": "11.7 C1",
@@ -1502,7 +1502,7 @@
           "id": "chem-11-8",
           "code": "11.8",
           "title": "Polymers",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-11-8-1",
               "code": "11.8 C1",
@@ -1581,7 +1581,7 @@
           "id": "chem-12-1",
           "code": "12.1",
           "title": "Experimental Design",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-12-1-1",
               "code": "12.1 C1",
@@ -1603,7 +1603,7 @@
           "id": "chem-12-2",
           "code": "12.2",
           "title": "Acid–Base Titrations",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-12-2-1",
               "code": "12.2 C1",
@@ -1620,7 +1620,7 @@
           "id": "chem-12-3",
           "code": "12.3",
           "title": "Chromatography",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-12-3-1",
               "code": "12.3 C1",
@@ -1647,7 +1647,7 @@
           "id": "chem-12-4",
           "code": "12.4",
           "title": "Separation and Purification",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-12-4-1",
               "code": "12.4 C1",
@@ -1669,7 +1669,7 @@
           "id": "chem-12-5",
           "code": "12.5",
           "title": "Identification of Ions and Gases",
-          "subtopics": [
+          "objectives": [
             {
               "id": "chem-12-5-1",
               "code": "12.5 C1",

@@ -39,25 +39,25 @@ function renderChemSubject(data) {
   document.getElementById('progressBarFill').style.width = `${progress}%`;
   document.getElementById('progressBarFill').style.background = CHEM_COLOR;
 
-  const units = data.units || [];
-  document.getElementById('unitCount').textContent = `${units.length} unit${units.length !== 1 ? 's' : ''}`;
+  const topics = data.topics || [];
+  document.getElementById('unitCount').textContent = `${topics.length} topic${topics.length !== 1 ? 's' : ''}`;
 
   const list = document.getElementById('unitsList');
   list.innerHTML = '';
 
-  units.forEach(unit => {
-    const totalSubtopics = (unit.exercises || []).reduce((sum, ex) => sum + (ex.subtopics || []).length, 0);
-    const exCount = (unit.exercises || []).length;
+  topics.forEach(topic => {
+    const totalSubtopics = (topic.exercises || []).reduce((sum, ex) => sum + (ex.objectives || []).length, 0);
+    const exCount = (topic.exercises || []).length;
 
     const card = document.createElement('a');
     card.className = 'chem-unit-card';
-    card.href = `chem-unit.html?unit=${encodeURIComponent(unit.id)}`;
+    card.href = `chem-topic.html?unit=${encodeURIComponent(topic.id)}`;
     card.innerHTML = `
       <div class="chem-unit-card-left">
-        <div class="chem-unit-card-code">Unit ${unit.code}</div>
+        <div class="chem-unit-card-code">Topic ${topic.code}</div>
         <div class="chem-unit-card-info">
-          <div class="chem-unit-card-title">${unit.title}</div>
-          <div class="chem-unit-card-meta">${exCount} exercise${exCount !== 1 ? 's' : ''} · ${totalSubtopics} subtopic${totalSubtopics !== 1 ? 's' : ''}</div>
+          <div class="chem-unit-card-title">${topic.title}</div>
+          <div class="chem-unit-card-meta">${exCount} exercise${exCount !== 1 ? 's' : ''} · ${totalSubtopics} objective${totalSubtopics !== 1 ? 's' : ''}</div>
         </div>
       </div>
       <span class="chem-unit-card-arrow">View Unit →</span>
