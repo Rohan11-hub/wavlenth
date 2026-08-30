@@ -54,7 +54,7 @@ class ExercisePage {
       notes,
       videos,
       flashcards,
-      questions,
+      papers,
     } = this.payload;
     const color = subject.color || "#E11D74";
     const progress = exercise.progress || 0;
@@ -87,19 +87,20 @@ class ExercisePage {
     ringFill.style.strokeDashoffset =
       circumference - (progress / 100) * circumference;
 
-    document.getElementById("overviewNotesCount").textContent = notes.length;
-    document.getElementById("overviewVideosCount").textContent = videos.length;
+    document.getElementById("overviewNotesCount").textContent = notes?.length || 0;
+    document.getElementById("overviewVideosCount").textContent =
+      videos?.length || 0;
     document.getElementById("overviewFlashcardsCount").textContent =
-      flashcards.length;
-    document.getElementById("overviewQuestionsCount").textContent =
-      questions.length;
+      flashcards?.length || 0;
+    document.getElementById("overviewPapersCount").textContent =
+      papers?.length || 0;
     document.getElementById("overviewObjectivesCount").textContent =
-      objectives.length;
+      objectives?.length || 0;
     [
       "overviewNotesCount",
       "overviewVideosCount",
       "overviewFlashcardsCount",
-      "overviewQuestionsCount",
+      "overviewPapersCount",
       "overviewObjectivesCount",
     ].forEach((id) => {
       document.getElementById(id).style.color = color;
@@ -111,8 +112,29 @@ class ExercisePage {
     this.renderNotes(notes);
     this.renderVideos(videos);
     this.renderFlashcards(flashcards, color);
-    this.renderQuestions(questions, color);
+    this.renderPapers(papers, color);
     this.themeColors(color);
+  }
+
+  renderPapers(papers, color) {
+    const container = document.getElementById("papersContainer");
+    if (!container) return;
+    if (!papers || !papers.length) {
+      container.innerHTML = '<p class="muted">No papers published yet.</p>';
+      return;
+    }
+    container.innerHTML = papers
+      .map(
+        (p) => `
+      <article class="content-card">
+        <h3>${escHtml(p.paperName || p.title)}</h3>
+        <div style="margin-top: 12px; display: flex; gap: 8px;">
+          <a href="${escHtml(p.questionPaperLink)}" target="_blank" class="btn-primary" style="background:${color}; text-decoration: none;">Question Paper</a>
+          <a href="${escHtml(p.markingSchemeLink)}" target="_blank" class="btn-secondary" style="text-decoration: none;">Marking Scheme</a>
+        </div>
+      </article>`,
+      )
+      .join("");
   }
 
   renderChecklist(objectives, color) {
@@ -247,58 +269,7 @@ class ExercisePage {
     this.updateFlashcardView();
   }
 
-  renderQuestions(questions, color) {
-    const container = document.getElementById("practiceContainer");
-    if (!questions.length) {
-      container.innerHTML =
-        '<p class="muted">No practice questions published yet.</p>';
-      return;
-    }
-    container.innerHTML = questions
-      .map(
-        (q, index) => `
-      <article class="content-card exercise-card" data-question-id="${q._id}">
-        <div class="exercise-meta">${escHtml(q.difficulty || "medium")} · ${q.marks || 1} mark${q.marks === 1 ? "" : "s"}</div>
-        <h3>Question ${index + 1}</h3>
-        <p>${escHtml(q.question)}</p>
-        ${renderQuestionInput(q)}
-        <button class="btn-primary exercise-submit" type="button" style="background:${color}">Check answer</button>
-        <p class="exercise-feedback" hidden></p>
-      </article>`,
-      )
-      .join("");
-    container.querySelectorAll(".exercise-submit").forEach((btn) => {
-      btn.addEventListener("click", async () => {
-        const card = btn.closest(".exercise-card");
-        const exerciseId = card.dataset.questionId;
-        const input = card.querySelector('[name="answer"]');
-        const feedback = card.querySelector(".exercise-feedback");
-        const answer =
-          input?.type === "radio"
-            ? card.querySelector('[name="answer"]:checked')?.value || ""
-            : input?.value || "";
-        try {
-          const res = await fetch(`${API_BASE_URL}/xp/exercises/submit`, {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${getAuthToken()}`,
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ exerciseId, answer }),
-          });
-          const data = await res.json();
-          feedback.hidden = false;
-          feedback.className = `exercise-feedback ${data.correct ? "correct" : "incorrect"}`;
-          feedback.textContent = data.correct
-            ? `Correct${data.xpAwarded ? ` · +${data.xpAwarded} XP` : ""}${data.explanation ? ` — ${data.explanation}` : ""}`
-            : `Not quite.${data.explanation ? ` ${data.explanation}` : " Try again."}`;
-        } catch {
-          feedback.hidden = false;
-          feedback.textContent = "Could not check your answer.";
-        }
-      });
-    });
-  }
+
 
   themeColors(color) {
     document.documentElement.style.setProperty("--accent-subjects", color);

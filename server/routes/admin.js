@@ -51,4 +51,7 @@ router.route('/flashcards/:id').put(updateFlashcard).delete(deleteFlashcard);
 router.route('/papers').get(getPapers).post(createPaper);
 router.route('/papers/:id').put(updatePaper).delete(deletePaper);
 
+router.route('/papers').get(getPapers).post(createPaper);
+router.route('/papers/:id').put(updatePaper).delete(deletePaper);
+
 module.exports = router;

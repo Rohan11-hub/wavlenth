@@ -88,7 +88,7 @@ exports.getTopicDetail = async (req, res, next) => {
     const exerciseList = await Exercise.find({ subjectId: subDoc._id, topicId: topicDoc._id, status: 'published' }).sort('order exerciseCode').lean();
     const exerciseIds = exerciseList.map((exercise) => exercise._id);
 
-    const [notesMap, videosMap, flashcardsMap, questionsMap, objectivesMap] = await Promise.all([
+    const [notesMap, videosMap, flashcardsMap, papersMap, objectivesMap] = await Promise.all([
       countByExercise(SyllabusNote, exerciseIds),
       countByExercise(SyllabusVideo, exerciseIds),
       countByExercise(SyllabusFlashcard, exerciseIds),
@@ -103,7 +103,7 @@ exports.getTopicDetail = async (req, res, next) => {
         notesCount: notesMap.get(id) || 0,
         videosCount: videosMap.get(id) || 0,
         flashcardsCount: flashcardsMap.get(id) || 0,
-        questionsCount: questionsMap.get(id) || 0,
+        papersCount: papersMap.get(id) || 0,
         objectivesCount: objectivesMap.get(id) || 0,
       };
     });
@@ -133,7 +133,8 @@ exports.getTopicDetail = async (req, res, next) => {
 
 exports.getExerciseContent = async (req, res, next) => {
   try {
-    const { subject: subjectCode, topic: topicCode, exercise: exerciseCode } = req.params;
+    const { subject: subjectCode, topic: topicCode } = req.params;
+    const exerciseCode = req.params.exercise.trim();
 
     const subDoc = await Subject.findOne({ code: subjectCode, status: 'published', isActive: { $ne: false } });
     const topicDoc = await Topic.findOne({ subjectId: subDoc?._id, topicCode, status: 'published' });
@@ -145,7 +146,7 @@ exports.getExerciseContent = async (req, res, next) => {
 
     const { subjectId, topicId, _id: exerciseId } = exerciseDoc;
 
-    const [objectives, notes, videos, flashcards, questions] = await Promise.all([
+    const [objectives, notes, videos, flashcards, papers] = await Promise.all([
       SyllabusObjective.find({ subjectId, topicId, exerciseId, status: 'published' }).sort('order objectiveNumber').lean(),
       SyllabusNote.find({ subjectId, topicId, exerciseId, status: 'published' }).sort('order title').lean(),
       SyllabusVideo.find({ subjectId, topicId, exerciseId, status: 'published' }).sort('order title').lean(),
@@ -190,7 +191,7 @@ exports.getExerciseContent = async (req, res, next) => {
       notes,
       videos,
       flashcards,
-      questions,
+      papers,
     });
   } catch (err) {
     next(err);
