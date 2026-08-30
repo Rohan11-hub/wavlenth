@@ -46,7 +46,21 @@
           <p class="eyebrow">Admin CMS</p>
           <h1 id="viewTitle">Dashboard</h1>
         </div>
-        <div id="notice" role="status"></div>
+        <div style="display:flex;align-items:center;gap:12px">
+          <button id="cmsThemeToggle" style="
+            border:1px solid var(--a-line);
+            background:var(--a-card);
+            color:var(--a-ink);
+            font-family:var(--font-mono,monospace);
+            font-size:11px;
+            letter-spacing:0.06em;
+            padding:7px 13px;
+            border-radius:7px;
+            cursor:pointer;
+            transition:0.18s;
+          ">☀ LIGHT</button>
+          <div id="notice" role="status"></div>
+        </div>
       </header>
       <section class="main-content" id="app"></section>
     </main>

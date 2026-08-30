@@ -1,4 +1,4 @@
-/* Wavelength Admin — dark mode, matching the student app palette. */
+/* Wavelength Admin — dark mode by default, matches student app palette. */
 :root {
   --a-bg: #1a1a1a;
   --a-paper: #252525;
@@ -6,9 +6,22 @@
   --a-ink: #f0f0f0;
   --a-muted: #888;
   --a-line: #333;
-  --a-accent: #a0a0a0;
-  --a-accent-soft: rgba(160, 160, 160, 0.08);
+  --a-accent: #d4af37;
+  --a-accent-soft: rgba(212, 175, 55, 0.1);
   --a-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+}
+
+/* Light mode override */
+[data-theme="light"] {
+  --a-bg: #f5f5f3;
+  --a-paper: #ffffff;
+  --a-card: #eeeeec;
+  --a-ink: #1a1a1a;
+  --a-muted: #666;
+  --a-line: #e0e0e0;
+  --a-accent: #b8922a;
+  --a-accent-soft: rgba(184, 146, 42, 0.1);
+  --a-shadow: 0 14px 36px rgba(0, 0, 0, 0.07);
 }
 .admin-body {
   margin: 0;
@@ -113,7 +126,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(26, 26, 26, 0.9);
+  background: color-mix(in srgb, var(--a-bg) 90%, transparent);
   border-bottom: 1px solid var(--a-line);
   backdrop-filter: blur(14px);
   position: sticky;
@@ -267,7 +280,7 @@ table {
 th {
   padding: 13px 17px;
   color: var(--a-muted);
-  background: #2a2a2a;
+  background: var(--a-card);
   border-bottom: 1px solid var(--a-line);
   font-family: var(--font-mono);
   font-size: 10px;
@@ -370,10 +383,11 @@ td b {
   background: var(--a-accent);
   border-color: var(--a-accent);
   color: #1a1a1a;
+  font-weight: 700;
 }
 .btn-primary:hover {
-  background: #c0c0c0;
-  border-color: #c0c0c0;
+  opacity: 0.88;
+  transform: translateY(-1px);
 }
 .btn-quiet {
   padding-left: 0;

@@ -2,6 +2,27 @@ const token = localStorage.getItem("wavelength_token");
 const user = JSON.parse(localStorage.getItem("wavelength_user") || "null");
 if (!token || !user || user.role !== "admin")
   location.href = "admin-login.html";
+
+// ── CMS Theme Toggle ─────────────────────────────────────
+(function initCmsTheme() {
+  const saved = localStorage.getItem("cms_theme") || "dark";
+  document.body.dataset.theme = saved === "light" ? "light" : "";
+  document.addEventListener("DOMContentLoaded", () => {
+    const btn = document.getElementById("cmsThemeToggle");
+    if (!btn) return;
+    const update = () => {
+      const isLight = document.body.dataset.theme === "light";
+      btn.textContent = isLight ? "🌙 DARK" : "☀ LIGHT";
+    };
+    update();
+    btn.addEventListener("click", () => {
+      const isLight = document.body.dataset.theme === "light";
+      document.body.dataset.theme = isLight ? "" : "light";
+      localStorage.setItem("cms_theme", isLight ? "dark" : "light");
+      update();
+    });
+  });
+})();
 const API =
   location.hostname === "localhost" ||
   location.hostname === "127.0.0.1" ||
