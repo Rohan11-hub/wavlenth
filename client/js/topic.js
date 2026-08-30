@@ -54,6 +54,7 @@ function renderTopic(data) {
   }
 
   exercises.forEach((exercise, index) => {
+    const colour = subject.color || "#E11D74";
     const row = document.createElement("a");
     row.className = "topic-row";
     row.href = `exercise.html?code=${encodeURIComponent(subjectCode)}&topic=${encodeURIComponent(topicCode)}&exercise=${encodeURIComponent(exercise.exerciseCode)}`;
@@ -66,9 +67,11 @@ function renderTopic(data) {
         </div>
       </div>
       <div class="topic-row-bar">
-        <div class="topic-row-bar-fill" style="width: 0%"></div>
+        <div class="topic-row-bar-fill" style="width: 0%; background: ${colour}"></div>
       </div>
     `;
+    row.addEventListener("mouseenter", () => (row.style.borderColor = colour));
+    row.addEventListener("mouseleave", () => (row.style.borderColor = ""));
     list.appendChild(row);
   });
 }
