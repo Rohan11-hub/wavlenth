@@ -36,6 +36,14 @@ async function validateExerciseHierarchy({ subjectId, topicId, exerciseId }) {
   }
 }
 
+async function validateSubjectHierarchy({ subjectId }) {
+  if (!validId(subjectId)) throw new Error('A valid subject is required.');
+  const subject = await Subject.findById(subjectId);
+  if (!subject) {
+    throw new Error('The selected subject does not exist.');
+  }
+}
+
 async function createResource(req, res, next, Model, type, fields, validate) {
   try {
     const data = pick(req.body, fields);
@@ -222,16 +230,16 @@ for (const [route, Model] of Object.entries(CONTENT)) {
   exports[`delete${capital}`] = (req, res, next) => deleteResource(req, res, next, Model, singular);
 }
 
-const paperFields = ['subjectId', 'topicId', 'exerciseId', 'paperName', 'questionPaperLink', 'markingSchemeLink', 'order', 'status'];
+const paperFields = ['subjectId', 'paperName', 'questionPaperLink', 'markingSchemeLink', 'order', 'status'];
 exports.getPapers = async (req, res, next) => {
   try {
-    res.json({ success: true, data: await SyllabusExercise.find(pick(req.query, ['subjectId', 'topicId', 'exerciseId'])).sort('order -createdAt').lean() });
+    res.json({ success: true, data: await SyllabusExercise.find(pick(req.query, ['subjectId'])).sort('order -createdAt').lean() });
   } catch (err) {
     next(err);
   }
 };
-exports.createPaper = (req, res, next) => createResource(req, res, next, SyllabusExercise, 'paper', paperFields, validateExerciseHierarchy);
-exports.updatePaper = (req, res, next) => updateResource(req, res, next, SyllabusExercise, 'paper', paperFields, validateExerciseHierarchy);
+exports.createPaper = (req, res, next) => createResource(req, res, next, SyllabusExercise, 'paper', paperFields, validateSubjectHierarchy);
+exports.updatePaper = (req, res, next) => updateResource(req, res, next, SyllabusExercise, 'paper', paperFields, validateSubjectHierarchy);
 exports.deletePaper = (req, res, next) => deleteResource(req, res, next, SyllabusExercise, 'paper');
 
 exports.bulkImportFlashcards = async (req, res, next) => {

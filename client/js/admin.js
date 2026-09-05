@@ -211,7 +211,9 @@ async function content(kind) {
     `<div class="list-bar"><p class="muted">All content must belong to an exercise.</p><button class="btn btn-primary" onclick="newItem('${singular}')">Add ${singular}</button></div>` +
     (isObjectives
       ? table(["Objective", "Exercise", "Status", ""], data.map((o) => `<tr><td><b>${o.objectiveNumber}. ${esc(o.objectiveText)}</b><small>${esc(o.section)}</small></td><td>${esc(exerciseLabel(o.exerciseId))}</td><td>${tag(o.status)}</td><td><button class="link-btn" onclick="editItem('objective','${o._id}')">Edit</button></td></tr>`).join(""))
-      : table(["Item", "Exercise", "Order", "Status", ""], data.map((i) => `<tr><td><b>${esc(i.title || i.paperName || i.paper)}</b></td><td>${esc(exerciseLabel(i.exerciseId))}</td><td>${i.order ?? 0}</td><td>${tag(i.status)}</td><td><button class="link-btn" onclick="editItem('${singular}','${i._id}')">Edit</button></td></tr>`).join("")));
+      : kind === "papers"
+        ? table(["Paper", "Subject", "Order", "Status", ""], data.map((i) => `<tr><td><b>${esc(i.paperName)}</b></td><td>${esc(subjectName(i.subjectId))}</td><td>${i.order ?? 0}</td><td>${tag(i.status)}</td><td><button class="link-btn" onclick="editItem('${singular}','${i._id}')">Edit</button></td></tr>`).join(""))
+        : table(["Item", "Exercise", "Order", "Status", ""], data.map((i) => `<tr><td><b>${esc(i.title || i.paper)}</b></td><td>${esc(exerciseLabel(i.exerciseId))}</td><td>${i.order ?? 0}</td><td>${tag(i.status)}</td><td><button class="link-btn" onclick="editItem('${singular}','${i._id}')">Edit</button></td></tr>`).join("")));
 }
 async function students() {
   const d = (await api("/admin/users")).data;
@@ -407,7 +409,11 @@ function editor(kind, item = {}) {
       field("Display order", "order", item.order || 0, "number") +
       status;
   if (["note", "video", "flashcard", "paper"].includes(kind)) {
-    fields = hierarchyFields(item);
+    if (kind === "paper") {
+      fields = `<label>Subject${select("subjectId", state.subjects, (s) => s.name, item.subjectId)}</label>`;
+    } else {
+      fields = hierarchyFields(item);
+    }
     if (kind === "note")
       fields +=
         field("Title", "title", item.title, "text", "required") +

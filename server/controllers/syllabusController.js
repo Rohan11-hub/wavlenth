@@ -61,12 +61,15 @@ exports.getSubjectDetail = async (req, res, next) => {
       exerciseCount: (exercisesByTopic.get(String(topic._id)) || []).length,
     }));
 
+    const papers = await SyllabusExercise.find({ subjectId: subject._id, status: 'published' }).sort('order -createdAt').lean();
+
     res.status(200).json({
       success: true,
       data: {
         ...subject,
         topics: enrichedTopics,
-        totals: { topics: topics.length, exercises: exercises.length },
+        papers,
+        totals: { topics: topics.length, exercises: exercises.length, papers: papers.length },
       },
     });
   } catch (err) {

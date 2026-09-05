@@ -105,6 +105,18 @@
               </div>
             </section>
 
+            <!-- Past Papers Quick Access -->
+            <section class="past-papers-access" style="margin-bottom: 24px;">
+              <div class="past-papers-card" id="pastPapersCardBtn">
+                <span class="past-papers-icon">📄</span>
+                <div class="past-papers-info">
+                  <h3>Past Papers</h3>
+                  <p id="pastPapersCount">0 papers available</p>
+                </div>
+                <button class="past-papers-btn">View</button>
+              </div>
+            </section>
+
             <!-- Topics List -->
             <section class="topics-section">
               <div class="section-header">
@@ -113,6 +125,21 @@
               </div>
               <div class="topics-list" id="topicsGrid"></div>
             </section>
+          </div>
+
+          <!-- Past Papers View -->
+          <div class="subject-content" id="pastPapersView" style="display: none">
+            <nav class="breadcrumb study-nav">
+              <a href="subjects.html">Subjects</a>
+              <span class="breadcrumb-sep">/</span>
+              <a href="#" id="breadcrumbSubjectPapers">Subject</a>
+              <span class="breadcrumb-sep">/</span>
+              <span class="breadcrumb-current">Past Papers</span>
+            </nav>
+            <div class="section-header">
+              <h2 class="section-heading">Past Papers</h2>
+            </div>
+            <div class="papers-grid" id="papersGrid"></div>
           </div>
         </main>
       </div>

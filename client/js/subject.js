@@ -8,6 +8,21 @@ class SubjectPage {
     this.subjectCode = null;
     this.subjectData = null;
     this.init();
+    this.setupListeners();
+  }
+
+  setupListeners() {
+    const cardBtn = document.getElementById("pastPapersCardBtn");
+    if (cardBtn) {
+      cardBtn.addEventListener("click", () => this.toggleView("papers"));
+    }
+    const breadcrumbBack = document.getElementById("breadcrumbSubjectPapers");
+    if (breadcrumbBack) {
+      breadcrumbBack.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.toggleView("subject");
+      });
+    }
   }
 
   init() {
@@ -56,6 +71,7 @@ class SubjectPage {
 
     const data = this.subjectData;
     const topics = data.topics || [];
+    const papers = data.papers || [];
     const progress = 0;
     const colour = data.color || "#E11D74";
 
@@ -71,7 +87,25 @@ class SubjectPage {
 
     document.getElementById("topicCount").textContent =
       `${topics.length} topic${topics.length === 1 ? "" : "s"}`;
+      
+    document.getElementById("pastPapersCount").textContent =
+      `${papers.length} paper${papers.length === 1 ? "" : "s"} available`;
+
+    document.getElementById("breadcrumbSubject").textContent = data.name;
+    document.getElementById("breadcrumbSubjectPapers").textContent = data.name;
+
     this.renderTopics(topics);
+    this.renderPapers(papers);
+  }
+
+  toggleView(view) {
+    if (view === "papers") {
+      document.getElementById("subjectContent").style.display = "none";
+      document.getElementById("pastPapersView").style.display = "block";
+    } else {
+      document.getElementById("pastPapersView").style.display = "none";
+      document.getElementById("subjectContent").style.display = "block";
+    }
   }
 
   renderTopics(topics) {
@@ -106,6 +140,40 @@ class SubjectPage {
       row.addEventListener("mouseenter", () => row.style.borderColor = colour);
       row.addEventListener("mouseleave", () => row.style.borderColor = "");
       list.appendChild(row);
+    });
+  }
+
+  renderPapers(papers) {
+    const list = document.getElementById("papersGrid");
+    list.innerHTML = "";
+
+    if (!papers.length) {
+      list.innerHTML = '<p class="muted">No past papers available yet.</p>';
+      return;
+    }
+
+    papers.forEach((paper) => {
+      const card = document.createElement("div");
+      card.className = "paper-card";
+      const colour = this.subjectData.color || "#E11D74";
+      
+      card.innerHTML = `
+        <h3 class="paper-name">${escHtml(paper.paperName)}</h3>
+        <div class="paper-links">
+          <div class="paper-link-item">
+            <span class="paper-link-label">Question Paper</span>
+            <a href="${escHtml(paper.questionPaperLink)}" target="_blank" rel="noopener noreferrer" class="paper-link">${escHtml(paper.paperName)}</a>
+          </div>
+          <div class="paper-link-item">
+            <span class="paper-link-label">Marking Scheme</span>
+            <a href="${escHtml(paper.markingSchemeLink)}" target="_blank" rel="noopener noreferrer" class="paper-link">${escHtml(paper.paperName)}</a>
+          </div>
+        </div>
+      `;
+      // Hover border color
+      card.addEventListener("mouseenter", () => card.style.borderColor = colour);
+      card.addEventListener("mouseleave", () => card.style.borderColor = "");
+      list.appendChild(card);
     });
   }
 

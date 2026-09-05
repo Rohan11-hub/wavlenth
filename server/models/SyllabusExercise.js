@@ -4,8 +4,8 @@ const mongoose = require('mongoose');
 const syllabusExerciseSchema = new mongoose.Schema(
   {
     subjectId: { type: mongoose.Schema.Types.ObjectId, ref: 'Subject', required: true, index: true },
-    topicId: { type: mongoose.Schema.Types.ObjectId, ref: 'Topic', required: true, index: true },
-    exerciseId: { type: mongoose.Schema.Types.ObjectId, ref: 'Exercise', required: true, index: true },
+    topicId: { type: mongoose.Schema.Types.ObjectId, ref: 'Topic', index: true },
+    exerciseId: { type: mongoose.Schema.Types.ObjectId, ref: 'Exercise', index: true },
     paperName: { type: String, required: true },
     questionPaperLink: { type: String, required: true },
     markingSchemeLink: { type: String, required: true },
