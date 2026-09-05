@@ -120,6 +120,7 @@
               <button class="tab-btn" data-tab="notes">Notes</button>
               <button class="tab-btn" data-tab="videos">Videos</button>
               <button class="tab-btn" data-tab="flashcards">Flashcards</button>
+              <button class="tab-btn" data-tab="papers">Papers</button>
               <button class="tab-btn" data-tab="ai-help">AI Help</button>
             </nav>
 
@@ -151,11 +152,11 @@
                     </button>
                   </div>
                   <div class="overview-card">
-                    <span class="overview-icon">✅</span>
-                    <h3>Checklist</h3>
-                    <p class="overview-count" id="overviewObjectivesCount">0</p>
-                    <button class="overview-btn" data-tab="checklist">
-                      View
+                    <span class="overview-icon">📄</span>
+                    <h3>Papers</h3>
+                    <p class="overview-count" id="overviewPapersCount">0</p>
+                    <button class="overview-btn" data-tab="papers">
+                      View Papers
                     </button>
                   </div>
                 </div>
@@ -171,6 +172,9 @@
               </div>
               <div class="tab-panel" id="tab-flashcards">
                 <div id="flashcardsContainer" class="flashcards-study"></div>
+              </div>
+              <div class="tab-panel" id="tab-papers">
+                <div id="papersContainer" class="content-list"></div>
               </div>
               <div class="tab-panel" id="tab-ai-help">
                 <div class="ai-chat-container">

@@ -94,14 +94,11 @@ class ExercisePage {
       flashcards?.length || 0;
     document.getElementById("overviewPapersCount").textContent =
       papers?.length || 0;
-    document.getElementById("overviewObjectivesCount").textContent =
-      objectives?.length || 0;
     [
       "overviewNotesCount",
       "overviewVideosCount",
       "overviewFlashcardsCount",
       "overviewPapersCount",
-      "overviewObjectivesCount",
     ].forEach((id) => {
       document.getElementById(id).style.color = color;
     });
