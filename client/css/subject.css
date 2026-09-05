@@ -309,7 +309,8 @@
 
 .paper-card {
   background: var(--card, #252525);
-  border: 2px solid var(--border, #3a3a3a);
+  border: 1px solid var(--border, #3a3a3a);
+  border-left: 4px solid var(--accent-subjects);
   border-radius: 12px;
   padding: 20px;
   transition: all 0.3s ease;
@@ -328,7 +329,7 @@
   font-family: "Bebas Neue", sans-serif;
   font-size: 24px;
   letter-spacing: 0.5px;
-  color: var(--text, #ffffff);
+  color: var(--accent-subjects);
   margin: 0;
   border-bottom: 1px solid var(--border, #3a3a3a);
   padding-bottom: 12px;

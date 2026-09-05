@@ -437,19 +437,19 @@ function editor(kind, item = {}) {
       fields +=
         field("Paper Name", "paperName", item.paperName, "text", "required") +
         field(
-          "Question Paper Link",
+          "Question Paper PDF",
           "questionPaperLink",
-          item.questionPaperLink,
-          "url",
-          "required",
-        ) +
+          "",
+          "file",
+          `accept="application/pdf" ${item.questionPaperLink ? "" : "required"}`,
+        ) + (item.questionPaperLink ? `<p class="muted" style="margin-top:-10px;margin-bottom:15px">Current: <a href="${esc(item.questionPaperLink)}" target="_blank">View File</a></p>` : "") +
         field(
-          "Marking Scheme Link",
+          "Marking Scheme PDF",
           "markingSchemeLink",
-          item.markingSchemeLink,
-          "url",
-          "required",
-        ) +
+          "",
+          "file",
+          `accept="application/pdf" ${item.markingSchemeLink ? "" : "required"}`,
+        ) + (item.markingSchemeLink ? `<p class="muted" style="margin-top:-10px;margin-bottom:15px">Current: <a href="${esc(item.markingSchemeLink)}" target="_blank">View File</a></p>` : "") +
         field("Display order", "order", item.order || 0, "number") +
         status;
     else
@@ -467,13 +467,51 @@ function editor(kind, item = {}) {
       );
   document.getElementById("editorForm").onsubmit = async (e) => {
     e.preventDefault();
-    const payload = Object.fromEntries(new FormData(e.currentTarget));
-    ["order", "objectiveNumber", "marks", "xpReward"].forEach((k) => {
-      if (payload[k] !== undefined && payload[k] !== "")
-        payload[k] = Number(payload[k]);
-    });
-    const route = kind === "paper" ? "papers" : plural(kind);
+    const formEl = e.currentTarget;
+    const payload = Object.fromEntries(new FormData(formEl));
+    
     try {
+      // Handle file uploads for papers
+      if (kind === "paper") {
+        const qpFile = formEl.questionPaperLink?.files?.[0];
+        if (qpFile) {
+          const formData = new FormData();
+          formData.append("pdf", qpFile);
+          const res = await fetch(`${API}/admin/upload`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+            body: formData
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.message || "Failed to upload question paper");
+          payload.questionPaperLink = data.url;
+        } else if (item.questionPaperLink) {
+          payload.questionPaperLink = item.questionPaperLink;
+        }
+
+        const msFile = formEl.markingSchemeLink?.files?.[0];
+        if (msFile) {
+          const formData = new FormData();
+          formData.append("pdf", msFile);
+          const res = await fetch(`${API}/admin/upload`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${token}` },
+            body: formData
+          });
+          const data = await res.json();
+          if (!res.ok || !data.success) throw new Error(data.message || "Failed to upload marking scheme");
+          payload.markingSchemeLink = data.url;
+        } else if (item.markingSchemeLink) {
+          payload.markingSchemeLink = item.markingSchemeLink;
+        }
+      }
+
+      ["order", "objectiveNumber", "marks", "xpReward"].forEach((k) => {
+        if (payload[k] !== undefined && payload[k] !== "")
+          payload[k] = Number(payload[k]);
+      });
+      const route = kind === "paper" ? "papers" : plural(kind);
+      
       await api(`/admin/${route}${edit ? `/${item._id}` : ""}`, {
         method: edit ? "PUT" : "POST",
         body: JSON.stringify(payload),
