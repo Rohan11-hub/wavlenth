@@ -180,9 +180,11 @@ class SubjectPage {
   showError(msg) {
     document.getElementById("loadingState").style.display = "none";
     document.getElementById("errorState").style.display = "flex";
-    // Show diagnostic message
+    // Show diagnostic message if available
+    const h2 = document.querySelector("#errorState h2");
     const p = document.querySelector("#errorState p");
-    if (p && msg) p.textContent = msg;
+    if (h2 && msg) h2.textContent = msg;
+    if (p && msg) p.textContent = "";
   }
 }
 
