@@ -61,7 +61,7 @@ class SubjectPage {
       this.render();
     } catch (error) {
       console.error("Error loading subject:", error);
-      this.showError();
+      this.showError(error.message);
     }
   }
 
@@ -177,9 +177,12 @@ class SubjectPage {
     });
   }
 
-  showError() {
+  showError(msg) {
     document.getElementById("loadingState").style.display = "none";
     document.getElementById("errorState").style.display = "flex";
+    // Show diagnostic message
+    const p = document.querySelector("#errorState p");
+    if (p && msg) p.textContent = msg;
   }
 }
 
