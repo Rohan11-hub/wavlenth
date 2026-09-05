@@ -42,7 +42,8 @@ exports.getTree = async (req, res, next) => {
 
 exports.getSubjectDetail = async (req, res, next) => {
   try {
-    const subject = await Subject.findOne({ code: req.params.code, status: 'published', isActive: { $ne: false } }).lean();
+    const code = req.params.code.trim();
+    const subject = await Subject.findOne({ code, status: 'published', isActive: { $ne: false } }).lean();
     if (!subject) return res.status(404).json({ success: false, message: 'Subject not found.' });
 
     const topics = await Topic.find({ subjectId: subject._id, status: 'published' }).sort('order topicCode').lean();
