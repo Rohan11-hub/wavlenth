@@ -43,28 +43,15 @@ exports.getTree = async (req, res, next) => {
 exports.getSubjectDetail = async (req, res, next) => {
   try {
     const code = req.params.code.trim();
-    console.log('[getSubjectDetail] Looking up code:', JSON.stringify(code));
-    // Try published first
-    let subject = await Subject.findOne({ code, status: 'published', isActive: { $ne: false } }).lean();
-    console.log('[getSubjectDetail] Published match:', subject ? subject.name : 'NONE');
-    // Fallback: find any subject with this code to debug
+    // Try case-insensitive published first
+    let subject = await Subject.findOne({ 
+      code: { $regex: new RegExp(`^${code}$`, 'i') }, 
+      status: 'published', 
+      isActive: { $ne: false } 
+    }).lean();
+
     if (!subject) {
-      const anySubject = await Subject.findOne({ code }).lean();
-      if (anySubject) {
-        console.log('[getSubjectDetail] Found unpublished:', anySubject.name, 'status:', anySubject.status);
-        return res.status(404).json({ success: false, message: `Subject found but not published. Status: ${anySubject.status}, isActive: ${anySubject.isActive}, code stored: "${anySubject.code}" (${anySubject.code.length} chars)` });
-      }
-      // Try case-insensitive
-      const caseInsensitive = await Subject.findOne({ code: { $regex: new RegExp(`^${code}$`, 'i') } }).lean();
-      if (caseInsensitive) {
-        console.log('[getSubjectDetail] Found case mismatch:', caseInsensitive.code, 'vs', code);
-        return res.status(404).json({ success: false, message: `Subject found with different case. DB code: "${caseInsensitive.code}", URL code: "${code}", status: ${caseInsensitive.status}` });
-      }
-      console.log('[getSubjectDetail] No subject found at all for code:', JSON.stringify(code));
-      // List all subject codes to help debug
-      const allSubjects = await Subject.find({}, 'name code status').lean();
-      console.log('[getSubjectDetail] All subjects in DB:', allSubjects.map(s => `${s.name}(${s.code}/${s.status})`));
-      return res.status(404).json({ success: false, message: `No subject with code: "${code}". All DB codes: ${allSubjects.map(s=>s.code).join(', ')}` });
+      return res.status(404).json({ success: false, message: 'Subject not found.' });
     }
 
     const topics = await Topic.find({ subjectId: subject._id, status: 'published' }).sort('order topicCode').lean();

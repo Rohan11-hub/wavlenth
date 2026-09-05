@@ -85,14 +85,21 @@ class SubjectPage {
     barFill.style.width = `${progress}%`;
     barFill.style.background = colour;
 
-    document.getElementById("topicCount").textContent =
-      `${topics.length} topic${topics.length === 1 ? "" : "s"}`;
+    const topicCountEl = document.getElementById("topicCount");
+    if (topicCountEl) {
+      topicCountEl.textContent = `${topics.length} topic${topics.length === 1 ? "" : "s"}`;
+    }
       
-    document.getElementById("pastPapersCount").textContent =
-      `${papers.length} paper${papers.length === 1 ? "" : "s"} available`;
+    const pastPapersCountEl = document.getElementById("pastPapersCount");
+    if (pastPapersCountEl) {
+      pastPapersCountEl.textContent = `${papers.length} paper${papers.length === 1 ? "" : "s"} available`;
+    }
 
-    document.getElementById("breadcrumbSubject").textContent = data.name;
-    document.getElementById("breadcrumbSubjectPapers").textContent = data.name;
+    const breadcrumbSubjectEl = document.getElementById("breadcrumbSubject");
+    if (breadcrumbSubjectEl) breadcrumbSubjectEl.textContent = data.name;
+    
+    const breadcrumbSubjectPapersEl = document.getElementById("breadcrumbSubjectPapers");
+    if (breadcrumbSubjectPapersEl) breadcrumbSubjectPapersEl.textContent = data.name;
 
     this.renderTopics(topics);
     this.renderPapers(papers);
