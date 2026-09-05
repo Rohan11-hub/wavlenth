@@ -207,7 +207,7 @@ for (const [route, Model] of Object.entries(CONTENT)) {
     ? ['subjectId', 'topicId', 'exerciseId', 'title', 'content', 'order', 'status']
     : route === 'videos'
       ? ['subjectId', 'topicId', 'exerciseId', 'title', 'videoURL', 'description', 'order', 'status']
-      : ['subjectId', 'topicId', 'exerciseId', 'paper', 'answer', 'order', 'status'];
+      : ['subjectId', 'topicId', 'exerciseId', 'question', 'answer', 'order', 'status'];
   const singular = route.slice(0, -1);
   const capital = singular[0].toUpperCase() + singular.slice(1);
   exports[`get${capital}s`] = async (req, res, next) => {
@@ -240,8 +240,8 @@ exports.bulkImportFlashcards = async (req, res, next) => {
     const { subjectId, topicId, exerciseId, rawText, status = 'draft' } = req.body;
     if (typeof rawText !== 'string') return fail(res, 'Flashcard text is required.');
     const cards = [...rawText.matchAll(/(?:^|\n)Q:\s*([\s\S]*?)\nA:\s*([\s\S]*?)(?=\nQ:|$)/g)]
-      .map((m) => ({ paper: m[1].trim(), answer: m[2].trim() }))
-      .filter((c) => c.paper && c.answer);
+      .map((m) => ({ question: m[1].trim(), answer: m[2].trim() }))
+      .filter((c) => c.question && c.answer);
     if (!cards.length) return fail(res, 'Use one Q: and A: pair per flashcard.');
     const docs = await SyllabusFlashcard.insertMany(cards.map((card, order) => ({ ...card, subjectId, topicId, exerciseId, order, status })));
     await log(req, 'bulk_imported', 'flashcard', docs[0], { count: docs.length });
