@@ -425,7 +425,7 @@ function editor(kind, item = {}) {
         field("Description", "description", item.description, "textarea");
     if (kind === "flashcard")
       fields +=
-        field("Question", "paper", item.paper, "textarea", "required") +
+        field("Question", "question", item.question, "textarea", "required") +
         field("Answer", "answer", item.answer, "textarea", "required");
     if (kind === "paper")
       fields +=
