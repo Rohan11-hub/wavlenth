@@ -87,6 +87,14 @@ const userSchema = new mongoose.Schema(
     bookmarkedNotes: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Topic' }],
     completedObjectives: [{ type: mongoose.Schema.Types.ObjectId, ref: 'SyllabusObjective' }],
 
+    // Tracks which individual notes/videos/flashcards/papers the user has marked "done"
+    completedContent: [
+      {
+        itemId: { type: mongoose.Schema.Types.ObjectId, required: true },
+        itemType: { type: String, enum: ['note', 'video', 'flashcard', 'paper'], required: true },
+      },
+    ],
+
     // ── Flashcards & Practice ────────────────────────────────
     flashcards: [
       {

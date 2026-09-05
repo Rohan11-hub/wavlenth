@@ -301,6 +301,42 @@ function hierarchyFields(item) {
     item.exerciseId,
   )}</label>`;
 }
+function emojiPickerField(current = "📚") {
+  const EMOJIS = [
+    "📚","📖","📝","✏️","🖊️","📓","📒","📔","📃","📄","📑","📊","📈","📉",
+    "🔬","🔭","⚗️","🧪","🧫","🧬","💡","🔋","🔌","💻","🖥️","🖨️","⌨️",
+    "🧮","📐","📏","🗂️","🗃️","📂","📁","🗄️","📌","📍","🖇️","📎","✂️",
+    "🎓","🏫","🏛️","🎒","🏆","🥇","⭐","🌟","💫","✨","🔥","💎","🧠",
+    "⚛️","🔑","🗝️","🎯","🎲","♟️","🧩","🌐","🗺️","🧭","⏱️","⏰","🕐",
+  ];
+  const val = EMOJIS.includes(current) ? current : (current || "📚");
+  const rows = [];
+  for (let i = 0; i < EMOJIS.length; i += 8) {
+    rows.push(`<div class="emoji-row">${EMOJIS.slice(i, i + 8).map(e =>
+      `<button type="button" class="emoji-opt${e === val ? " selected" : ""}" onclick="pickEmoji(this,'${e}')">${e}</button>`
+    ).join("")}</div>`);
+  }
+  return `<label>Icon (emoji)
+    <div class="emoji-picker-wrap">
+      <button type="button" class="emoji-preview-btn" id="emojiToggleBtn" onclick="toggleEmojiPicker()">${val}</button>
+      <input type="hidden" name="icon" id="emojiHiddenInput" value="${esc(val)}">
+      <div class="emoji-dropdown" id="emojiDropdown" style="display:none;">
+        <div class="emoji-grid">${rows.join("")}</div>
+      </div>
+    </div>
+  </label>`;
+}
+window.toggleEmojiPicker = () => {
+  const d = document.getElementById("emojiDropdown");
+  if (d) d.style.display = d.style.display === "none" ? "block" : "none";
+};
+window.pickEmoji = (btn, emoji) => {
+  document.getElementById("emojiHiddenInput").value = emoji;
+  document.getElementById("emojiToggleBtn").textContent = emoji;
+  document.querySelectorAll(".emoji-opt").forEach(b => b.classList.remove("selected"));
+  btn.classList.add("selected");
+  document.getElementById("emojiDropdown").style.display = "none";
+};
 function editor(kind, item = {}) {
   const edit = !!item._id;
   const status = `<label>Status<select name="status"><option value="draft" ${item.status !== "published" ? "selected" : ""}>Draft</option><option value="published" ${item.status === "published" ? "selected" : ""}>Published</option></select></label>`;
@@ -311,7 +347,7 @@ function editor(kind, item = {}) {
       field("Code", "code", item.code, "text", "required") +
       field("Description", "description", item.description, "textarea") +
       field("Accent colour", "color", item.color || "#E11D74", "color") +
-      field("Icon", "icon", item.icon || "book") +
+      emojiPickerField(item.icon) +
       field("Display order", "order", item.order || 0, "number") +
       status;
   if (kind === "topic")

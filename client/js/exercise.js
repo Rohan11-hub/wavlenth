@@ -9,6 +9,7 @@ class ExercisePage {
     this.flashcards = [];
     this.flashcardIndex = 0;
     this.flashcardFlipped = false;
+    this.accentColor = "#E11D74";
     this.init();
   }
 
@@ -34,7 +35,8 @@ class ExercisePage {
       if (!res.ok || !data.success)
         throw new Error(data.message || "Exercise not found");
       this.payload = data;
-      applySubjectAccent(data.subject?.color);
+      this.accentColor = data.subject?.color || "#E11D74";
+      applySubjectAccent(this.accentColor);
       this.render();
     } catch (err) {
       console.error("[Exercise]", err);
@@ -56,7 +58,7 @@ class ExercisePage {
       flashcards,
       papers,
     } = this.payload;
-    const color = subject.color || "#E11D74";
+    const color = this.accentColor;
     const progress = exercise.progress || 0;
 
     document.title = `${exercise.title} — ${topic.title} — Wavelength`;
@@ -106,39 +108,140 @@ class ExercisePage {
     document.getElementById("aiExerciseName").textContent = exercise.title;
 
     this.renderChecklist(objectives, color);
-    this.renderNotes(notes);
-    this.renderVideos(videos);
+    this.renderNotes(notes, color);
+    this.renderVideos(videos, color);
     this.renderFlashcards(flashcards, color);
     this.renderPapers(papers, color);
     this.themeColors(color);
   }
 
+  // ── Done-circle button ──────────────────────────────────────────────────
+  makeDoneBtn(item, itemType, color) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = `content-done-btn${item.done ? " is-done" : ""}`;
+    btn.title = item.done ? "Mark as not done" : "Mark as done";
+    btn.style.setProperty("--done-color", color);
+    const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="8 12 11 15 16 9"/></svg>`;
+    const circleSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/></svg>`;
+    btn.innerHTML = item.done ? checkSvg : circleSvg;
+    btn.addEventListener("click", async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/syllabus/content-done`, {
+          method: "POST",
+          headers: { Authorization: `Bearer ${getAuthToken()}`, "Content-Type": "application/json" },
+          body: JSON.stringify({ itemId: item._id, itemType }),
+        });
+        const data = await res.json();
+        if (!data.success) return;
+        item.done = data.done;
+        btn.className = `content-done-btn${item.done ? " is-done" : ""}`;
+        btn.title = item.done ? "Mark as not done" : "Mark as done";
+        btn.innerHTML = item.done ? checkSvg : circleSvg;
+      } catch (err) {
+        console.error("[Done toggle]", err);
+      }
+    });
+    return btn;
+  }
+
+  // ── Notes ───────────────────────────────────────────────────────────────
+  renderNotes(notes, color) {
+    const container = document.getElementById("notesContainer");
+    if (!notes.length) { container.innerHTML = '<p class="muted">No notes published yet.</p>'; return; }
+    container.innerHTML = "";
+    notes.forEach((note, i) => {
+      const article = document.createElement("article");
+      article.className = "content-card";
+      const header = document.createElement("div");
+      header.className = "content-card-header";
+      const num = document.createElement("span");
+      num.className = "content-number";
+      num.style.color = color;
+      num.textContent = String(i + 1).padStart(2, "0");
+      const title = document.createElement("h3");
+      title.textContent = note.title;
+      header.appendChild(num);
+      header.appendChild(title);
+      header.appendChild(this.makeDoneBtn(note, "note", color));
+      const body = document.createElement("div");
+      body.className = "note-body";
+      body.innerHTML = escHtml(note.content).replace(/\n/g, "<br>");
+      article.appendChild(header);
+      article.appendChild(body);
+      container.appendChild(article);
+    });
+  }
+
+  // ── Videos ──────────────────────────────────────────────────────────────
+  renderVideos(videos, color) {
+    const container = document.getElementById("videosContainer");
+    if (!videos.length) { container.innerHTML = '<p class="muted">No videos published yet.</p>'; return; }
+    container.innerHTML = "";
+    videos.forEach((video, i) => {
+      const article = document.createElement("article");
+      article.className = "content-card";
+      const header = document.createElement("div");
+      header.className = "content-card-header";
+      const num = document.createElement("span");
+      num.className = "content-number";
+      num.style.color = color;
+      num.textContent = String(i + 1).padStart(2, "0");
+      const title = document.createElement("h3");
+      title.textContent = video.title;
+      header.appendChild(num);
+      header.appendChild(title);
+      header.appendChild(this.makeDoneBtn(video, "video", color));
+      article.appendChild(header);
+      const embed = toEmbedUrl(video.videoURL);
+      if (embed) {
+        const wrap = document.createElement("div");
+        wrap.className = "video-embed";
+        wrap.innerHTML = `<iframe src="${escHtml(embed)}" title="${escHtml(video.title)}" allowfullscreen loading="lazy"></iframe>`;
+        article.appendChild(wrap);
+      } else {
+        const link = document.createElement("a");
+        link.href = video.videoURL; link.target = "_blank"; link.rel = "noopener"; link.textContent = "Open video";
+        article.appendChild(link);
+      }
+      container.appendChild(article);
+    });
+  }
+
+  // ── Past Papers ─────────────────────────────────────────────────────────
   renderPapers(papers, color) {
     const container = document.getElementById("papersContainer");
     if (!container) return;
-    if (!papers || !papers.length) {
-      container.innerHTML = '<p class="muted">No papers published yet.</p>';
-      return;
-    }
-    container.innerHTML = papers
-      .map(
-        (p) => `
-      <article class="content-card">
-        <h3>${escHtml(p.paperName || p.title)}</h3>
-        <div style="margin-top: 12px; display: flex; gap: 8px;">
-          <a href="${escHtml(p.questionPaperLink)}" target="_blank" class="btn-primary" style="background:${color}; text-decoration: none;">Question Paper</a>
-          <a href="${escHtml(p.markingSchemeLink)}" target="_blank" class="btn-secondary" style="text-decoration: none;">Marking Scheme</a>
-        </div>
-      </article>`,
-      )
-      .join("");
+    if (!papers || !papers.length) { container.innerHTML = '<p class="muted">No papers published yet.</p>'; return; }
+    container.innerHTML = "";
+    papers.forEach((p, i) => {
+      const article = document.createElement("article");
+      article.className = "content-card";
+      const header = document.createElement("div");
+      header.className = "content-card-header";
+      const num = document.createElement("span");
+      num.className = "content-number";
+      num.style.color = color;
+      num.textContent = String(i + 1).padStart(2, "0");
+      const title = document.createElement("h3");
+      title.textContent = p.paperName || p.title;
+      header.appendChild(num);
+      header.appendChild(title);
+      header.appendChild(this.makeDoneBtn(p, "paper", color));
+      const links = document.createElement("div");
+      links.style.cssText = "margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;";
+      links.innerHTML = `<a href="${escHtml(p.questionPaperLink)}" target="_blank" class="btn-primary" style="background:${color};text-decoration:none;">Question Paper</a><a href="${escHtml(p.markingSchemeLink)}" target="_blank" class="btn-secondary" style="text-decoration:none;">Marking Scheme</a>`;
+      article.appendChild(header);
+      article.appendChild(links);
+      container.appendChild(article);
+    });
   }
 
+  // ── Checklist (objectives) ──────────────────────────────────────────────
   renderChecklist(objectives, color) {
     const container = document.getElementById("checklistContainer");
     if (!objectives.length) {
-      container.innerHTML =
-        '<p class="muted">No published objectives for this exercise yet.</p>';
+      container.innerHTML = '<p class="muted">No published objectives for this exercise yet.</p>';
       return;
     }
     const core = objectives.filter((o) => o.section === "Core");
@@ -187,32 +290,7 @@ class ExercisePage {
     container.style.setProperty("--checklist-accent", color);
   }
 
-  renderNotes(notes) {
-    const container = document.getElementById("notesContainer");
-    container.innerHTML = notes.length
-      ? notes
-          .map(
-            (note) =>
-              `<article class="content-card"><h3>${escHtml(note.title)}</h3><div class="note-body">${escHtml(note.content).replace(/\n/g, "<br>")}</div></article>`,
-          )
-          .join("")
-      : '<p class="muted">No notes published yet.</p>';
-  }
-
-  renderVideos(videos) {
-    const container = document.getElementById("videosContainer");
-    if (!videos.length) {
-      container.innerHTML = '<p class="muted">No videos published yet.</p>';
-      return;
-    }
-    container.innerHTML = videos
-      .map((video) => {
-        const embed = toEmbedUrl(video.videoURL);
-        return `<article class="content-card"><h3>${escHtml(video.title)}</h3>${embed ? `<div class="video-embed"><iframe src="${escHtml(embed)}" title="${escHtml(video.title)}" allowfullscreen loading="lazy"></iframe></div>` : `<a href="${escHtml(video.videoURL)}" target="_blank" rel="noopener">Open video</a>`}</article>`;
-      })
-      .join("");
-  }
-
+  // ── Flashcards ──────────────────────────────────────────────────────────
   renderFlashcards(flashcards, color) {
     const container = document.getElementById("flashcardsContainer");
     if (!flashcards.length) {
@@ -225,6 +303,7 @@ class ExercisePage {
     container.innerHTML = `
       <div class="flashcard-ui">
         <div class="flashcard-counter"><span id="flashcardCounter">1</span> / ${flashcards.length}</div>
+        <div id="flashcardDoneWrap" style="display:flex;justify-content:center;margin-bottom:8px;"></div>
         <button class="flashcard-card" id="flashcardCard" type="button"><span id="flashcardFront"></span><span id="flashcardBack" hidden></span></button>
         <div class="flashcard-actions">
           <button class="btn-secondary" id="flashcardPrev" type="button">Previous</button>
@@ -232,41 +311,44 @@ class ExercisePage {
           <button class="btn-primary" id="flashcardNext" type="button" style="background:${color}">Next</button>
         </div>
       </div>`;
-    this.updateFlashcardView();
+    this.updateFlashcardView(color);
     document.getElementById("flashcardCard").onclick = () =>
       this.flipFlashcard();
     document.getElementById("flashcardFlip").onclick = () =>
       this.flipFlashcard();
     document.getElementById("flashcardPrev").onclick = () =>
-      this.moveFlashcard(-1);
+      this.moveFlashcard(-1, color);
     document.getElementById("flashcardNext").onclick = () =>
-      this.moveFlashcard(1);
+      this.moveFlashcard(1, color);
   }
 
-  updateFlashcardView() {
+  updateFlashcardView(color) {
     const card = this.flashcards[this.flashcardIndex];
     document.getElementById("flashcardCounter").textContent = String(
       this.flashcardIndex + 1,
     );
-    document.getElementById("flashcardFront").textContent = card.question;
-    document.getElementById("flashcardBack").textContent = card.answer;
+    document.getElementById("flashcardFront").textContent = card.question || card.paper || "";
+    document.getElementById("flashcardBack").textContent = card.answer || "";
     document.getElementById("flashcardFront").hidden = this.flashcardFlipped;
     document.getElementById("flashcardBack").hidden = !this.flashcardFlipped;
+    const wrap = document.getElementById("flashcardDoneWrap");
+    if (wrap) {
+      wrap.innerHTML = "";
+      wrap.appendChild(this.makeDoneBtn(card, "flashcard", color || this.accentColor));
+    }
   }
 
   flipFlashcard() {
     this.flashcardFlipped = !this.flashcardFlipped;
-    this.updateFlashcardView();
+    this.updateFlashcardView(this.accentColor);
   }
-  moveFlashcard(delta) {
+  moveFlashcard(delta, color) {
     this.flashcardIndex =
       (this.flashcardIndex + delta + this.flashcards.length) %
       this.flashcards.length;
     this.flashcardFlipped = false;
-    this.updateFlashcardView();
+    this.updateFlashcardView(color || this.accentColor);
   }
-
-
 
   themeColors(color) {
     document.documentElement.style.setProperty("--accent-subjects", color);
@@ -332,21 +414,6 @@ class ExercisePage {
     document.getElementById("loadingState").style.display = "none";
     document.getElementById("errorState").style.display = "flex";
   }
-}
-
-function renderQuestionInput(q) {
-  if (q.questionType === "Multiple choice" && q.options?.length) {
-    return q.options
-      .map(
-        (opt) =>
-          `<label class="exercise-option"><input type="radio" name="answer" value="${escHtml(opt)}"> ${escHtml(opt)}</label>`,
-      )
-      .join("");
-  }
-  if (q.questionType === "True/false") {
-    return `<label class="exercise-option"><input type="radio" name="answer" value="True"> True</label><label class="exercise-option"><input type="radio" name="answer" value="False"> False</label>`;
-  }
-  return `<input class="exercise-input" type="text" name="answer" placeholder="Your answer">`;
 }
 
 function toEmbedUrl(url) {

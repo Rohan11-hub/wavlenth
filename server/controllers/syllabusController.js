@@ -169,6 +169,13 @@ exports.getExerciseContent = async (req, res, next) => {
       obj.completed = completedIds.has(obj._id.toString());
     });
 
+    // Build a set of completed content item IDs for this user
+    const completedContentSet = new Set(
+      (req.user?.completedContent || []).map((c) => c.itemId.toString())
+    );
+    const markDone = (items) => items.forEach((item) => { item.done = completedContentSet.has(item._id.toString()); });
+    markDone(notes); markDone(videos); markDone(flashcards); markDone(papers);
+
     const completedObjectives = objectives.filter((obj) => obj.completed).length;
     const progress = objectives.length ? Math.round((completedObjectives / objectives.length) * 100) : 0;
 
@@ -204,6 +211,7 @@ exports.getExerciseContent = async (req, res, next) => {
   }
 };
 
+
 exports.toggleProgress = async (req, res, next) => {
   try {
     const { objectiveId } = req.body;
@@ -224,6 +232,36 @@ exports.toggleProgress = async (req, res, next) => {
 
     await user.save();
     res.status(200).json({ success: true, completed: isCompleted });
+  } catch (err) {
+    next(err);
+  }
+};
+
+// Toggle read/done state for a content item (note/video/flashcard/paper).
+// This does NOT affect the progress percentage — that is objectives-only.
+exports.toggleContentDone = async (req, res, next) => {
+  try {
+    const { itemId, itemType } = req.body;
+    const validTypes = ['note', 'video', 'flashcard', 'paper'];
+    if (!itemId || !validTypes.includes(itemType)) {
+      return res.status(400).json({ success: false, message: 'itemId and valid itemType are required.' });
+    }
+
+    const user = await User.findById(req.user.id);
+    const idx = user.completedContent.findIndex(
+      (c) => c.itemId.toString() === itemId && c.itemType === itemType
+    );
+
+    let done = false;
+    if (idx === -1) {
+      user.completedContent.push({ itemId, itemType });
+      done = true;
+    } else {
+      user.completedContent.splice(idx, 1);
+    }
+
+    await user.save();
+    res.status(200).json({ success: true, done });
   } catch (err) {
     next(err);
   }
