@@ -43,8 +43,21 @@ exports.getTree = async (req, res, next) => {
 exports.getSubjectDetail = async (req, res, next) => {
   try {
     const code = req.params.code.trim();
-    const subject = await Subject.findOne({ code, status: 'published', isActive: { $ne: false } }).lean();
-    if (!subject) return res.status(404).json({ success: false, message: 'Subject not found.' });
+    // Try published first
+    let subject = await Subject.findOne({ code, status: 'published', isActive: { $ne: false } }).lean();
+    // Fallback: find any subject with this code to debug
+    if (!subject) {
+      const anySubject = await Subject.findOne({ code }).lean();
+      if (anySubject) {
+        return res.status(404).json({ success: false, message: `Subject found but not published. Status: ${anySubject.status}, isActive: ${anySubject.isActive}, code stored: "${anySubject.code}" (${anySubject.code.length} chars)` });
+      }
+      // Try case-insensitive
+      const caseInsensitive = await Subject.findOne({ code: { $regex: new RegExp(`^${code}$`, 'i') } }).lean();
+      if (caseInsensitive) {
+        return res.status(404).json({ success: false, message: `Subject found with different case. DB code: "${caseInsensitive.code}", URL code: "${code}", status: ${caseInsensitive.status}` });
+      }
+      return res.status(404).json({ success: false, message: `No subject at all with code: "${code}" (${code.length} chars). Check CMS spelling.` });
+    }
 
     const topics = await Topic.find({ subjectId: subject._id, status: 'published' }).sort('order topicCode').lean();
     const topicIds = topics.map((topic) => topic._id);
