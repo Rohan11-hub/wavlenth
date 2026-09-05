@@ -61,7 +61,7 @@ function renderSubjects(subjects) {
       <h3 class="subject-name">${escHtml(subject.name)}</h3>
       <p class="subject-desc">${escHtml(subject.description || "")}</p>
       <div class="subject-bar">
-        <div class="subject-bar-fill" style="width:0%;background:${colour}"></div>
+        <div class="subject-bar-fill" style="width:${subject.progress || 0}%;background:${colour}"></div>
       </div>
       <span class="subject-continue" style="color:${colour};border-color:${colour}">Continue</span>
     `;

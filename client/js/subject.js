@@ -72,7 +72,7 @@ class SubjectPage {
     const data = this.subjectData;
     const topics = data.topics || [];
     const papers = data.papers || [];
-    const progress = 0;
+    const progress = data.progress || 0;
     const colour = data.color || "#E11D74";
 
     document.title = `${data.name} — Wavelength`;

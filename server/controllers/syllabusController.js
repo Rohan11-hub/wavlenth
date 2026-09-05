@@ -24,15 +24,30 @@ exports.getTree = async (req, res, next) => {
     const topics = await Topic.find({ status: 'published' }).sort('order topicCode').lean();
     const exercises = await Exercise.find({ status: 'published' }).sort('order exerciseCode').lean();
 
-    const tree = subjects.map((subject) => ({
-      ...subject,
-      topics: topics
-        .filter((topic) => String(topic.subjectId) === String(subject._id))
-        .map((topic) => ({
-          ...topic,
-          exercises: exercises.filter((exercise) => String(exercise.topicId) === String(topic._id)),
-        })),
-    }));
+    // Progress calculation
+    let completedSet = new Set();
+    if (req.user && req.user.completedObjectives) {
+      completedSet = new Set(req.user.completedObjectives.map((id) => String(id)));
+    }
+    const objectives = await SyllabusObjective.find({ status: 'published' }, 'subjectId topicId').lean();
+
+    const tree = subjects.map((subject) => {
+      const subjectObjectives = objectives.filter(o => String(o.subjectId) === String(subject._id));
+      const total = subjectObjectives.length;
+      const completed = subjectObjectives.filter(o => completedSet.has(String(o._id))).length;
+      const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+      return {
+        ...subject,
+        progress,
+        topics: topics
+          .filter((topic) => String(topic.subjectId) === String(subject._id))
+          .map((topic) => ({
+            ...topic,
+            exercises: exercises.filter((exercise) => String(exercise.topicId) === String(topic._id)),
+          })),
+      };
+    });
 
     res.status(200).json({ success: true, data: tree });
   } catch (err) {
@@ -58,6 +73,18 @@ exports.getSubjectDetail = async (req, res, next) => {
     const topicIds = topics.map((topic) => topic._id);
     const exercises = await Exercise.find({ topicId: { $in: topicIds }, status: 'published' }).sort('order exerciseCode').lean();
 
+    // Progress calculation
+    let completedSet = new Set();
+    if (req.user && req.user.completedObjectives) {
+      completedSet = new Set(req.user.completedObjectives.map((id) => String(id)));
+    }
+    const objectives = await SyllabusObjective.find({ subjectId: subject._id, status: 'published' }, 'topicId').lean();
+    
+    // Overall subject progress
+    const subjectTotal = objectives.length;
+    const subjectCompleted = objectives.filter(o => completedSet.has(String(o._id))).length;
+    subject.progress = subjectTotal > 0 ? Math.round((subjectCompleted / subjectTotal) * 100) : 0;
+
     const exercisesByTopic = new Map();
     exercises.forEach((exercise) => {
       const key = String(exercise.topicId);
@@ -65,10 +92,19 @@ exports.getSubjectDetail = async (req, res, next) => {
       exercisesByTopic.get(key).push(exercise);
     });
 
-    const enrichedTopics = topics.map((topic) => ({
-      ...topic,
-      exerciseCount: (exercisesByTopic.get(String(topic._id)) || []).length,
-    }));
+    const enrichedTopics = topics.map((topic) => {
+      const topicIdStr = String(topic._id);
+      const topicObjectives = objectives.filter(o => String(o.topicId) === topicIdStr);
+      const total = topicObjectives.length;
+      const completed = topicObjectives.filter(o => completedSet.has(String(o._id))).length;
+      const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
+      
+      return {
+        ...topic,
+        progress,
+        exerciseCount: (exercisesByTopic.get(topicIdStr) || []).length,
+      };
+    });
 
     const papers = await SyllabusExercise.find({ subjectId: subject._id, status: 'published' }).sort('order -createdAt').lean();
 
