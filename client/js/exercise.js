@@ -23,13 +23,12 @@ class ExercisePage {
     if (!this.subjectCode || !this.topicCode || !this.exerciseCode) {
       const lastUrl = sessionStorage.getItem("wavelength_last_exercise_url");
       if (lastUrl && lastUrl !== window.location.href) {
-        window.location.replace(lastUrl);
-        return;
+        window.history.replaceState({}, "", lastUrl);
+        return this.init(); // re-parse parameters
       }
       return this.showError();
     }
-    
-    sessionStorage.setItem("wavelength_last_exercise_url", window.location.href);
+
     this.loadData();
     this.setupEventListeners();
   }
@@ -43,12 +42,18 @@ class ExercisePage {
       const data = await res.json();
       if (!res.ok || !data.success)
         throw new Error(data.message || "Exercise not found");
+      
+      // Save valid state
+      sessionStorage.setItem("wavelength_last_exercise_url", window.location.href);
+      
       this.payload = data;
       this.accentColor = data.subject?.color || "#E11D74";
       applySubjectAccent(this.accentColor);
       this.render();
     } catch (err) {
       console.error("[Exercise]", err);
+      // Clear invalid state so we don't get stuck in a loop
+      sessionStorage.removeItem("wavelength_last_exercise_url");
       this.showError();
     }
   }
