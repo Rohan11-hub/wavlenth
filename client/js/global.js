@@ -528,7 +528,7 @@ function initPjax() {
         const scripts = Array.from(doc.querySelectorAll("script"));
         for (const oldScript of scripts) {
           const src = oldScript.getAttribute("src");
-          if (src && (src.includes("global.js") || src.includes("theme.js"))) continue;
+          if (src && (src.includes("global.js") || src.includes("theme.js") || src.includes("auth.js"))) continue;
           
           if (src) {
             try {
