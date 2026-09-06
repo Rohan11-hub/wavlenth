@@ -112,7 +112,7 @@
               </div>
             </section>
 
-            <nav class="tab-nav study-tabs">
+            <nav class="exercise-tabs" id="exerciseTabs">
               <button class="tab-btn active" data-tab="overview">
                 Overview
               </button>
@@ -120,8 +120,6 @@
               <button class="tab-btn" data-tab="notes">Notes</button>
               <button class="tab-btn" data-tab="videos">Videos</button>
               <button class="tab-btn" data-tab="flashcards">Flashcards</button>
-              <button class="tab-btn" data-tab="papers">Papers</button>
-              <button class="tab-btn" data-tab="ai-help">AI Help</button>
             </nav>
 
             <div class="tab-content">
@@ -145,12 +143,6 @@
                     <p class="overview-count" id="overviewVideosCount">0</p>
                     <button class="overview-btn" data-tab="videos">Watch</button>
                   </div>
-                  <div class="overview-card">
-                    <span class="overview-icon">📄</span>
-                    <h3>Papers</h3>
-                    <p class="overview-count" id="overviewPapersCount">0</p>
-                    <button class="overview-btn" data-tab="papers">View Papers</button>
-                  </div>
                 </div>
               </div>
               <div class="tab-panel" id="tab-checklist">
@@ -164,40 +156,6 @@
               </div>
               <div class="tab-panel" id="tab-flashcards">
                 <div id="flashcardsContainer" class="flashcards-study"></div>
-              </div>
-              <div class="tab-panel" id="tab-papers">
-                <div id="papersContainer" class="content-list"></div>
-              </div>
-              <div class="tab-panel" id="tab-ai-help">
-                <div class="ai-chat-container">
-                  <div class="ai-chat-header">
-                    <span class="ai-chat-icon">🤖</span>
-                    <div class="ai-chat-info">
-                      <h3>Wavelength AI</h3>
-                      <p>
-                        Ask about <span id="aiExerciseName">this exercise</span>
-                      </p>
-                    </div>
-                  </div>
-                  <div class="ai-chat-messages" id="aiChatMessages">
-                    <div class="ai-message ai-message-bot">
-                      <div class="ai-message-avatar">🤖</div>
-                      <div class="ai-message-bubble">
-                        <p>Hi! Ask me anything about this exercise.</p>
-                      </div>
-                    </div>
-                  </div>
-                  <div class="ai-chat-input">
-                    <input
-                      type="text"
-                      id="aiChatInput"
-                      placeholder="Ask about this exercise..."
-                    />
-                    <button id="aiChatSend" type="button">
-                      <span>➤</span>
-                    </button>
-                  </div>
-                </div>
               </div>
             </div>
           </div>

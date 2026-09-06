@@ -476,7 +476,106 @@ function initSidebarToggle() {
   });
 }
 
+// ============================
+// PJAX ROUTER
+// Intercepts navigation to keep the music player alive
+// ============================
+function initPjax() {
+  if (!document.querySelector('.app-shell')) return; // Only run inside app
+
+  document.addEventListener("click", async (e) => {
+    const link = e.target.closest("a");
+    if (!link) return;
+    
+    // Ignore external links, downloads, hash links, or explicitly excluded links
+    if (
+      link.origin !== location.origin ||
+      link.target === "_blank" ||
+      link.hasAttribute("download") ||
+      link.getAttribute("href")?.startsWith("#") ||
+      link.getAttribute("href")?.startsWith("mailto:") ||
+      link.classList.contains("no-pjax")
+    ) return;
+
+    // Prevent default navigation
+    e.preventDefault();
+    const href = link.href;
+
+    // Update URL
+    window.history.pushState({}, "", href);
+    await loadPage(href);
+  });
+
+  window.addEventListener("popstate", () => {
+    loadPage(window.location.href);
+  });
+
+  async function loadPage(url) {
+    try {
+      const res = await fetch(url);
+      const text = await res.text();
+      const doc = new DOMParser().parseFromString(text, "text/html");
+
+      // Replace main content
+      const newAppShell = doc.querySelector(".app-shell");
+      const currentAppShell = document.querySelector(".app-shell");
+      
+      if (newAppShell && currentAppShell) {
+        currentAppShell.replaceWith(newAppShell);
+        document.title = doc.title;
+        
+        // Re-run scripts (except global and theme) safely
+        const scripts = Array.from(doc.querySelectorAll("script"));
+        for (const oldScript of scripts) {
+          const src = oldScript.getAttribute("src");
+          if (src && (src.includes("global.js") || src.includes("theme.js"))) continue;
+          
+          if (src) {
+            try {
+              const scriptRes = await fetch(src);
+              const code = await scriptRes.text();
+              const newScript = document.createElement("script");
+              newScript.textContent = `
+(() => {
+  const _origAdd = document.addEventListener;
+  document.addEventListener = function(type, listener, opts) {
+    if (type === 'DOMContentLoaded') {
+      setTimeout(listener, 0);
+    } else {
+      _origAdd.call(document, type, listener, opts);
+    }
+  };
+  try {
+    ${code}
+  } finally {
+    document.addEventListener = _origAdd;
+  }
+})();
+              `;
+              document.body.appendChild(newScript);
+            } catch (e) {
+              console.error("[PJAX] Failed to load script", src, e);
+            }
+          } else {
+            const newScript = document.createElement("script");
+            newScript.textContent = oldScript.textContent;
+            document.body.appendChild(newScript);
+          }
+        }
+
+        // Re-initialize sidebar
+        initSidebarToggle();
+      } else {
+        window.location.href = url; // Fallback
+      }
+    } catch (err) {
+      console.error("[PJAX] Failed to load page", err);
+      window.location.href = url; // Fallback
+    }
+  }
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initSidebarToggle();
-  // Any other global inits can go here
+  initPjax();
 });

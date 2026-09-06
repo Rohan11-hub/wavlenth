@@ -168,12 +168,10 @@ class SubjectPage {
         <h3 class="paper-name">${escHtml(paper.paperName)}</h3>
         <div class="paper-links">
           <div class="paper-link-item">
-            <span class="paper-link-label">Question Paper</span>
-            <a href="${escHtml(paper.questionPaperLink)}" target="_blank" rel="noopener noreferrer" class="paper-link">${escHtml(paper.paperName)}</a>
+            <a href="${escHtml(paper.questionPaperLink)}" target="_blank" rel="noopener noreferrer" class="paper-link">QUESTION PAPER</a>
           </div>
           <div class="paper-link-item">
-            <span class="paper-link-label">Marking Scheme</span>
-            <a href="${escHtml(paper.markingSchemeLink)}" target="_blank" rel="noopener noreferrer" class="paper-link">${escHtml(paper.paperName)}</a>
+            <a href="${escHtml(paper.markingSchemeLink)}" target="_blank" rel="noopener noreferrer" class="paper-link">MARKING SCHEME</a>
           </div>
         </div>
       `;

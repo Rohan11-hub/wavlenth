@@ -19,8 +19,17 @@ class ExercisePage {
     this.subjectCode = params.get("code") || params.get("subject");
     this.topicCode = params.get("topic");
     this.exerciseCode = params.get("exercise");
-    if (!this.subjectCode || !this.topicCode || !this.exerciseCode)
+    
+    if (!this.subjectCode || !this.topicCode || !this.exerciseCode) {
+      const lastUrl = sessionStorage.getItem("wavelength_last_exercise_url");
+      if (lastUrl && lastUrl !== window.location.href) {
+        window.location.replace(lastUrl);
+        return;
+      }
       return this.showError();
+    }
+    
+    sessionStorage.setItem("wavelength_last_exercise_url", window.location.href);
     this.loadData();
     this.setupEventListeners();
   }
@@ -105,7 +114,6 @@ class ExercisePage {
       document.getElementById(id).style.color = color;
     });
 
-    document.getElementById("aiExerciseName").textContent = exercise.title;
 
     this.renderChecklist(objectives, color);
     this.renderNotes(notes, color);
@@ -371,43 +379,6 @@ class ExercisePage {
     document.querySelectorAll(".tab-btn, .overview-btn").forEach((btn) => {
       btn.addEventListener("click", () => this.switchTab(btn.dataset.tab));
     });
-    document
-      .getElementById("aiChatSend")
-      ?.addEventListener("click", () => this.sendAiMessage());
-    document.getElementById("aiChatInput")?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") this.sendAiMessage();
-    });
-  }
-
-  async sendAiMessage() {
-    const input = document.getElementById("aiChatInput");
-    const messages = document.getElementById("aiChatMessages");
-    const text = input.value.trim();
-    if (!text) return;
-    appendAiMessage(messages, "user", text);
-    input.value = "";
-    try {
-      const res = await fetch(`${API_BASE_URL}/ai/chat`, {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${getAuthToken()}`,
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          message: text,
-          subject: this.payload.subject.name,
-          topic: this.payload.topic.title,
-        }),
-      });
-      const data = await res.json();
-      appendAiMessage(
-        messages,
-        "bot",
-        data.reply || data.message || "No response from AI.",
-      );
-    } catch {
-      appendAiMessage(messages, "bot", "Could not reach Wavelength AI.");
-    }
   }
 
   showError() {
@@ -428,16 +399,7 @@ function toEmbedUrl(url) {
   return "";
 }
 
-function appendAiMessage(container, role, text) {
-  const msg = document.createElement("div");
-  msg.className = `ai-message ai-message-${role === "user" ? "user" : "bot"}`;
-  msg.innerHTML =
-    role === "user"
-      ? `<div class="ai-message-bubble"><p>${escHtml(text)}</p></div><div class="ai-message-avatar">👤</div>`
-      : `<div class="ai-message-avatar">🤖</div><div class="ai-message-bubble"><p>${escHtml(text)}</p></div>`;
-  container.appendChild(msg);
-  container.scrollTop = container.scrollHeight;
-}
+
 
 function escHtml(str) {
   return String(str).replace(
