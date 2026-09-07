@@ -127,11 +127,19 @@ exports.getTopicDetail = async (req, res, next) => {
     const subjectCode = req.params.subject.trim();
     const topicCode = req.params.topic.trim();
 
-    const subDoc = await Subject.findOne({ code: subjectCode, status: 'published', isActive: { $ne: false } });
+    const subDoc = await Subject.findOne({ 
+      code: { $regex: new RegExp(`^${subjectCode}$`, 'i') }, 
+      status: 'published', 
+      isActive: { $ne: false } 
+    });
     if (!subDoc) {
       return res.status(404).json({ success: false, message: 'Topic not found (invalid subject).' });
     }
-    const topicDoc = await Topic.findOne({ subjectId: subDoc._id, topicCode, status: 'published' });
+    const topicDoc = await Topic.findOne({ 
+      subjectId: subDoc._id, 
+      topicCode: { $regex: new RegExp(`^${topicCode}$`, 'i') }, 
+      status: 'published' 
+    });
 
     if (!topicDoc) {
       return res.status(404).json({ success: false, message: 'Topic not found.' });
@@ -189,13 +197,25 @@ exports.getExerciseContent = async (req, res, next) => {
     const topicCode = req.params.topic.trim();
     const exerciseCode = req.params.exercise.trim();
 
-    const subDoc = await Subject.findOne({ code: subjectCode, status: 'published', isActive: { $ne: false } });
+    const subDoc = await Subject.findOne({ 
+      code: { $regex: new RegExp(`^${subjectCode}$`, 'i') }, 
+      status: 'published', 
+      isActive: { $ne: false } 
+    });
     if (!subDoc) return res.status(404).json({ success: false, message: 'Exercise not found (invalid subject).' });
 
-    const topicDoc = await Topic.findOne({ subjectId: subDoc._id, topicCode, status: 'published' });
+    const topicDoc = await Topic.findOne({ 
+      subjectId: subDoc._id, 
+      topicCode: { $regex: new RegExp(`^${topicCode}$`, 'i') }, 
+      status: 'published' 
+    });
     if (!topicDoc) return res.status(404).json({ success: false, message: 'Exercise not found (invalid topic).' });
 
-    const exerciseDoc = await Exercise.findOne({ topicId: topicDoc._id, exerciseCode, status: 'published' });
+    const exerciseDoc = await Exercise.findOne({ 
+      topicId: topicDoc._id, 
+      exerciseCode: { $regex: new RegExp(`^${exerciseCode}$`, 'i') }, 
+      status: 'published' 
+    });
     if (!exerciseDoc) return res.status(404).json({ success: false, message: 'Exercise not found.' });
 
     const { subjectId, topicId, _id: exerciseId } = exerciseDoc;
