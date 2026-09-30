@@ -54,7 +54,7 @@ class ExercisePage {
       console.error("[Exercise]", err);
       // Clear invalid state so we don't get stuck in a loop
       sessionStorage.removeItem("wavelength_last_exercise_url");
-      this.showError();
+      this.showError(err.message);
     }
   }
 
@@ -386,9 +386,11 @@ class ExercisePage {
     });
   }
 
-  showError() {
+  showError(msg = "Exercise Not Found") {
     document.getElementById("loadingState").style.display = "none";
     document.getElementById("errorState").style.display = "flex";
+    const errorTitle = document.querySelector("#errorState h2");
+    if (errorTitle) errorTitle.textContent = msg;
   }
 }
 
