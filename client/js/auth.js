@@ -1,12 +1,12 @@
 /* ============================================
-   WAVELENGTH — AUTH.JS
+   WAVLENTH — AUTH.JS
    Connected to Node/Express/MongoDB API
 ============================================ */
 
 const LOGIN_KEY = "loggedIn";
-const PROFILE_KEY = "wavelength_profile";
-const TOKEN_KEY = "wavelength_token";
-const USER_KEY = "wavelength_user";
+const PROFILE_KEY = "wavlenth_profile";
+const TOKEN_KEY = "wavlenth_token";
+const USER_KEY = "wavlenth_user";
 
 // Determine backend API base URL (Localhost vs Render deployment)
 const API_BASE_URL =
@@ -14,12 +14,12 @@ const API_BASE_URL =
   window.location.hostname === "127.0.0.1" ||
   window.location.protocol === "file:"
     ? "http://localhost:5000/api"
-    : window.WAVELENGTH_API_URL || "https://wvl-try.onrender.com/api";
+    : window.WAVLENTH_API_URL || "https://wvl-try.onrender.com/api";
 
 // Expose resolved API base URL for debugging in the browser console
 try {
-  window.__WAVELENGTH_API_BASE_URL = API_BASE_URL;
-  console.log("[DEBUG] Wavelength API base URL ->", API_BASE_URL);
+  window.__WAVLENTH_API_BASE_URL = API_BASE_URL;
+  console.log("[DEBUG] Wavlenth API base URL ->", API_BASE_URL);
 } catch (e) {
   // ignore in non-browser contexts
 }

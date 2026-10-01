@@ -1,11 +1,11 @@
 /* ============================================
-   WAVELENGTH — THEME.JS
+   WAVLENTH — THEME.JS
    Handles dark/light mode toggle + persistence.
    Loaded on every page, right after global.js.
 ============================================ */
 
-const THEME_KEY = "wavelength_theme";
-const ACCENT_KEY = "wavelength_accent";
+const THEME_KEY = "wavlenth_theme";
+const ACCENT_KEY = "wavlenth_accent";
 const DEFAULT_ACCENT = "#E11D74";
 const PRIMARY_ACCENT_PAGES = new Set([
   "settings.html",
@@ -22,7 +22,7 @@ function getSubjectColour() {
   const page = window.location.pathname.split("/").pop() || "";
   if (!["topic.html", "exercise.html"].includes(page)) return null;
 
-  const stored = sessionStorage.getItem("wavelength_subject_accent");
+  const stored = sessionStorage.getItem("wavlenth_subject_accent");
   if (/^#[0-9a-f]{6}$/i.test(stored || "")) return stored;
   return null;
 }
@@ -38,8 +38,8 @@ function getStoredAccent() {
 
   try {
     const profile = JSON.parse(
-      localStorage.getItem("wavelength_profile") ||
-        localStorage.getItem("wavelength_user") ||
+      localStorage.getItem("wavlenth_profile") ||
+        localStorage.getItem("wavlenth_user") ||
         "{}",
     );
     return /^#[0-9a-f]{6}$/i.test(profile.accent || "")
@@ -62,7 +62,7 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
   let pageAccents = {};
   try {
     pageAccents =
-      JSON.parse(localStorage.getItem("wavelength_page_accents")) || {};
+      JSON.parse(localStorage.getItem("wavlenth_page_accents")) || {};
   } catch {}
 
   // The Subjects LIST page is neutral — no group colour applied.

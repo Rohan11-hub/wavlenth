@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — MUSIC.JS
+   WAVLENTH — MUSIC.JS
    Playlist data + rendering, mood/category/genre
    filtering, favorites, and recently played.
    Auth/theme/logout handled by auth.js/theme.js.
@@ -192,7 +192,7 @@ function getFilteredPlaylists() {
 /* ============================================================
    FAVORITES (localStorage)
    ============================================================ */
-const FAVORITES_KEY = "wavelength_favorite_playlists";
+const FAVORITES_KEY = "wavlenth_favorite_playlists";
 
 function getFavorites() {
   return JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
@@ -213,7 +213,7 @@ function toggleFavorite(id) {
 /* ============================================================
    RECENTLY PLAYED (localStorage)
    ============================================================ */
-const RECENT_KEY = "wavelength_recent_playlists";
+const RECENT_KEY = "wavlenth_recent_playlists";
 const MAX_RECENT = 5;
 
 function getRecent() {

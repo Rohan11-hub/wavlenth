@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — POMODORO.JS
+   WAVLENTH — POMODORO.JS
    Focus page logic: timer engine, session
    modes, task list, current task, stats,
    motivational quote. Auth/theme/logout
@@ -20,7 +20,7 @@ const API_BASE =
   window.location.hostname === "127.0.0.1" ||
   window.location.protocol === "file:"
     ? "http://localhost:5000/api"
-    : window.WAVELENGTH_API_URL || "https://wvl-try.onrender.com/api";
+    : window.WAVLENTH_API_URL || "https://wvl-try.onrender.com/api";
 
 function authHeaders() {
   const token = getAuthToken();
@@ -415,18 +415,18 @@ function initCurrentTask() {
   const input = document.getElementById("currentTaskInput");
   if (!input) return;
 
-  const saved = localStorage.getItem("wavelength_current_task");
+  const saved = localStorage.getItem("wavlenth_current_task");
   if (saved) input.value = saved;
 
   input.addEventListener("input", () => {
-    localStorage.setItem("wavelength_current_task", input.value);
+    localStorage.setItem("wavlenth_current_task", input.value);
   });
 }
 
 /* ============================================================
    TASK LIST (localStorage — no backend model for focus tasks)
    ============================================================ */
-const TASKS_KEY = "wavelength_focus_tasks";
+const TASKS_KEY = "wavlenth_focus_tasks";
 
 function getTasks() {
   return JSON.parse(localStorage.getItem(TASKS_KEY) || "[]");
@@ -510,7 +510,7 @@ function initTaskForm() {
 /* ============================================================
    SESSION STATISTICS — local fallback
    ============================================================ */
-const STATS_KEY = "wavelength_focus_stats";
+const STATS_KEY = "wavlenth_focus_stats";
 
 function getLocalStats() {
   return JSON.parse(

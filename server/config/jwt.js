@@ -4,7 +4,7 @@
 const jwt = require('jsonwebtoken');
 
 const getSecret = () => {
-  return process.env.JWT_SECRET || 'wavelength_jwt_secret_key_2026_igcse';
+  return process.env.JWT_SECRET || 'wavlenth_jwt_secret_key_2026_igcse';
 };
 
 /**

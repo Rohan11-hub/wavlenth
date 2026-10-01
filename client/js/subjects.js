@@ -1,11 +1,11 @@
 /* ============================================
-   WAVELENGTH — SUBJECTS.JS
+   WAVLENTH — SUBJECTS.JS
    Loads subjects dynamically from /api/syllabus/tree.
 ============================================ */
 
 redirectIfLoggedOut();
 
-const RECENT_KEY = "wavelength_recent_subjects";
+const RECENT_KEY = "wavlenth_recent_subjects";
 const MAX_RECENT = 3;
 
 async function loadSubjects() {

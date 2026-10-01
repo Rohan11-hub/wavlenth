@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Wavelength Music Player",
+  "name": "Wavlenth Music Player",
   "version": "1.0.0",
-  "description": "Persistent music player side panel for Wavelength.",
+  "description": "Persistent music player side panel for Wavlenth.",
   "permissions": [
     "sidePanel",
     "storage"
@@ -11,7 +11,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "Open Wavelength Player"
+    "default_title": "Open Wavlenth Player"
   },
   "side_panel": {
     "default_path": "sidepanel.html"

@@ -1,7 +1,7 @@
 {
-  "name": "wavelength-server",
+  "name": "wavlenth-server",
   "version": "1.0.0",
-  "description": "Wavelength study platform backend API",
+  "description": "Wavlenth study platform backend API",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",

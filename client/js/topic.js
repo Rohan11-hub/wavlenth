@@ -32,7 +32,7 @@ function renderTopic(data) {
   document.getElementById("loadingState").style.display = "none";
   document.getElementById("topicContent").style.display = "block";
 
-  document.title = `${topic.title} — ${subject.name} — Wavelength`;
+  document.title = `${topic.title} — ${subject.name} — Wavlenth`;
   document.getElementById("pageTitle").textContent = topic.title;
   document.getElementById("pageSubtitle").textContent = subject.name;
 

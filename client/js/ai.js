@@ -1,4 +1,4 @@
-/* WAVELENGTH AI page client. Provider access stays on the Wavelength backend. */
+/* WAVLENTH AI page client. Provider access stays on the Wavlenth backend. */
 
 // ============================
 // ROUTE PROTECTION
@@ -10,10 +10,10 @@ CONSTANTS & CONFIG
 ============================================================ */
 
 const STORAGE_KEYS = {
-  chatHistory: "wavelength_ai_chat_history",
-  selectedSubject: "wavelength_ai_subject",
-  studyHistory: "wavelength_ai_study_history",
-  recentPrompts: "wavelength_ai_recent_prompts",
+  chatHistory: "wavlenth_ai_chat_history",
+  selectedSubject: "wavlenth_ai_subject",
+  studyHistory: "wavlenth_ai_study_history",
+  recentPrompts: "wavlenth_ai_recent_prompts",
 };
 
 const SUBJECTS = {
@@ -174,7 +174,7 @@ async function getAIResponse(prompt) {
     });
   } catch {
     const error = new Error(
-      `Cannot reach the Wavelength backend at ${API_BASE_URL}.`,
+      `Cannot reach the Wavlenth backend at ${API_BASE_URL}.`,
     );
     error.status = 0;
     throw error;
@@ -183,13 +183,13 @@ async function getAIResponse(prompt) {
   const data = await response.json().catch(() => ({}));
   if (!response.ok) {
     const error = new Error(
-      data.message || "Wavelength AI could not process that request.",
+      data.message || "Wavlenth AI could not process that request.",
     );
     error.status = response.status;
     throw error;
   }
   if (!data.reply) {
-    const error = new Error("The Wavelength backend returned no AI reply.");
+    const error = new Error("The Wavlenth backend returned no AI reply.");
     error.status = 502;
     throw error;
   }
@@ -486,7 +486,7 @@ function renderMessages() {
     container.innerHTML = `
       <div class="ai-empty-state">
         <span class="ai-empty-icon">🤖</span>
-        <p class="ai-empty-text">Start a conversation with Wavelength AI</p>
+        <p class="ai-empty-text">Start a conversation with Wavlenth AI</p>
         <p class="ai-empty-sub">Ask about any IGCSE topic or try a quick action above</p>
       </div>
     `;
@@ -697,16 +697,16 @@ async function handleSend() {
     const messages = {
       400: "Please check your message and try again.",
       401: "Your session has expired. Please log in again.",
-      403: "Wavelength AI is disabled in your settings.",
-      429: "Wavelength AI is busy right now. Please wait a moment and try again.",
-      502: "Wavelength AI is temporarily unavailable. Please try again shortly.",
-      503: "Wavelength AI is not configured on the server yet.",
+      403: "Wavlenth AI is disabled in your settings.",
+      429: "Wavlenth AI is busy right now. Please wait a moment and try again.",
+      502: "Wavlenth AI is temporarily unavailable. Please try again shortly.",
+      503: "Wavlenth AI is not configured on the server yet.",
       0: error.message,
     };
     addMessage(
       "ai",
       messages[error.status] ||
-        "Wavelength AI could not respond. Please try again.",
+        "Wavlenth AI could not respond. Please try again.",
     );
     console.error("AI response error:", error);
   }
@@ -759,7 +759,7 @@ function initClearChat() {
         })
         .catch(() => {
           alert(
-            "Wavelength AI could not clear this conversation. Please try again.",
+            "Wavlenth AI could not clear this conversation. Please try again.",
           );
         });
     }

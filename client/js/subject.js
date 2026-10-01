@@ -1,5 +1,5 @@
 /* ========================================
-   SUBJECT PAGE — Wavelength
+   SUBJECT PAGE — Wavlenth
    Loads subject + topics from CMS API
    ======================================== */
 
@@ -75,7 +75,7 @@ class SubjectPage {
     const progress = data.progress || 0;
     const colour = data.color || "#E11D74";
 
-    document.title = `${data.name} — Wavelength`;
+    document.title = `${data.name} — Wavlenth`;
     document.getElementById("pageTitle").textContent = data.name;
     document.getElementById("pageSubtitle").textContent =
       data.description || "";

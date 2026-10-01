@@ -134,7 +134,7 @@ async function createAdmin() {
       }
     } else {
       user = await User.create({
-        name:         'Wavelength Admin',
+        name:         'Wavlenth Admin',
         username:     `admin_${Date.now()}`,
         email:        email.toLowerCase().trim(),
         passwordHash: password, // bcrypt pre-save hook hashes this

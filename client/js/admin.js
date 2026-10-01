@@ -1,5 +1,5 @@
-const token = localStorage.getItem("wavelength_token");
-const user = JSON.parse(localStorage.getItem("wavelength_user") || "null");
+const token = localStorage.getItem("wavlenth_token");
+const user = JSON.parse(localStorage.getItem("wavlenth_user") || "null");
 if (!token || !user || user.role !== "admin")
   location.href = "admin-login.html";
 
@@ -28,7 +28,7 @@ const API =
   location.hostname === "127.0.0.1" ||
   location.protocol === "file:"
     ? "http://localhost:5000/api"
-    : window.WAVELENGTH_API_URL || "https://wvl-try.onrender.com/api";
+    : window.WAVLENTH_API_URL || "https://wvl-try.onrender.com/api";
 const app = document.getElementById("app"),
   title = document.getElementById("viewTitle");
 const state = {
@@ -110,9 +110,9 @@ document.getElementById("adminIdentity").textContent =
   user?.email || "Administrator";
 document.getElementById("adminLogoutBtn").onclick = () => {
   [
-    "wavelength_token",
-    "wavelength_user",
-    "wavelength_profile",
+    "wavlenth_token",
+    "wavlenth_user",
+    "wavlenth_profile",
     "loggedIn",
   ].forEach((k) => localStorage.removeItem(k));
   location.href = "admin-login.html";

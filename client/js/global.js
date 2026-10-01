@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — GLOBAL JS
+   WAVLENTH — GLOBAL JS
    Loaded on every page. Page-specific logic
    lives in its own file (e.g. index.js).
 ============================================ */
@@ -70,7 +70,7 @@ function toggleElement(selector) {
 
 function applySubjectAccent(color) {
   if (!/^#[0-9a-f]{6}$/i.test(color || "")) return;
-  sessionStorage.setItem("wavelength_subject_accent", color);
+  sessionStorage.setItem("wavlenth_subject_accent", color);
   document.documentElement.style.setProperty("--subject-accent", color);
 
   const page = window.location.pathname.split("/").pop() || "";
@@ -84,7 +84,7 @@ function applySubjectAccent(color) {
 
 function storeSubjectAccent(color) {
   if (!/^#[0-9a-f]{6}$/i.test(color || "")) return;
-  sessionStorage.setItem("wavelength_subject_accent", color);
+  sessionStorage.setItem("wavlenth_subject_accent", color);
   document.documentElement.style.setProperty("--subject-accent", color);
 }
 
@@ -465,14 +465,14 @@ function initSidebarToggle() {
   sidebar.appendChild(toggleBtn);
 
   // Load saved state
-  if (localStorage.getItem("wavelength_sidebar_collapsed") === "true") {
+  if (localStorage.getItem("wavlenth_sidebar_collapsed") === "true") {
     document.body.classList.add("sidebar-collapsed");
   }
 
   toggleBtn.addEventListener("click", () => {
     document.body.classList.toggle("sidebar-collapsed");
     const isCollapsed = document.body.classList.contains("sidebar-collapsed");
-    localStorage.setItem("wavelength_sidebar_collapsed", isCollapsed);
+    localStorage.setItem("wavlenth_sidebar_collapsed", isCollapsed);
   });
 }
 

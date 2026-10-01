@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — SETTINGS.JS
+   WAVLENTH — SETTINGS.JS
    Handles Account, Appearance, Notifications,
    Privacy, Security, Data export/import, and
    Progress sections with auto-saving.
@@ -107,7 +107,7 @@ function populateSettingsUI(user) {
   if (themeSelect) themeSelect.value = currentTheme;
   if (themeSubLabel)
     themeSubLabel.textContent = `${currentTheme.charAt(0).toUpperCase() + currentTheme.slice(1)} mode`;
-  localStorage.setItem("wavelength_theme", currentTheme);
+  localStorage.setItem("wavlenth_theme", currentTheme);
   if (typeof applyTheme === "function") {
     applyTheme(currentTheme);
   }
@@ -200,8 +200,8 @@ async function fetchUserSettings() {
 
   if (user) {
     currentUser = user;
-    localStorage.setItem("wavelength_profile", JSON.stringify(user));
-    localStorage.setItem("wavelength_user", JSON.stringify(user));
+    localStorage.setItem("wavlenth_profile", JSON.stringify(user));
+    localStorage.setItem("wavlenth_user", JSON.stringify(user));
     populateSettingsUI(user);
   } else {
     // Last resort: localStorage
@@ -225,7 +225,7 @@ function getSwitch(id) {
 // ── ACCENT COLOR PICKER ──────────────────────────────────────
 function getPageAccents() {
   try {
-    return JSON.parse(localStorage.getItem("wavelength_page_accents")) || {};
+    return JSON.parse(localStorage.getItem("wavlenth_page_accents")) || {};
   } catch {
     return {};
   }
@@ -234,22 +234,22 @@ function getPageAccents() {
 function applyAccentColor(hex, triggerAutoSave = true, page = "global") {
   if (page === "global") {
     document.documentElement.style.setProperty("--accent-primary", hex);
-    localStorage.setItem("wavelength_accent", hex);
+    localStorage.setItem("wavlenth_accent", hex);
     try {
       const profile = JSON.parse(
-        localStorage.getItem("wavelength_profile") ||
-          localStorage.getItem("wavelength_user") ||
+        localStorage.getItem("wavlenth_profile") ||
+          localStorage.getItem("wavlenth_user") ||
           "{}",
       );
       profile.accent = hex;
-      localStorage.setItem("wavelength_profile", JSON.stringify(profile));
-      localStorage.setItem("wavelength_user", JSON.stringify(profile));
+      localStorage.setItem("wavlenth_profile", JSON.stringify(profile));
+      localStorage.setItem("wavlenth_user", JSON.stringify(profile));
     } catch {}
   } else {
     const pageAccents = getPageAccents();
     pageAccents[page] = hex;
     localStorage.setItem(
-      "wavelength_page_accents",
+      "wavlenth_page_accents",
       JSON.stringify(pageAccents),
     );
   }
@@ -282,7 +282,7 @@ function applyAccentColor(hex, triggerAutoSave = true, page = "global") {
 }
 
 function initAccentPicker() {
-  const globalAccent = localStorage.getItem("wavelength_accent") || "#E11D74";
+  const globalAccent = localStorage.getItem("wavlenth_accent") || "#E11D74";
 
   // Set active chips for global
   applyAccentColor(globalAccent, false, "global");
@@ -325,9 +325,9 @@ function initAccentPicker() {
   if (resetBtn) {
     resetBtn.addEventListener("click", () => {
       // Clear per-page accents from storage
-      localStorage.removeItem("wavelength_page_accents");
-      // Reset global to Wavelength Gold
-      localStorage.setItem("wavelength_accent", PAGE_DEFAULTS.global);
+      localStorage.removeItem("wavlenth_page_accents");
+      // Reset global to Wavlenth Gold
+      localStorage.setItem("wavlenth_accent", PAGE_DEFAULTS.global);
 
       // Re-apply each picker to show the default selection
       Object.entries(PAGE_DEFAULTS).forEach(([page, hex]) => {
@@ -417,7 +417,7 @@ function bindAutoSaveTriggers() {
       if (subLabel)
         subLabel.textContent = `${val.charAt(0).toUpperCase() + val.slice(1)} mode`;
       if (typeof applyTheme === "function") applyTheme(val);
-      localStorage.setItem("wavelength_theme", val);
+      localStorage.setItem("wavlenth_theme", val);
       saveSettingsToBackend();
     });
   }
@@ -735,7 +735,7 @@ function initDataExportImport() {
           const url = URL.createObjectURL(blob);
           const a = document.createElement("a");
           a.href = url;
-          a.download = `wavelength-backup-${new Date().toISOString().slice(0, 10)}.json`;
+          a.download = `wavlenth-backup-${new Date().toISOString().slice(0, 10)}.json`;
           a.click();
           URL.revokeObjectURL(url);
           showSaveStatus("saved", "Exported JSON ✓");

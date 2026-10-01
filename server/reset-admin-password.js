@@ -6,10 +6,10 @@
  * pre-save hook) so the new password is properly hashed before storage.
  *
  * Usage:
- *   node reset-admin-password.js admin@wavelength.com "NewSecurePassword123!"
+ *   node reset-admin-password.js admin@wavlenth.com "NewSecurePassword123!"
  *
  * Or via environment variables:
- *   ADMIN_EMAIL=admin@wavelength.com ADMIN_PASSWORD="NewSecurePassword123!" node reset-admin-password.js
+ *   ADMIN_EMAIL=admin@wavlenth.com ADMIN_PASSWORD="NewSecurePassword123!" node reset-admin-password.js
  *
  * Password requirements: at least 12 characters.
  */

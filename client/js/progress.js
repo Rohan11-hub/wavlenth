@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — PROGRESS PAGE LOGIC
+   WAVLENTH — PROGRESS PAGE LOGIC
    Handles: tab switching, overview, planner,
    goals, and analytics tabs.
 ============================================ */

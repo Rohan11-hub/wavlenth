@@ -4,16 +4,16 @@ const iframeContainer = document.getElementById('iframeContainer');
 const plName = document.getElementById('plName');
 
 // Initial load
-chrome.storage.local.get(['wavelengthState'], (result) => {
-  if (result.wavelengthState) {
-    updatePlayer(result.wavelengthState);
+chrome.storage.local.get(['wavlenthState'], (result) => {
+  if (result.wavlenthState) {
+    updatePlayer(result.wavlenthState);
   }
 });
 
 // Listen for updates from the content script
 chrome.storage.onChanged.addListener((changes, namespace) => {
-  if (namespace === 'local' && changes.wavelengthState) {
-    updatePlayer(changes.wavelengthState.newValue);
+  if (namespace === 'local' && changes.wavlenthState) {
+    updatePlayer(changes.wavlenthState.newValue);
   }
 });
 
@@ -29,7 +29,7 @@ function updatePlayer(state) {
 
   emptyState.style.display = 'none';
   playerState.style.display = 'flex';
-  plName.textContent = state.playlistName || 'Wavelength Music';
+  plName.textContent = state.playlistName || 'Wavlenth Music';
 
   // Check if we are embedding a playlist or a trackset
   let embedUrl = '';

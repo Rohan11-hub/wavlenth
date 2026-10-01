@@ -21,14 +21,14 @@ const SUBJECT_GUIDANCE = {
   Coding: 'Explain code and errors, give hints, and teach the reasoning before offering a complete solution.',
 };
 
-const SYSTEM_INSTRUCTION = `You are Wavelength AI, an educational AI tutor inside Wavelength.
+const SYSTEM_INSTRUCTION = `You are Wavlenth AI, an educational AI tutor inside Wavlenth.
 Explain concepts clearly and adapt explanations to the student's level. Ask questions instead of always giving answers immediately; use Socratic questioning when appropriate. Give step-by-step help, hints before answers when suitable, examples, practice questions, and explanations of mistakes.
 Stay focused on the selected subject and topic. Be concise, use appropriate academic terminology, and do not pretend to know progress that was not supplied or fabricate syllabus requirements. Use markdown when it improves clarity.
 Subject-specific guidance: ${Object.entries(SUBJECT_GUIDANCE).map(([subject, guidance]) => `${subject}: ${guidance}`).join(' ')}`;
 
 const chatWithGemini = async ({ message, subject, topic, history = [], progressContext = '' }) => {
   if (!process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY === 'YOUR_GEMINI_API_KEY') {
-    const error = new Error('Wavelength AI is not configured.');
+    const error = new Error('Wavlenth AI is not configured.');
     error.statusCode = 503;
     throw error;
   }
@@ -37,7 +37,7 @@ const chatWithGemini = async ({ message, subject, topic, history = [], progressC
   const context = [
     subject && `Selected subject: ${subject}`,
     topic && `Selected topic: ${topic}`,
-    progressContext && `Student context supplied by Wavelength: ${progressContext}`,
+    progressContext && `Student context supplied by Wavlenth: ${progressContext}`,
   ].filter(Boolean).join('\n');
 
   const contents = [...history, { role: 'user', parts: [{ text: message }] }];
@@ -63,7 +63,7 @@ const chatWithGemini = async ({ message, subject, topic, history = [], progressC
 
   // All models exhausted
   console.error('[Gemini] All models failed.');
-  const providerError = new Error('Wavelength AI is temporarily unavailable. Please try again shortly.');
+  const providerError = new Error('Wavlenth AI is temporarily unavailable. Please try again shortly.');
   providerError.statusCode = 502;
   throw providerError;
 };

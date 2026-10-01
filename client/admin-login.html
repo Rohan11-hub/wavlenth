@@ -2,14 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Admin Login - Wavelength</title>
+    <title>Admin Login - Wavlenth</title>
     <link rel="stylesheet" href="css/global.css" />
     <link rel="stylesheet" href="css/admin.css" />
   </head>
   <body class="admin-body">
     <div class="login-wrap">
       <div class="login-container">
-        <span class="login-brand">WAVELENGTH</span>
+        <span class="login-brand">WAVLENTH</span>
         <span class="login-role">Admin Portal</span>
 
         <div id="adminLoginError" class="login-error"></div>
@@ -21,7 +21,7 @@
               type="email"
               id="adminEmail"
               class="form-control"
-              placeholder="admin@wavelength.com"
+              placeholder="admin@wavlenth.com"
               required
             />
           </div>
@@ -66,7 +66,7 @@
             window.location.hostname === "127.0.0.1" ||
             window.location.protocol === "file:"
               ? "http://localhost:5000/api"
-              : window.WAVELENGTH_API_URL || "https://wvl-try.onrender.com/api";
+              : window.WAVLENTH_API_URL || "https://wvl-try.onrender.com/api";
 
           try {
             const res = await fetch(`${API_BASE_URL}/auth/login`, {
@@ -77,9 +77,9 @@
             const data = await res.json();
 
             if (data.success && data.user.role === "admin") {
-              localStorage.setItem("wavelength_token", data.token);
+              localStorage.setItem("wavlenth_token", data.token);
               localStorage.setItem(
-                "wavelength_user",
+                "wavlenth_user",
                 JSON.stringify(data.user),
               );
               localStorage.setItem("loggedIn", "true");

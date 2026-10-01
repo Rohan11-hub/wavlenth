@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — INDEX PAGE JS
+   WAVLENTH — INDEX PAGE JS
    Landing page specific logic only.
    Shared logic lives in global.js.
 ============================================ */
@@ -59,7 +59,7 @@ function initScrollReveal() {
 // straight to the dashboard instead of login.
 // ============================
 function initSmartCTA() {
-  const isLoggedIn = !!localStorage.getItem("wavelength_user");
+  const isLoggedIn = !!localStorage.getItem("wavlenth_user");
   if (!isLoggedIn) return;
 
   document.querySelectorAll('a[href="login.html"]').forEach((link) => {

@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — PLAYLIST.JS
+   WAVLENTH — PLAYLIST.JS
    Playlist detail page: loads JSON, renders
    track list per duration tier, drives
    Spotify embed, updates mini-player state.
@@ -32,7 +32,7 @@ async function loadPlaylist() {
 /* ── Render header ───────────────────────────────────────── */
 function renderHeader() {
   if (!playlistData) return;
-  document.title = `${playlistData.name} — Wavelength`;
+  document.title = `${playlistData.name} — Wavlenth`;
   document.getElementById("playlistTitle").textContent = playlistData.name;
   document.getElementById("playlistDesc").textContent = playlistData.desc;
 }
@@ -210,7 +210,7 @@ function saveMiniPlayerState(
     window.wlMiniPlayerRefresh();
 
   // Send event to Chrome Extension (content.js)
-  window.dispatchEvent(new CustomEvent("wavelength-play", { detail: state }));
+  window.dispatchEvent(new CustomEvent("wavlenth-play", { detail: state }));
 }
 
 /* ── Duration tier switching ─────────────────────────────── */

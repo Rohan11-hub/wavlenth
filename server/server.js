@@ -1,5 +1,5 @@
 // server.js
-// Wavelength backend entry point.
+// Wavlenth backend entry point.
 
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '.env') });
@@ -99,7 +99,7 @@ if (process.env.NODE_ENV !== 'production') {
 app.get('/api/health', (req, res) => {
   res.status(200).json({
     success: true,
-    message: 'Wavelength API is running 🎵',
+    message: 'Wavlenth API is running 🎵',
     timestamp: new Date().toISOString(),
   });
 });
@@ -146,7 +146,7 @@ app.use(errorHandler);
 // ── Start server ─────────────────────────────────────────────
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
-  console.log(`\n🎵 Wavelength API running on port ${PORT}`);
+  console.log(`\n🎵 Wavlenth API running on port ${PORT}`);
   console.log(`   Health: http://localhost:${PORT}/api/health`);
   console.log(`   Mode:   ${process.env.NODE_ENV || 'development'}\n`);
 });

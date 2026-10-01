@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — INDEX PAGE STYLES
+   WAVLENTH — INDEX PAGE STYLES
    Landing page only. Shared tokens/resets live
    in global.css.
 ============================================ */
@@ -304,8 +304,8 @@
   line-height: 1.6;
 }
 
-/* ---------- Why Wavelength ---------- */
-.why-wavelength {
+/* ---------- Why Wavlenth ---------- */
+.why-wavlenth {
   padding: var(--space-2xl) 0;
   background: var(--card);
   border-top: 1px solid var(--border);

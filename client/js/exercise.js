@@ -21,7 +21,7 @@ class ExercisePage {
     this.exerciseCode = params.get("exercise");
     
     if (!this.subjectCode || !this.topicCode || !this.exerciseCode) {
-      const lastUrl = sessionStorage.getItem("wavelength_last_exercise_url");
+      const lastUrl = sessionStorage.getItem("wavlenth_last_exercise_url");
       if (lastUrl && lastUrl !== window.location.href) {
         window.history.replaceState({}, "", lastUrl);
         return this.init(); // re-parse parameters
@@ -44,7 +44,7 @@ class ExercisePage {
         throw new Error(data.message || "Exercise not found");
       
       // Save valid state
-      sessionStorage.setItem("wavelength_last_exercise_url", window.location.href);
+      sessionStorage.setItem("wavlenth_last_exercise_url", window.location.href);
       
       this.payload = data;
       this.accentColor = data.subject?.color || "#E11D74";
@@ -53,7 +53,7 @@ class ExercisePage {
     } catch (err) {
       console.error("[Exercise]", err);
       // Clear invalid state so we don't get stuck in a loop
-      sessionStorage.removeItem("wavelength_last_exercise_url");
+      sessionStorage.removeItem("wavlenth_last_exercise_url");
       this.showError(err.message);
     }
   }
@@ -75,7 +75,7 @@ class ExercisePage {
     const color = this.accentColor;
     const progress = exercise.progress || 0;
 
-    document.title = `${exercise.title} — ${topic.title} — Wavelength`;
+    document.title = `${exercise.title} — ${topic.title} — Wavlenth`;
     document.getElementById("pageTitle").textContent = exercise.title;
     document.getElementById("pageSubtitle").textContent =
       `${subject.name} · ${topic.title}`;
@@ -108,15 +108,16 @@ class ExercisePage {
       videos?.length || 0;
     document.getElementById("overviewFlashcardsCount").textContent =
       flashcards?.length || 0;
-    document.getElementById("overviewPapersCount").textContent =
-      papers?.length || 0;
+    const papersCountEl = document.getElementById("overviewPapersCount");
+    if (papersCountEl) papersCountEl.textContent = papers?.length || 0;
     [
       "overviewNotesCount",
       "overviewVideosCount",
       "overviewFlashcardsCount",
       "overviewPapersCount",
     ].forEach((id) => {
-      document.getElementById(id).style.color = color;
+      const el = document.getElementById(id);
+      if (el) el.style.color = color;
     });
 
 

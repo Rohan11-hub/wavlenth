@@ -8,7 +8,7 @@ exports.chat = async (req, res, next) => {
     const { message, subject, topic, objectiveId, mode = 'tutor' } = req.body;
 
     if (typeof message !== 'string' || !message.trim()) {
-      return res.status(400).json({ success: false, message: 'Please enter a message for Wavelength AI.' });
+      return res.status(400).json({ success: false, message: 'Please enter a message for Wavlenth AI.' });
     }
     if (message.trim().length > 4000) {
       return res.status(400).json({ success: false, message: 'Messages must be 4,000 characters or fewer.' });
@@ -37,7 +37,7 @@ exports.chat = async (req, res, next) => {
 
     const user = await User.findById(req.user._id).select('aiConversationHistory settings');
     if (user.settings?.aiEnabled === false) {
-      return res.status(403).json({ success: false, message: 'Wavelength AI is disabled in your settings.' });
+      return res.status(403).json({ success: false, message: 'Wavlenth AI is disabled in your settings.' });
     }
 
     const history = (user.aiConversationHistory || []).slice(-20).map((h) => ({

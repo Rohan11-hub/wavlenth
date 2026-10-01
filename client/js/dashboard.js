@@ -1,5 +1,5 @@
 /* ============================================
-   WAVELENGTH — DASHBOARD.JS
+   WAVLENTH — DASHBOARD.JS
    Connects to GET /api/dashboard and populates
    all widgets from real MongoDB data.
    Falls back gracefully when data is empty.
@@ -11,7 +11,7 @@ const DASH_API =
   window.location.hostname === "127.0.0.1" ||
   window.location.protocol === "file:"
     ? "http://localhost:5000/api"
-    : window.WAVELENGTH_API_URL || "https://wvl-try.onrender.com/api";
+    : window.WAVLENTH_API_URL || "https://wvl-try.onrender.com/api";
 
 function setLoadingState() {
   const list = document.querySelector(".task-list");
@@ -136,7 +136,7 @@ function initTaskPersistence() {
   const checkboxes = document.querySelectorAll(
     '.task-item input[type="checkbox"]',
   );
-  const storageKey = `wavelength_tasks_${new Date().toDateString()}`;
+  const storageKey = `wavlenth_tasks_${new Date().toDateString()}`;
 
   const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
   checkboxes.forEach((box) => {
