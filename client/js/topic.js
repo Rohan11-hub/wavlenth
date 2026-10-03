@@ -1,5 +1,14 @@
 /* Topic page — lists exercises under a topic */
 
+// ── Exercise state persistence (same key as exercise.js) ──────────────────
+const WL_EXERCISE_STATE_KEY = "wavlenth_last_exercise";
+
+function getPersistedExerciseState() {
+  try {
+    return JSON.parse(localStorage.getItem(WL_EXERCISE_STATE_KEY) || "null");
+  } catch (_) { return null; }
+}
+
 redirectIfLoggedOut();
 
 const params = new URLSearchParams(window.location.search);
@@ -53,25 +62,41 @@ function renderTopic(data) {
     return;
   }
 
+  // Check for a persisted exercise to highlight
+  const persisted = getPersistedExerciseState();
+  const persistedExercise = (persisted &&
+    persisted.subject === subjectCode &&
+    persisted.topic === topicCode)
+    ? persisted.exercise : null;
+
   exercises.forEach((exercise, index) => {
     const colour = subject.color || "#E11D74";
     const row = document.createElement("a");
     row.className = "topic-row";
     row.href = `exercise.html?code=${encodeURIComponent(subjectCode)}&topic=${encodeURIComponent(topicCode)}&exercise=${encodeURIComponent(exercise.exerciseCode)}`;
     const num = exercise.exerciseCode || String(index + 1);
+    const isLastVisited = persistedExercise && exercise.exerciseCode === persistedExercise;
     row.innerHTML = `
       <div class="topic-row-top">
         <div class="topic-row-label">
           <span class="topic-row-num">${escHtml(num)}</span>
           <span class="topic-row-name">${escHtml(exercise.title)}</span>
         </div>
+        ${isLastVisited ? '<span class="topic-row-resume" title="Resume">&#8634; Resume</span>' : ''}
       </div>
       <div class="topic-row-bar">
         <div class="topic-row-bar-fill" style="width: 0%; background: ${colour}"></div>
       </div>
     `;
+    if (isLastVisited) {
+      row.classList.add("is-last-visited");
+      row.style.borderColor = colour;
+    }
     row.addEventListener("mouseenter", () => (row.style.borderColor = colour));
-    row.addEventListener("mouseleave", () => (row.style.borderColor = ""));
+    row.addEventListener("mouseleave", () => {
+      // Keep the highlight border on the last-visited row
+      if (!isLastVisited) row.style.borderColor = "";
+    });
     list.appendChild(row);
   });
 }

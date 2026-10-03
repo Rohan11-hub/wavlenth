@@ -1,5 +1,8 @@
 /* Exercise page — notes, videos, flashcards, checklist, practice under one exercise */
 
+// ── Exercise state persistence key (global, localStorage) ──────────────────
+const WL_EXERCISE_STATE_KEY = "wavlenth_last_exercise";
+
 class ExercisePage {
   constructor() {
     this.subjectCode = null;
@@ -19,18 +22,57 @@ class ExercisePage {
     this.subjectCode = params.get("code") || params.get("subject");
     this.topicCode = params.get("topic");
     this.exerciseCode = params.get("exercise");
-    
+
+    // If URL is missing params, try to restore from persisted state
     if (!this.subjectCode || !this.topicCode || !this.exerciseCode) {
-      const lastUrl = sessionStorage.getItem("wavlenth_last_exercise_url");
-      if (lastUrl && lastUrl !== window.location.href) {
-        window.history.replaceState({}, "", lastUrl);
-        return this.init(); // re-parse parameters
+      const saved = ExercisePage.loadSavedState();
+      if (saved && saved.subject && saved.topic && saved.exercise) {
+        const restoredUrl = `exercise.html?code=${encodeURIComponent(saved.subject)}&topic=${encodeURIComponent(saved.topic)}&exercise=${encodeURIComponent(saved.exercise)}`;
+        window.history.replaceState({}, "", restoredUrl);
+        // Re-parse from the new URL
+        const rp = new URLSearchParams(window.location.search);
+        this.subjectCode = rp.get("code") || rp.get("subject");
+        this.topicCode = rp.get("topic");
+        this.exerciseCode = rp.get("exercise");
       }
-      return this.showError();
+      if (!this.subjectCode || !this.topicCode || !this.exerciseCode) {
+        return this.showError();
+      }
     }
 
     this.loadData();
     this.setupEventListeners();
+  }
+
+  // ── Static helpers for persisted state ─────────────────────────────────
+  static saveState(subject, topic, exercise, tab) {
+    try {
+      localStorage.setItem(WL_EXERCISE_STATE_KEY, JSON.stringify({ subject, topic, exercise, tab: tab || "overview" }));
+    } catch (_) {}
+  }
+
+  static loadSavedState() {
+    try {
+      return JSON.parse(localStorage.getItem(WL_EXERCISE_STATE_KEY) || "null");
+    } catch (_) {
+      return null;
+    }
+  }
+
+  static clearSavedState() {
+    try {
+      localStorage.removeItem(WL_EXERCISE_STATE_KEY);
+    } catch (_) {}
+  }
+
+  static updateSavedTab(tab) {
+    try {
+      const saved = ExercisePage.loadSavedState();
+      if (saved) {
+        saved.tab = tab;
+        localStorage.setItem(WL_EXERCISE_STATE_KEY, JSON.stringify(saved));
+      }
+    } catch (_) {}
   }
 
   async loadData() {
@@ -43,17 +85,24 @@ class ExercisePage {
       if (!res.ok || !data.success)
         throw new Error(data.message || "Exercise not found");
       
-      // Save valid state
-      sessionStorage.setItem("wavlenth_last_exercise_url", window.location.href);
-      
+      // Persist valid exercise state globally.
+      // Preserve the previously saved tab if the same exercise is being re-opened.
+      const _existingState = ExercisePage.loadSavedState();
+      const _preservedTab = (_existingState &&
+        _existingState.subject === this.subjectCode &&
+        _existingState.topic === this.topicCode &&
+        _existingState.exercise === this.exerciseCode)
+        ? (_existingState.tab || "overview") : "overview";
+      ExercisePage.saveState(this.subjectCode, this.topicCode, this.exerciseCode, _preservedTab);
+
       this.payload = data;
       this.accentColor = data.subject?.color || "#E11D74";
       applySubjectAccent(this.accentColor);
       this.render();
     } catch (err) {
       console.error("[Exercise]", err);
-      // Clear invalid state so we don't get stuck in a loop
-      sessionStorage.removeItem("wavlenth_last_exercise_url");
+      // Clear persisted state so a broken exercise isn't permanently stuck
+      ExercisePage.clearSavedState();
       this.showError(err.message);
     }
   }
@@ -61,6 +110,12 @@ class ExercisePage {
   render() {
     document.getElementById("loadingState").style.display = "none";
     document.getElementById("exerciseContent").style.display = "block";
+
+    // Restore last active tab (default: overview)
+    const savedState = ExercisePage.loadSavedState();
+    const savedTab = (savedState && savedState.subject === this.subjectCode &&
+      savedState.topic === this.topicCode && savedState.exercise === this.exerciseCode)
+      ? (savedState.tab || "overview") : "overview";
 
     const {
       subject,
@@ -127,6 +182,11 @@ class ExercisePage {
     this.renderFlashcards(flashcards, color);
     this.renderPapers(papers, color);
     this.themeColors(color);
+
+    // Switch to the last saved tab after all content is rendered
+    if (savedTab && savedTab !== "overview") {
+      this.switchTab(savedTab);
+    }
   }
 
   // ── Done-circle button ──────────────────────────────────────────────────
@@ -383,7 +443,11 @@ class ExercisePage {
 
   setupEventListeners() {
     document.querySelectorAll(".tab-btn, .overview-btn").forEach((btn) => {
-      btn.addEventListener("click", () => this.switchTab(btn.dataset.tab));
+      btn.addEventListener("click", () => {
+        this.switchTab(btn.dataset.tab);
+        // Keep persisted tab in sync whenever the student switches tabs
+        ExercisePage.updateSavedTab(btn.dataset.tab);
+      });
     });
   }
 

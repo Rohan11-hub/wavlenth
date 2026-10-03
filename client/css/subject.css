@@ -424,3 +424,19 @@
     padding: 12px 14px;
   }
 }
+
+/* ── Last-visited exercise highlight (state persistence) ─────────────────── */
+.topic-row.is-last-visited {
+  border-style: solid;
+  border-width: 1px;
+}
+
+.topic-row-resume {
+  font-size: 11px;
+  font-family: var(--font-mono, "JetBrains Mono", monospace);
+  letter-spacing: 0.04em;
+  color: var(--subject-accent, #E11D74);
+  opacity: 0.85;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
