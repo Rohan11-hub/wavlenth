@@ -65,11 +65,8 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
       JSON.parse(localStorage.getItem("wavlenth_page_accents")) || {};
   } catch {}
 
-  // The Subjects LIST page is neutral — no group colour applied.
-  // Individual subject/topic pages get their group colour below.
-  document.documentElement.style.setProperty("--accent-subjects", "#F5F5F5");
-
-  const features = ["ai", "music", "focus", "progress", "leaderboard"];
+  // Apply per-page saved accents — subjects included.
+  const features = ["ai", "music", "focus", "progress", "leaderboard", "subjects"];
   features.forEach((feature) => {
     if (pageAccents[feature] && /^#[0-9a-f]{6}$/i.test(pageAccents[feature])) {
       document.documentElement.style.setProperty(
@@ -78,6 +75,11 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
       );
     }
   });
+
+  // If no saved subjects preference, fall back to the design-system default.
+  if (!pageAccents["subjects"]) {
+    document.documentElement.style.setProperty("--accent-subjects", "#FF5722");
+  }
 
   // ── Apply subject group colour on subject/topic pages ──────
   const subjectColour = getSubjectColour();
@@ -90,8 +92,8 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
       "--subject-accent",
       subjectColour,
     );
-  } else if (NEUTRAL_SUBJECT_PAGES.has(page)) {
-    document.documentElement.style.setProperty("--accent-subjects", "#F5F5F5");
+  } else if (NEUTRAL_SUBJECT_PAGES.has(page) && !pageAccents["subjects"]) {
+    document.documentElement.style.setProperty("--accent-subjects", "#FF5722");
   }
 
   // ── Determine --accent-preferred for the custom cursor ─────
@@ -119,7 +121,7 @@ function applyAccentTheme(accent = DEFAULT_ACCENT) {
   if (subjectColour) {
     currentPageAccent = subjectColour;
   } else if (NEUTRAL_SUBJECT_PAGES.has(page)) {
-    currentPageAccent = "#F5F5F5";
+    currentPageAccent = pageAccents["subjects"] || "#FF5722";
   }
 
   document.documentElement.style.setProperty(
