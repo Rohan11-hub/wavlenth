@@ -289,9 +289,12 @@ function initAccentPicker() {
 
   // Set active chips for each page
   const pageAccents = getPageAccents();
-  ["ai", "music", "focus", "progress", "leaderboard"].forEach((p) => {
+  ["ai", "music", "focus", "progress", "leaderboard", "subjects"].forEach((p) => {
     if (pageAccents[p]) {
       applyAccentColor(pageAccents[p], false, p);
+    } else if (p === "subjects") {
+      // No saved pref yet — mark the default orange chip as active
+      applyAccentColor("#FF5722", false, "subjects");
     }
   });
 
@@ -302,11 +305,13 @@ function initAccentPicker() {
       const page = grid ? grid.getAttribute("data-page") || "global" : "global";
       applyAccentColor(color, true, page);
 
-      // Live preview global change globally in settings
+      // Live preview — apply immediately to the CSS variable
       if (page === "global") {
         if (typeof applyAccentTheme === "function") {
           applyAccentTheme(color);
         }
+      } else if (page === "subjects") {
+        document.documentElement.style.setProperty("--accent-subjects", color);
       }
     });
   });
@@ -314,6 +319,7 @@ function initAccentPicker() {
   // ── RESET ALL ACCENTS TO DEFAULT ─────────────────────────────
   const PAGE_DEFAULTS = {
     global: "#D4AF37",
+    subjects: "#FF5722",
     ai: "#ff3333",
     music: "#2F80ED",
     focus: "#7C3AED",
